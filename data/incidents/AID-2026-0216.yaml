@@ -1,0 +1,121 @@
+id: AID-2026-0216
+slug: doordash-automated-ai-tools-data-breach
+title: "Attackers used automated AI tools to exploit a DoorDash vulnerability and take user contact data, DoorDash says"
+date: "2026-10"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: doordash
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  Attackers using automated AI tools probed DoorDash's systems from October 22
+  to November 25, 2026, exploited a vulnerability and accessed user
+  information, mostly contact details. DoorDash patched the flaw, hired an
+  outside security firm and contacted law enforcement.
+writeup: |
+  Between October 22 and November 25, 2026, attackers probed DoorDash's
+  systems for vulnerabilities [@bleeping]. They used automated AI tools to
+  gain access, and DoorDash discovered the intrusion in November [@doordash].
+
+  Most of the data accessed was contact information: names, email addresses,
+  phone numbers, and delivery addresses or drop-off locations. For a small
+  subset of Dashers, delivery counts, first-delivery dates and some referral
+  bonus amounts may also have been accessed. No passwords, full bank account
+  or payment card information was taken [@doordash]. DoorDash has not said how
+  many users were affected, or when the attackers first got in
+  [@bleeping].
+
+  DoorDash closed the vulnerability, engaged an independent cybersecurity firm
+  and contacted law enforcement. It does not know who the attackers are or why
+  they did it [@doordash].
+claims:
+  - text: The attackers probed DoorDash's systems for vulnerabilities between October 22 and November 25, 2026.
+    sources: [bleeping]
+    quote: "the threat actors probed DoorDash's systems for vulnerabilities between October 22 and November 25, 2026"
+  - text: DoorDash discovered in November that unauthorized actors had used AI tools to access information about its users.
+    sources: [doordash]
+    quote: "In November, we discovered that unauthorized actors used AI tools to gain access to information about our users."
+  - text: DoorDash's investigation indicates the actors used automated AI tools to gain access.
+    sources: [doordash]
+    quote: "Our investigation indicates unauthorized actors used automated AI tools to gain access."
+  - text: DoorDash's FAQ confirms the attackers used automated AI tools to exploit a vulnerability.
+    sources: [bleeping]
+    quote: "the attackers used automated AI tools to exploit a vulnerability that let them access the company's systems"
+  - text: Most of the data accessed was contact information.
+    sources: [doordash]
+    quote: "the vast majority was contact information such as names, email addresses, phone numbers, and delivery addresses or drop-off locations"
+  - text: For a small subset of Dashers, delivery counts, first-delivery dates and certain referral bonus amounts may have been accessed.
+    sources: [doordash]
+    quote: "For a relatively small subset of Dashers, the number of deliveries made or assigned, date of first delivery, and information regarding certain referral bonus amounts may have been accessed."
+  - text: No full bank account information, payment card information or passwords were accessed.
+    sources: [doordash]
+    quote: "No full bank account information, payment card information or passwords were accessed during this incident"
+  - text: DoorDash has not disclosed how many users were affected.
+    sources: [bleeping]
+    quote: "has not disclosed how many users were impacted"
+  - text: DoorDash has not disclosed when the attackers first gained access.
+    sources: [bleeping]
+    quote: "DoorDash has not disclosed when the attackers first gained access to the company's systems"
+  - text: DoorDash closed the vulnerability.
+    sources: [doordash]
+    quote: "We closed the vulnerability."
+  - text: DoorDash contacted law enforcement.
+    sources: [doordash]
+    quote: "We’ve contacted law enforcement in connection with this incident."
+  - text: DoorDash engaged an independent cybersecurity firm.
+    sources: [doordash]
+    quote: "We’ve engaged an independent cybersecurity firm"
+  - text: DoorDash has no evidence of the attackers' identity or motive.
+    sources: [doordash]
+    quote: "We have no evidence to indicate the identity or motive of the unauthorized actors."
+sources:
+  - id: doordash
+    url: https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident
+    title: What to know about a recent DoorDash security incident
+    publisher: DoorDash
+    kind: primary
+    accessed: "2026-12-04"
+  - id: bleeping
+    url: https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/
+    title: DoorDash discloses data breach caused by AI-powered cyberattack
+    publisher: BleepingComputer
+    published: "2026-12-03"
+    kind: news
+    accessed: "2026-12-04"
+related: [AID-2026-0185, AID-2026-0213]
+tags: [cyberattack]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: A real intrusion into DoorDash's production systems and user data.
+  harm:
+    severity: moderate
+    categories: [privacy, security]
+    rationale: User contact information, and some Dasher delivery and bonus data, was accessed. No passwords or payment data were taken, and DoorDash has no evidence the data has been misused. The number of affected users is undisclosed.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No figures in the sources.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    rationale: Exploiting a vulnerability to access user data is a computer crime regardless of AI's role, and DoorDash contacted law enforcement. No one has been charged.
+record:
+  created: "2026-12-04"
+  updated: "2026-12-04"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI role rests on DoorDash's own statement that the actors used
+    "automated AI tools"; no tool, model or technical detail of the
+    vulnerability has been published, hence status reported and models
+    unknown. The DoorDash help-center page shows no publication date. `date`
+    is the month the probing began (BleepingComputer's October 22 to November
+    25 window); when access first occurred is undisclosed. Unrelated to
+    DoorDash's 2025 social-engineering breach. Written directly by the lead
+    editor because the Gemini writer failed (OpenRouter out of credits);
+    quotes were checked against the fetched page text.

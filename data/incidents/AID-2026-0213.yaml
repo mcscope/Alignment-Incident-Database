@@ -1,0 +1,144 @@
+id: AID-2026-0213
+slug: college-board-ai-tools-account-breach
+title: "Attackers using AI tools broke into College Board's account systems, read student account data and reset passwords, College Board says"
+date: "2026-11"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: college-board
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  In late November 2026, attackers broke into the College Board systems used to
+  create accounts and submit CSS Profile financial-aid applications, read basic
+  account information and reset some users' passwords. College Board's
+  preliminary assessment is that the activity "involved sophisticated AI tools".
+writeup: |
+  Around Thanksgiving 2026, students began receiving notices that their College
+  Board passwords had been changed without their request [@bleeping]. College
+  Board, the nonprofit that runs the SAT, AP exams and the CSS Profile
+  financial-aid application, found that unauthorized actors had gained access
+  to the systems used to create new accounts and submit CSS Profile
+  applications. They could read basic account information for a subset of
+  users and start password resets in some cases [@collegeboard].
+
+  College Board's preliminary assessment is that the activity "involved
+  sophisticated AI tools that have recently been leveraged to gain access to
+  the systems of other major institutions worldwide" [@collegeboard]. The
+  attackers used AI-powered tools to find a vulnerability in the signup page for
+  professional accounts [@bleeping]. A spokesperson said the incident has the
+  "markings of being facilitated by ARTEX or some other agentic AI attack
+  framework"; no source confirms which tool was used [@abc; @record].
+
+  College Board disabled affected accounts, stopped new account creation, took
+  CSS Profile offline, forced password resets and added a one-time sign-in
+  code. It notified federal law enforcement and found no evidence of access to
+  its repository of test scores and content [@collegeboard]. It has not said
+  how many accounts were affected [@bleeping].
+claims:
+  - text: Students reported unauthorized password changes on Thanksgiving.
+    sources: [bleeping]
+    quote: "The unauthorized password changes were first reported on Thanksgiving"
+  - text: The activity involved access to the systems used to create new College Board accounts and submit CSS Profile financial-aid applications.
+    sources: [collegeboard]
+    quote: "we have determined that the activity involved access to the systems students and professionals use to create new College Board accounts and to submit CSS Profile applications for financial aid"
+  - text: The access let the actors read basic account information for a subset of users and initiate password resets in some cases.
+    sources: [collegeboard, abc]
+    quote: "This access allowed the actors to access basic account information for a subset of users and to initiate password resets in some cases."
+  - text: College Board's preliminary assessment is that the activity involved sophisticated AI tools that have recently been used against other major institutions.
+    sources: [collegeboard, abc, record, bleeping]
+    quote: "Our preliminary assessment is that this activity involved sophisticated AI tools that have recently been leveraged to gain access to the systems of other major institutions worldwide."
+  - text: College Board told BleepingComputer the attackers used AI-powered tools to discover a vulnerability in the signup page for professional accounts.
+    sources: [bleeping]
+    quote: "the threat actors used AI-powered tools to discover a vulnerability in the signup page for professional accounts"
+  - text: A College Board spokesperson said the incident has the markings of being facilitated by ARTEX or another agentic AI attack framework.
+    sources: [abc]
+    quote: "markings of being facilitated by ARTEX or some other agentic AI attack framework"
+  - text: The FBI had warned earlier in November that hackers were using ARTEX, an open-source AI tool.
+    sources: [abc]
+    quote: "hackers are using ARTEX, an open-source AI tool"
+  - text: College Board notified federal law enforcement.
+    sources: [collegeboard]
+    quote: "We have also notified federal law enforcement authorities"
+  - text: College Board says it has no evidence of improper access to its repository of test scores and content.
+    sources: [collegeboard]
+    quote: "To date, we have no evidence of improper access to our repository of test scores and content."
+  - text: New account creation was disabled and CSS Profile was made temporarily unavailable.
+    sources: [collegeboard]
+    quote: "new accounts cannot be created, and CSS Profile is temporarily unavailable"
+  - text: College Board disabled accounts where it detected unauthorized activity.
+    sources: [collegeboard]
+    quote: "we have proactively disabled those accounts where we detected the unauthorized activity"
+  - text: College Board added a one-time verification code at sign-in.
+    sources: [collegeboard]
+    quote: "you will be prompted to enter a one-time verification code"
+  - text: College Board has not disclosed how many accounts are affected.
+    sources: [bleeping]
+    quote: "The organization has not yet disclosed how many accounts are affected"
+sources:
+  - id: collegeboard
+    url: https://newsroom.collegeboard.org/securityupdate
+    title: "College Board Security Incident: Latest Updates"
+    publisher: College Board
+    published: "2026-11-27"
+    kind: primary
+    accessed: "2026-12-04"
+  - id: abc
+    url: https://abcnews.com/US/college-board-investigating-ai-cyberattack-exposed-user-data/story?id=138522837
+    title: College Board investigating possible AI cyberattack that exposed user data
+    publisher: ABC News
+    published: "2026-11-29"
+    kind: news
+    accessed: "2026-12-04"
+  - id: bleeping
+    url: https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/
+    title: College Board confirms data breach after unauthorized password changes
+    publisher: BleepingComputer
+    published: "2026-11-28"
+    kind: news
+    accessed: "2026-12-04"
+  - id: record
+    url: https://therecord.media/cyberattack-college-board-ai
+    title: "College Board says 'sophisticated AI tools' used to breach user accounts"
+    publisher: The Record from Recorded Future News
+    published: "2026-11-30"
+    kind: news
+    accessed: "2026-12-04"
+related: [AID-2026-0068, AID-2026-0185, AID-2026-0216]
+tags: [agentic, cyberattack]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: A real intrusion into College Board's production account and financial-aid systems.
+  harm:
+    severity: moderate
+    categories: [privacy, security, operational]
+    rationale: Basic account information for a subset of users was exposed, some accounts were taken over through password resets, and CSS Profile and new account creation went offline during financial-aid season. No evidence of access to test scores or content.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No figures in the sources.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access]
+    rationale: Unauthorized access to account systems and password resets on others' accounts are computer crimes, and College Board notified federal law enforcement. No one has been charged.
+record:
+  created: "2026-12-04"
+  updated: "2026-12-04"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI role rests on College Board's preliminary assessment and statements
+    to the press; no technical report names a tool or model, hence status
+    reported and models unknown. The ARTEX link is a spokesperson's "markings
+    of" remark (relayed by ABC and, per The Record, NPR), not a confirmed
+    attribution. The newsroom page was first posted 2026-11-27 and last
+    updated 2026-12-02; the page shows no detection date, so `date` is month
+    precision. BleepingComputer also reports a separate breach at a third-party
+    vendor that stores financial-aid information, believed linked; not included
+    pending more detail. Written directly by the lead editor because the Gemini
+    writer failed (OpenRouter out of credits); quotes were checked against the
+    fetched page text.
