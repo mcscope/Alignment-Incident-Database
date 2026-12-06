@@ -1,0 +1,151 @@
+id: AID-2026-0219
+slug: canada-export-permit-system-ai-enabled-breach
+title: "Attackers using AI-enabled tools breached Canada's export-permit system, compromising 125,000 documents, Ottawa says"
+date: "2026-11"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: global-affairs-canada
+    role: affected
+  - id: government-of-canada
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  Attackers breached Government of Canada networks over several weeks in fall
+  2026, including Global Affairs Canada's export-permit system, NEXCOL. The
+  government says the activity appears to be the work of threat actors using
+  AI-enabled tools; about 125,000 documents were compromised.
+writeup: |
+  Over several weeks in fall 2026, the Canadian government detected hacker
+  activity on its networks that looked to be AI-enabled [@cp24]. Global
+  Affairs Canada found a breach on November 25 in NEXCOL, the online system
+  used to issue export permits [@thehub] [@ap-wunc]. The system was taken
+  offline, and all services were restored on November 28 [@aljazeera]. A
+  Department of National Defence recruitment site was also targeted [@thehub].
+
+  Foreign Minister Anita Anand said about 125,000 documents were compromised
+  and about 4,600 individuals and organizations were affected [@cp24]
+  [@thehub]. The government has not said what the documents contain. It says
+  the intrusion appears to be "the result of malicious cyber threat actors
+  using AI-enabled tools" [@thehub; @aljazeera]. It has named no AI tool or
+  model, and the AI role rests on that statement alone.
+
+  No attacker has been identified. Defence Minister David McGuinty said it was
+  "difficult to ascribe motive" and that state actors or criminal groups could
+  be responsible. It is still unknown how the intruders got in and which other
+  departments were reached [@thehub].
+
+claims:
+  - text: The Canadian government detected what looked to be AI-enabled hacker activity on its networks over the past several weeks.
+    sources: [cp24]
+    quote: "Over the past several weeks, the Canadian government detected what looked to be AI-enabled hacker activity on its networks."
+  - text: The government said the activity appears to be the result of malicious threat actors using AI-enabled tools. The Hub attributes the statement to the Office of the Chief Information Officer; Al Jazeera attributes it to Foreign Minister Anita Anand.
+    sources: [thehub, aljazeera]
+    quote: "the result of malicious cyber threat actors using AI-enabled tools"
+  - text: The foreign ministry discovered a breach on November 25 involving an online system used to issue export permits.
+    sources: [ap-wunc]
+    quote: "discovered a breach Nov. 25 involving an online system used to issue export permits."
+  - text: The confirmed breach hit the New Export Controls Online system, NEXCOL.
+    sources: [thehub]
+    quote: "The confirmed breach hit the New Export Controls Online system, or NEXCOL,"
+  - text: NEXCOL is the portal where exporters apply for permits.
+    sources: [aljazeera]
+    quote: "One of the targets was Canada’s New Export Controls Online portal, known as NEXCOL, where exporters can apply for permits."
+  - text: The system was temporarily shut down and restored on a Saturday.
+    sources: [ap-wunc]
+    quote: "The system was temporarily shut down and restored Saturday."
+  - text: Anand said all services were safely restored on November 28.
+    sources: [aljazeera]
+    quote: "all services were safely restored on November 28"
+  - text: About 125,000 documents containing information on roughly 4,600 individuals and organizations were affected.
+    sources: [thehub]
+    quote: "about 125,000 documents containing information on roughly 4,600 individuals and organizations were affected."
+  - text: The cyberattack compromised roughly 125,000 documents and affected about 4,600 individuals and organizations.
+    sources: [cp24]
+    quote: "compromised roughly 125,000 documents and affected about 4,600 individuals and organizations"
+  - text: A Department of National Defence recruitment site was also targeted.
+    sources: [thehub]
+    quote: "Among them was a Department of National Defence recruitment site, which officials say was also targeted."
+  - text: More than one department was affected, but the government has not said how many or which ones.
+    sources: [thehub]
+    quote: "McGuinty has acknowledged that more than one department was affected but has not said how many, or which ones."
+  - text: The government did not identify the attackers.
+    sources: [ap-wunc]
+    quote: "The government did not identify the attackers or say whether any information had been accessed or stolen."
+  - text: McGuinty said it was difficult to ascribe motive, and that state actors or criminal groups could be responsible.
+    sources: [thehub]
+    quote: "difficult to ascribe motive"
+  - text: It is still unknown how the intruders got in and which other departments' systems they reached.
+    sources: [thehub]
+    quote: "still unknown how the intruders got in"
+sources:
+  - id: ap-wunc
+    url: https://www.wunc.org/2026-12-01/canadian-government-detects-suspected-ai-assisted-cyberattack
+    title: Canadian government detects suspected AI-assisted cyberattack, warns some services may go offline
+    publisher: Associated Press (via WUNC)
+    published: "2026-12-01"
+    kind: news
+    accessed: "2026-12-06"
+  - id: cp24
+    url: https://cp24.com/news/canada/2026/12/01/more-than-125000-files-compromised-in-global-affairs-cyberattack-anand
+    title: "More than 125,000 files compromised in Global Affairs cyberattack: Anand"
+    publisher: CP24 / CTV News
+    published: "2026-11-30"
+    kind: news
+    accessed: "2026-12-06"
+  - id: aljazeera
+    url: https://aljazeera.com/news/2026/12/2/canada-reveals-125000-global-affairs-files-were-breached-in-cyberattacks
+    title: Canada reveals 125,000 global affairs files were breached in cyberattacks
+    publisher: Al Jazeera
+    published: "2026-12-02"
+    kind: news
+    accessed: "2026-12-06"
+  - id: thehub
+    url: https://thehub.ca/2026/12/03/ottawa-wont-say-how-many-departments-were-hit-in-ai-assisted-cyberattack/
+    title: Ottawa won't say how many departments were hit in AI-assisted cyberattack
+    publisher: The Hub
+    published: "2026-12-03"
+    kind: news
+    accessed: "2026-12-06"
+related: [AID-2026-0216, AID-2026-0213, AID-2026-0185]
+tags: [cyberattack]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: A real intrusion into Government of Canada networks and the NEXCOL production system.
+  harm:
+    severity: moderate
+    categories: [privacy, security]
+    rationale: About 125,000 government documents were compromised and about 4,600 individuals and organizations were affected. The contents of the documents have not been disclosed.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No figures in the sources.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    rationale: Breaching government systems and compromising documents is a computer crime regardless of AI's role. No one has been identified or charged.
+record:
+  created: "2026-12-06"
+  updated: "2026-12-06"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI role rests solely on the government's statement that the activity
+    "appears to be" the work of actors using AI-enabled tools; no tool, model
+    or framework is named in any source, hence status reported and models
+    unknown. Crypto Briefing's "Canada confirms AI-assisted cyberattack"
+    headline overstates the statement. The Office of the Chief Information
+    Officer statement (Treasury Board, Nov 30, 2026) was not found on
+    canada.ca and is quoted via news. SecurityWeek, BankInfoSecurity and
+    Cybernews returned 403. The CTV page was only partly readable; CP24
+    carries the same CTV article. `date` is the month, since the activity
+    spanned several weeks and the breach was detected Nov 25. Not the same as
+    AID-2026-0070 (Sept 2026 probing of Library and Archives Canada). Written
+    by a Sonnet writer subagent because the Gemini writer failed (OpenRouter
+    out of credits); the lead editor checked every quote against the pages.
+    Sources differ on who made the "AI-enabled tools" statement (The Hub: the
+    Office of the Chief Information Officer; Al Jazeera: Anand).
