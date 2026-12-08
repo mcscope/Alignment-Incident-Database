@@ -23,7 +23,10 @@ writeup: |
   [@chainstack-incident].
 
   The attacker gained access to a development environment on October 26, 2026,
-  and to some parts of production on October 29 [@chainstack-incident]. On
+  and to some parts of production on October 29 [@chainstack-incident]. The
+  way in was an internet-exposed Grafana instance in a development cluster,
+  deployed for testing with its default administrator credentials; machine
+  credentials obtained there reached production [@theblock]. On
   October 26 the attacker pivoted into the cluster network through Grafana's
   data-source proxy and reached an internal MCP tool server that exposes
   Kubernetes operations to AI agents. On October 29 the attacker rewrote a
@@ -36,8 +39,12 @@ writeup: |
   holder names, member email addresses and password hashes. The attacker also
   had access to systems holding node credentials. Chainstack has no evidence
   they were read but treats them as exposed. Payment details were not exposed
-  [@chainstack-incident]. Chainstack says the incident was part of a broader
+  [@chainstack-incident]. Customer nodes, the console and the API were not
+  modified [@theblock]. Chainstack says the incident was part of a broader
   AI-powered attack campaign reported in late October [@chainstack-incident].
+  The Hacker News ties it to a campaign by a China-linked cluster using ARTEX,
+  though Chainstack itself attributes only the tooling [@thehackernews;
+  @chainstack-incident].
 claims:
   - text: Chainstack assesses with high confidence that the attacker used ARTEX.
     sources: [chainstack-incident]
@@ -87,6 +94,21 @@ claims:
   - text: Chainstack says its findings indicate the incident was part of a broader AI-powered attack campaign.
     sources: [chainstack-incident]
     quote: "Our findings indicate that this incident was part of a broader AI-powered attack campaign reported in late October."
+  - text: The Block reports that the attacker got in through an internet-exposed Grafana instance in a development cluster, deployed for testing with its default administrator credentials.
+    sources: [theblock]
+    quote: "deployed for testing with its default administrator credentials"
+  - text: The attacker then obtained machine credentials that reached production and used them to access the database network.
+    sources: [theblock]
+    quote: "The attacker then obtained machine credentials that reached production, and used them to access the database network."
+  - text: Customer nodes, the console and the API were not modified.
+    sources: [theblock]
+    quote: "The company added that customer nodes, console, and API were not modified."
+  - text: Chainstack's disclosure says the attacker entered part of its infrastructure through a third-party component.
+    sources: [thehackernews]
+    quote: "An external attacker gained unauthorized access to part of Chainstack's infrastructure through a third-party component,"
+  - text: The Hacker News links the attack to a campaign by a China-linked cluster targeting high-value firms with ARTEX; Chainstack attributes the tooling, not the actor.
+    sources: [thehackernews]
+    quote: "a campaign undertaken by a China-linked cluster to target high-value firms using ARTEX"
 sources:
   - id: chainstack-incident
     url: https://chainstack.com/security-incident-nov-2026/
@@ -95,6 +117,20 @@ sources:
     published: "2026-11-03"
     kind: primary
     accessed: "2026-11-15"
+  - id: theblock
+    url: https://www.theblock.co/news/ecosystems/2026-11-12-chainstack-security-breach-438509
+    title: Chainstack says AI-powered security breach exposed customer data; threat now contained
+    publisher: The Block
+    published: "2026-11-12"
+    kind: news
+    accessed: "2026-12-08"
+  - id: thehackernews
+    url: https://thehackernews.com/2026/11/chainstack-reports-production-systems.html
+    title: Chainstack Reports Production Systems Breach Exposing Customer Data and Password Hashes
+    publisher: The Hacker News
+    published: "2026-11-03"
+    kind: news
+    accessed: "2026-12-08"
 related: [AID-2026-0154, AID-2026-0172]
 tags: [agentic]
 assessment:
@@ -117,7 +153,7 @@ assessment:
     rationale: A deliberate intrusion into a company's systems, with credential theft, is unauthorized computer access. No charges or law-enforcement involvement are reported.
 record:
   created: "2026-11-15"
-  updated: "2026-11-15"
+  updated: "2026-12-08"
   created_by: agent
   review_status: draft
   notes: >
@@ -135,3 +171,11 @@ record:
     spot-checked for exact wording against the page by the editor on
     2026-11-15. Drafted by a Claude writer because the Gemini writer was
     unavailable (OpenRouter credits exhausted).
+    2026-12-08: added The Block (2026-11-12) and The Hacker News (2026-11-03)
+    as secondary support. The Block, citing Chainstack's updated post, gives the
+    Grafana entry point with default administrator credentials. The Hacker News'
+    link to a China-linked ARTEX campaign is the outlet's framing, not
+    Chainstack's attribution. DeFiprime and ChainCatcher (2026-11-12) restate
+    Chainstack's Nov 10 technical update and were not cited; BankInfoSecurity
+    and CryptoTimes returned HTTP 403. Quotes were read through a fetch tool;
+    a reviewer should re-check them. Status stays reported.
