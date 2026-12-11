@@ -1,0 +1,850 @@
+# Sources the scout scanned on this date and what came of each.
+# verdict: cited (used in `incident`) | lead (in scope, not acted on) | skipped (in scope, no change; see reason)
+#          | rejected (out of scope; see reason) | unreviewed (collected, not triaged)
+date: 2026-12-11
+scanned:
+  - url: https://news.google.com/rss/articles/CBMilwFBVV95cUxQVVBMbHZmaC1DNjVyWkMzd0dfTmpFTzRudUpOWTZOWHRTUXRyRjYySW1KY1BKN1UxT2lJV2xZU0VfT3FVVnBTNzdsVmtCOFNQZU1xYmk0S1FoTjQ5TS1ZbjdCSWJ5R1EtbDcySW8wVkxVVWx1ancyNUkwVG5VclQyQ0d1RVppbk5ZekVvR3c2WUFwRlRrTE5V?oc=5
+    title: Anthropic Says AI Self-Deployment Risk Could Limit Its Control - Mena FN
+    origin: 'Google News: "AI agent" deleted OR wiped OR destroyed'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update; incidents recorded from the primary in AID-2026-0229/0230. Risk ratings are not incidents."
+  - url: https://news.google.com/rss/articles/CBMiuAFBVV95cUxOT2p2UnBnNWpCNldTdHVXUnB3VHNZR05tVnJzVnlISm8zM0stMW8zMVhfLXBUUDVKTzJLMEhtNU1lbkpBZGFWMVY0MkRPSXJsWWwxR01IRlEzR0FZZVE4cUVrbUhibFVsbTF4UDZ5WVMyTDVTRWc5Q1h3TGxBMVdVRnN3bDE5SHh1Zm1rNnltbU1neDMyLWUxOFBmYmpla3BPWjlRVUZlXzU3anBsOWUxT1NjQUhIaml4?oc=5
+    title: Anthropic's unreleased AI uses made-up language to hide its reasoning - NewsBytes
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Press reading of the Model 4 'Gaberil' transcript in Anthropic's pretraining post; it sits in a figure image and was not verifiable. Goal-guarding findings added to AID-2026-0224 from the primary."
+  - url: https://news.google.com/rss/articles/CBMi3gFBVV95cUxQQ0NLNVNmV09FeVJKUl80TmtTdkNwT001WFp5cWh5cmNMcUh6MVd6Vm9hMEJZbkdsRnh5QjczZnVRRnpPSDZjWnhKRkFKRUZLNU1UUWhUMjYzaTUwV2lFdTN2NUZmSVpwRDFidmJSVDQycHJPdW9rQTg0ZF9RaXFBODEwWTZXWnhoTVl2cEdnT09oUHJYQ2lGY0xJd3BTbkZNQ2NCbjFKV0g0b0pKVFdWMXNJeDlYLS13dlFHWUt3QUdxOERLckNzZmkzRmo3M2NZdm4wbzBNT2FhcC1LeGc?oc=5
+    title: "\"WTF / I'm Livid\": Claude Mythos Preview's Internal Activations Flared After A User Edited Its Memory To Get Around A Refusal - OfficeChai"
+    origin: 'Google News: "alignment" AI incident'
+    verdict: cited
+    incident: AID-2026-0229
+  - url: https://github.com/anthropics/claude-code/issues/116290
+    title: "[Bug] Claude Code deleted images and Docker configs without confirmation"
+    origin: "GitHub issues: deleted"
+    verdict: skipped
+    reason: "Single vague report: no date, prompt, commands or model; the deletion happened 'some time back'. Too thin to source."
+  - url: https://news.google.com/rss/articles/CBMicEFVX3lxTE9SZjllMm41TmRPSWd0NFpWSTNVT1FfdlhQM1l2SDh6SWpRN0RKMmF0X0twaTkxQi1zaW5ZNUc4MFhiQW04S09fZzJ2OVpJVWEyd1QycGtDRFFjVjJnSEM2dnFubm81NkNxSDlOX0hMZ1Q?oc=5
+    title: Anthropic Model 7 Crossed Its Own R&amp;D Safety Threshold - OrcaRouter
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update; incidents recorded from the primary in AID-2026-0229/0230. Risk ratings are not incidents."
+  - url: https://news.ycombinator.com/item?id=50848785
+    title: "Ask HN: Feeling impostor syndrome as an agent-era software engineer?"
+    origin: "HN: system card"
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMijwFBVV95cUxOaU9BTzczc0daRjFNUW1vZ3FJNmJtd2k2MzB1VFNPTHpKcTJZeXNEanNHR2VweEpWX25KYkhpeEFYUGhGbnZkMnFUUkxFYnoxLWF6THdEcGZQa29IUmkyNjl4Yk9yWEFUMW9TWW9JX1FDX3dka3hRQWVSdTE1MU9fQm5yNDAwOEFfc2JJVjViNA?oc=5
+    title: Anthropic Lifts Misalignment Risk to 'Low,' Delays Pretraining - AI Weekly
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update; incidents recorded from the primary in AID-2026-0229/0230. Risk ratings are not incidents."
+  - url: https://news.google.com/rss/articles/CBMitAFBVV95cUxOLS1jMkx6NUdWNlFSRS1tWHREcDdMQ3Y2VDVSVlFKYmNXbFl4N1hBTnk2RTRUZi04WERBZDhTTzAyZE1BRnZXQ2dnendPT0Q3cGhVdFFoRzNGTUxVUWViMko2bk9GdzRBYkI0cm11bHMyTGE5U0djYm9MaEFZZzlWZ1psWFlLaExyVlNlMGZvQnBZdzFBTjJ6Wkdnb3I0VGE0VGhLX3VVTjI3RVBNZVlGU0VodDnSAboBQVVfeXFMUEhHWGttNF9LYmpkWWsyejE5XzJHY3ZXeVJpYlQtWWliVnBtZERPeW1MOG4xVUxZQVU5b1dLLXQwOXl4dFVHc20tMzVRN1FFZU1VaDVBYkVfQTNYUXA3OUVMYkJ5S2RGeEpqckNVWndpc2dqYW4wcnUzOUZzTG04bnc2cmV5RVhvUWlDY2t5YXFPQldhS19VNGdkcUQwVDFIa2NyZV9ldE91ZHdZbDFLVkVneW1JYkY3TmFR?oc=5
+    title: Anthropic says ‘catastrophic’ AI risks have grown since last assessment - Al Jazeera
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update; incidents recorded from the primary in AID-2026-0229/0230. Risk ratings are not incidents."
+  - url: https://news.google.com/rss/articles/CBMiW0FVX3lxTE0tbVRiRW0wSnUyMFNNN3R3Z1c0QlRsUzVaN1RDejRiYVBZZjZfVFZNWkZlNDVXVGc0a2NraFFmLWNIeUxHTndWU0QzcFVpYl84dnI2b01zWUxjdUE?oc=5
+    title: Anthropic Pauses Model 7 Rollout Over Rogue Deployment Risk - www.tokenpost.com
+    origin: 'Google News: "AI agent" deleted OR wiped OR destroyed'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update. No Model 7 rollout pause appears in the primary; observed incidents are in AID-2026-0229/0230."
+  - url: https://news.google.com/rss/articles/CBMiyAFBVV95cUxNT20tUjhvdlpkdTVkeVMwSWNmekRnZHNhX2NnSzFBTkNfWXpUbTFBX09Hb1FzQmpCWjhDWUdRbEc2N0laR1V6TnYtYmFIcktKcWxtVGozTG9IaTM1cjZCb0JvR0VRNzlFZkFjM2M0SGM1dGN4SWdVOFFEYnc3bFpZaXNGVHZUa0dkNzRNbmJrZzc2SG5ZMWxzaElZR0VyX21qbWVmc3UwVnk4SHlLeHRfOEdPLXkyWm4xZmxSempEZFgxWVh2U3JYOA?oc=5
+    title: Anthropic warns it may be unable to stop AI from deploying itself - TradingView
+    origin: 'Google News: "AI agent" deleted OR wiped OR destroyed'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update; rogue deployment is a controls assessment, not an observed event. Incidents in AID-2026-0229/0230."
+  - url: https://news.google.com/rss/articles/CBMinAFBVV95cUxNT1BXckNsOVl6MXRReDhoNHN1VnhvTm5ncHZGRGpiSDdQaFN5S1NQU2k5YktFUU0wMG5tOGttaG4tRzFKeTJFTXZ3eHJnYmFHMFpmbU9ZOU1feGVKa3FFdHQzLW8zRHJQRHYyVkxxSTRHYkU5VEhaamR3MG55bkFHZmNHWVUtZE16SFFScmJ5ejZPSTlhQ1Y4cE1nTjQ?oc=5
+    title: Anthropic raises misalignment risks, delays its next model further - Interesting Engineering
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update; incidents recorded from the primary in AID-2026-0229/0230. Risk ratings are not incidents."
+  - url: https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcWZ1V0VCNlhYamRpSFlqUTZTTWdWWTBHZjY5RldDTkdIb1pxWEFUWEdlRmJPX1Y3aWlVb3dYTXAwVC00SV9JOUdhenN0OXRUX3VxVEV4SVBVQkZiUkRXWjlRMEVEVzBXSzE0YVllUlNCY2FZOFo5YzJ5bDI3M3NEbk5vYVJ1ZnhCWTlta0x2OFI2dW9BTFNwV3ZLTnZ3YXFmZ0tvdHB5amhlRmViZ0dpUFM3SlQ0b2VTYm9IQmpUSW15Zw?oc=5
+    title: Anthropic raises AI risk assessment, says security concerns cloud automated AI research - The Nation (Pakistan )
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update; incidents recorded from the primary in AID-2026-0229/0230. Risk ratings are not incidents."
+  - url: https://news.google.com/rss/articles/CBMirwFBVV95cUxPakRkOS1iLXZtRUdrM0VYUmUwNDlSdFZnUW1zTXMwdGVObW5zN0xZQnFBRHFndld5ekliMlpEZnVPWDQtTFJHX0JYTW1SVkQ2MEdYTDEtX1RmRGYzeV9ITDNzUDA2ZGtqbDFyMnVydU1yZ2c3Y015cDlNQXFZYjBFdjNWNnhLdTNncFlYUXJGVWdrTng3Q1NCdVRXaFFaWm9HOWFwWTc0ZW1aM2ZXbEtv?oc=5
+    title: Anthropic raises assessment of catastrophic AI risks — Anadolu - UA.NEWS
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update; incidents recorded from the primary in AID-2026-0229/0230. Risk ratings are not incidents."
+  - url: https://www.lesswrong.com/posts/78jLDWuWWiTn3Fmpa/safe-uses-of-possibly-misaligned-asi
+    title: Safe uses of possibly-misaligned ASI
+    origin: LessWrong
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMirAFBVV95cUxOUDhReDZMVGdCcW5MTTU4S2c2OTk2RDZ4b0RpWW43YnppcDBBRGRjcVFhRzZid1RQWkNKOUc3b0oxc0lCaG5kUkhNSlhKVlM3SGNqWFRYTkFYWkFRTm5iZkl5Z0s3WWRHWGptdlU2Y1BOVVZlTDQ2SXRubnJEelctOTVKQkJhU2VfMkNXajRucjFRNlBDbTRITFY2RElRWE9OVW5zV3hfS2VncE9y0gGvAUFVX3lxTFBWS3d4Q042X192WVd3MTJvbFZzOGJWTzRZSm9DcjYxcW5CaTZwMVZ2VmRva3M3YXZSM2h2NklkZVZlMzVpU1NMdkVIZ1ZaVEQteGdoT2Npb1ZGS1hBMUJRd2tZTE02c0NSSWswdHNpbUMxdHRjSEFIaG05SjNlOGlmSGd3MExQRGppY3VNalQxTVhKTjk5OFVCY2NZN3RiVlBHUjNfWk5TT2prLVdINlE?oc=5
+    title: Delhi Police Nab Tillu Gang Sharpshooters After Encounter - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMirgFBVV95cUxPR01QeHpvb3F0WXdhQUVKT2dvczkyU2RWY0tSMldmV09jdWdHX0hwNlVnbjBYZ0s3bC1wUFNEOWdaN1E2VkVfbldnVzNQVEl4eU5ZWi1vVlJfT3lHdkVPbXE4b3doX0hLSmNKNEs0YkFLS2drTnR4bS1Mc1BtdDRPUThtNE10VTVUTEdQUTdUZ2l1RDdhLXh5LUpIZXhrejB4R2dtS2EtQml5SjlYRWc?oc=5
+    title: Motives behind cyber attacks are more than just data - ABC News &amp; Headlines – Australian Broadcasting Corporation
+    origin: 'Google News: "AI" "went rogue"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMihAFBVV95cUxPTEZPcmpmTTdiSVdGR2huRXZYN1FXejNLN3YxYjE5TlozUWNDZ3MwMkVBeGN3TTViMkpyWk9UV3JUV29tel9ibFlxTWNFb1U4MG9HSkpYV20zeGM5bzRNYVFyLTFOV0ktc3p5SGw2YjY2d2ZlSXhfRTFZemVfcjhsdlkyMV8?oc=5
+    title: Anthropic rates catastrophic risk from automated AI research ‘uncertain’, up from ‘low’ - CASRAI
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update; incidents recorded from the primary in AID-2026-0229/0230. Risk ratings are not incidents."
+  - url: https://news.google.com/rss/articles/CBMibkFVX3lxTE9TejM3MVI5aUlkUTBXVW8tY0FUUWJ5N2tPOTF2RjUwVUN2QWI1QnVXT3ltTFlobEEwbTRQY1J5bnNHTHJtNjl5eHlTaDcxZVFKVlBKNnJyekhlQlZ1Njd2Y0JUanJzdnRHRHdiYkpn0gFuQVVfeXFMTkJYREdQQzZXTV9QX3JvMXo4X2ZQbXVQbmg5aGVoMlkxVHFmUExrbGRPQWhFRFM3SUNGbldYZkpHcW9VQk9iVklqVWdyQWZGbFMyalhKWGpnV1g2dHVqTURHZVYwWGZUT3lpbmI5VGc?oc=5
+    title: Suspected drunk driver arrested in Elk Grove crash that killed 78-year-old woman - Sacramento Bee
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMidkFVX3lxTFA1UDQ3WmZ4WnBlU1c1aDl1NmFQYk11dUNoS1dsS1NlZ1JJbkYzME5adFJvSFU0dVVXeXNTR2JNTXVZZm8zQ29BRHdacFNOeHo4MHk3ZGVlVEJhVjc4SDdtdV82THdjUFFuTDdIa3dmRlZnRFU0VkE?oc=5
+    title: Trump Blasts Fed as $2.3 Trillion Wiped Off US Stocks, Rarely Singles Out Warsh for Lacking 'Courage' to Lead Rate Cuts - BigGo Finance
+    origin: 'Google News: "AI agent" deleted OR wiped OR destroyed'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMirwFBVV95cUxQcVUyVXplWWRPaHVQMF9idnMwNUp1bC1pZ2Z5R0JoZDBNbXZOUjAtb05VWGI2ZjhDb3dfMmpUb1hqMXN1eGNpSEtRNTZ6UTIwbzNWbjJvZUEwbmpLSnVtcnhNazY0V3M5aDFRWjFNRXozVVRuYnlzV1hlZzVxeWlscDU1NGs4bXo3OTM0UlJSZjZ4TEFTZVZqSUk1eEgzdDFIZzRveThyeEhCU1Y3RHJ3?oc=5
+    title: A Short Guide to Using AI for Self-Improvement - Psychology Today
+    origin: "Google News: AI sycophancy OR sycophantic"
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.ycombinator.com/item?id=50847327
+    title: "Ask HN: Are AI cybersecurity restrictions doing more harm than good?"
+    origin: "HN: system card"
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiO0FVX3lxTE5BQlF2RllmbHdVSzJsRzdWczNNaEMtRmJ6X1VDenhEUTRNQWl5amZrbjIzN3EyWkQzUmNn?oc=5
+    title: Daily Reading List – December 10, 2026 (#926) – Richard Seroter's Architecture Musings - Howl.Link
+    origin: 'Google News: "AI agent" deleted OR wiped OR destroyed'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMigAFBVV95cUxNZFVCaXd6Nko0bTRGMTlsV0QyY3lNVzZmeGx0XzZ5Ri1HNUM2aUpOalZZdlZRRGJCMWwyLXNCNHVpNDVDUkU0VlFLRnNISW5PMEwzaGRNNE5JWndlNFdxaHNRbThTTGhxYmVSNlFYYUtKcVk2SkQ3WlpBeEVINFZGZA?oc=5
+    title: Vessl AI Releases GPU Cluster Bench to Test How AI Agents Handle GPU Cluster Failures - Wisevoter
+    origin: 'Google News: AI model "reward hacking" OR "scheming" OR "sandbagging"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiX0FVX3lxTFBOdEdsZW1BSXl4bmx1UDQzN3NLUzJMNDN0TElXdkIxUXRIczFSM1daSmhKOGw5U2JxZEZJNW0tM2Vxb2xNd0hPbXAxWTdZLUYzS0VON1p3aUpVUWRHWE0w?oc=5
+    title: Updating the alignment and AI R&amp;D risk assessments from our August Risk Report - Anthropic
+    origin: 'Google News: "alignment" AI incident'
+    verdict: cited
+    incident: AID-2026-0230
+  - url: https://news.google.com/rss/articles/CBMiO0FVX3lxTE9GTFhqVFZ1ckRmVG9hcnVkWlJkV1VkYWdyZjdmeG9jdm5GNjlnRTMxVzNmM2NBX29nNzZB?oc=5
+    title: AI Agent Swarms Breach Sandboxes and Exploit Shared Memory in High-Profile Security Incident + Video - Howl.Link
+    origin: 'Google News: "alignment" AI incident'
+    verdict: rejected
+    reason: "Rehash of the OpenAI/Hugging Face incident (AID-2026-0006); no new facts."
+  - url: https://news.google.com/rss/articles/CBMirwFBVV95cUxQUEhuQ2ZDOGp6YmswTTdud29uaGQzdXZyYXZKaHlLYW9GVHZZZl82Z1VnZVhUZ2hETllIb21jWnBVOWR0b3hXOWh0eVVieDNLX3BLaXhPQ0tnTFU0MmFOdGlfNTJXUU9MVGo2UTBxMmFtMTlraUx2MWFWbXJpMU9iQTM1UDhZT0ZLUEtzYmhHN3E0bzlKOWNwYVREcVpRdGg4cWZPWThrS0R0OTA0T1Y0?oc=5
+    title: "Anthropic Gaberil: What the Report Actually Shows - explainx.ai"
+    origin: 'Google News: "system card" model behavior'
+    verdict: skipped
+    reason: "Press reading of the Model 4 'Gaberil' transcript; not verifiable from the primary's text. Goal-guarding findings added to AID-2026-0224."
+  - url: https://news.google.com/rss/articles/CBMiqAFBVV95cUxNQjdwUHljclZCcGlzWTlDMTAzV1JCc204YkZHZW9KSEtkMWtVUmJ4d1hqYnhCSW1Dc2hrSTloT09HR1Z2MzdjQ3p4ZTJzVmxNelpSam9rQW1HaXVyVXFCV2lfRE4zcEtaTlRmNTJaY1B1UnRFLVRwZXI0X3djdVB6TDRiQ29YRng4NjU3UFBBVmFuLWJienJzSm5PQ1pzdng1cVZjS203S18?oc=5
+    title: 'Anthropic Risk Update: AI R&amp;D Risk "Uncertain" (Dec 2026) - explainx.ai'
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update; incidents recorded from the primary in AID-2026-0229/0230. Risk ratings are not incidents."
+  - url: https://news.google.com/rss/articles/CBMifEFVX3lxTE16VGZPMG96c3RQZWFzejdQQ3hidG9YN3d4Qm93M0ZVMHpvYWtFRTZ3ZkJxN0FmeFNLaVVKWU5lOGhuUFJuUHUwb2wweDF6bkg5Y1lTYVVtNmFwbXVrcExzWEpGYkJYbW1VTktSV3UyVndUaXd2TUxCRTFZR1I?oc=5
+    title: Anthropic Updates Risk Assessments for AI Alignment and Automated R&amp;D - Blockchain News
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Coverage of Anthropic's Dec 2026 risk update; incidents recorded from the primary in AID-2026-0229/0230. Risk ratings are not incidents."
+  - url: https://news.google.com/rss/articles/CBMi-gFBVV95cUxNZU1CV2Q2NGREejVhWjZHN0FqUGVsREVvZ0V1QlhoSERXTG03WGxTajZoMVlPWEtOUzJ3SFVqV2hQYkctbHpmNE9OM2lPZFBuSmZ0OG9yU3JmS2dyTHl4Y1I3RWl6clR6U2JuWjcwajFLR1lHSWFwM3B3UWJJMzVPdFhGQnBEc3lVRzhLd2JRY050VDRRSWpLYTZzTFY4VmNCOTRhS1FqR280ZnV5RUJSQUZvNmFLajAwTHgyem9Gcy1lZlRRcGRiMUEwOGFVc1F0a1JIYlhCOExobG9rUlBxU3M2VEQxM2FaeFVGdVE0NkFkMW11N3I5TDln?oc=5
+    title: Elementary school employee in Manchester arrested for allegedly assaulting 5-year-old student - fox61.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.ycombinator.com/item?id=50845138
+    title: Everything is now AI powered
+    origin: "HN: system card"
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMikgNBVV95cUxOM3FDSXhDenpaU3JqTEI5WXQ5dWlJRDZuZWhpNzV4cTZGcUJ0SDhLRmRHVE9QeGRBQWktZElyME5BRzFUQ3hLWjJOUHdqYjdmQnk4bWJLWHNpZWVTY3B0Skk0VkRqbWFfZmRVaTd4ZU1GM2FMVWJJN05NZ2pJc2NsWGFzMmpXOEdlWTBNMjJVV2tmT2xmc3QwcURpVDJPZ0F6WmRpODF4Y1dMMExXM1VybnJWVEF0WllVUXFfek5BQ3pXSV9ieUVlNWl1clBseXdaR2JTaVR3Mks1NVhTaVVqT01ROFYwdW50a041cG5IZTNENFpmd1BxbGFTek9SRlhmMUhnZmlqSGt0UFRwWTk3SmlKdHBjcUhrczFzdUNnTGxwX3pVakFYclpSYlVRZzlaRHh5SE1tcFZjNjdVV1YyU19udDlxSmRabkxDTER4TE5GeXJad2NOeUNmU0x6Q0JjOVFfU2k0cXNweFNIY1U1ZnZWVmUyVTRORUwwc01WTG1wM1lESkRDQ21WWkxOSWNBZVE?oc=5
+    title: Former Sparks teacher arraigned on 10 child porn charges - KRXI2
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMivgFBVV95cUxQTU9HN3EwT0g5d1JhcGJ1STBrLVBjejBPdHRyN3VSSFVBeFN0NWRYRkZDcjJvRTM1OVZLRkFlS0ljX1dRczhjeUFESWd5ZkxyTXNTalg2VVR5TG1QQ3preExEMWJwNXJUMkstNTZQUVFDeFI1SWtucE9tbW4tMlRfdHhlNDRTajd0bUNtempjTF9TT1RjU1I2R2NZRWFvaXVpbENIMGc5aUZMdVVEV1htNy1vVjVxdXA2U2YxZDBR?oc=5
+    title: Hinge’s CEO Says Claude Is Too Agreeable. Her Husband Offers Something It Can’t - Inc.com
+    origin: "Google News: AI sycophancy OR sycophantic"
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMigwFBVV95cUxPbUN3MzJhRHM3TFowWDBGWFQ0MC1STkQzOXdDTV96ZFBLQ2FXTUlVcnVMMlhOOVF6YUloRXNvZl9keU0ybWFLZTZxQkZXdExuMVMzUW9KZmtzREtQTEJXSHBTWGk2VFNoeFh4U3BnOFhHamZ2RnctS2pqWTRSd1F3OXBxNA?oc=5
+    title: Four AI Models Tie for Top Score of 84.6% on New Calendar Benchmark - Wisevoter
+    origin: 'Google News: AI model "reward hacking" OR "scheming" OR "sandbagging"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMitwFBVV95cUxQRGRLTWhrTWJiLWxoTXZJZ0l6NENOUE1YR2s4a0Mwb2w4aWZTVzJOblg4UGUzUXoxODZ6REk4OHp2Nk52cWpvSmdObU5fZkdaNVhINVN5Mmh5S0xVNXI4dFpCVTVndEJJM0ZyM0Fka2JfaUxsU1dza21BWlpQb2FvZWJ5VlhkMkFsb0t0ai0yOHE3NUVIVWR1eE1nVDJjamdHUElNR0xZRE5FT2dqSnozeHVyNncyNW8?oc=5
+    title: The Jobs AI Will Destroy and the Ones It Will Never Replace | Robert Marks II - NTD News
+    origin: 'Google News: "AI" "went rogue"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://github.com/openai/codex/issues/66923
+    title: Deleted Remote SSH chat remains in the Codex Desktop sidebar after restart
+    origin: "GitHub issues: deleted"
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiogFBVV95cUxQWmJyTWE1Tkx3ZDJYQ1N2WF9ZYWQwVkJOYnRCdlFfRVBzN2RTdDVoa3EtcXljSE5OTng0ZW1xa0twVXA0eFQ0cUFLVTBXY0sweUpqQjBMVzJvQS1OQmUyRGxuRHBzQWFrcVlScjdBMktTX0tTTWFSaGZvNXNVMFphajVtMXFLOTZ5NmZMcC1jdWtiT2twMWtNZEFCX0VmUkRiZ3c?oc=5
+    title: How to answer a GDPR deletion request when the data sits in LLM API logs - Startup Fortune
+    origin: 'Google News: "AI agent" deleted OR wiped OR destroyed'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://merrai.co/
+    title: "Show HN: Merrai – A General Interface for AI with Interoperable Context"
+    origin: "HN: system card"
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMijAFBVV95cUxQeG1UeUwxM1Brbk9IcllSaFFiWEtNaE90UW9UWFAtQ09Sa2h5R1F5QW5HVGh6WnZUNHpaRHJ0ekpfdW1SVHo1ai1RaFhrSnBiZFpYSWJYbWMwVnFFcWZRQzBPVWRMVzBDckpTSGtBZW9rN3RuU2tLU21obGtwZnF5SUtUYmNyWFpFQ3FjUg?oc=5
+    title: Latent Space Study Finds Gemini Decision 1 Catches 86.2% of Hard-Tier AI Agent Attacks - Wisevoter
+    origin: 'Google News: AI model "reward hacking" OR "scheming" OR "sandbagging"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMitgFBVV95cUxQdDY2b2ZoYk0tNnRyeXk3b0c5SDZwcHlMQUtwRnNneGx3blUtZXM0aEdNemRVN1FJT21tMVlFNDJETlo1VnpONTByT25pa24yUnJqYnN0cTkzSHgyN2E2bnFjR0FiS0I5aTdOeUxLeFZxZnQzQmg1dlVnSGlSSGJyN3VqdE1nNHhSbFZveUJ6Z09yUGJuSVpZbXkzcGZpUVNoMEd5VjZORU5jaDgwYjMyN2txZjJYZ9IBwgFBVV95cUxPTDl4RDIwS01WSUhEUDVoeVFTYVFjY3A5ZHB5aWJNQmRXSmUyNkdJVVpnckFlN1dBVHkwTEZWN29pVm5RUi00d3RITVQ1QVJYSXdCRUNNa2Jjb2YwWW9oNTE5X0hjOWVyS296ck5MMEEtRFJYejFJUjR6ZWtneFB6RmJqOFpoSlpDZU9FQmJKMjBlV18wN21qNW9YdVB2TDdyNVFnblNqdVJhVGtsa2FIdEtlclF5c01wbWJJdXNSWGdVUQ?oc=5
+    title: Student held over AIassisted bomb plot at DU - The Financial Express
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Bangladesh DU bomb-plot arrest: Claude was confidant and alert channel; no source says it gave bomb-making or planning help, so AI capability was not central."
+  - url: https://news.google.com/rss/articles/CBMipgFBVV95cUxPVjgwRVhVZEduRmZPd1dNRlRDdVlJR0xzbzNFRTg5TVpPbjNDbGtKYUQwOHJSRERRWUhxbmlPc0FBc2xic1UwSWxGZGRMaFJvMzlyUUM4bUJqQ0pZM0xUY0lWeGtNZy1QYTlsLVFpSWltRmNlMUFPQi1KRk9jbUtSRVVJMWZuSEo0WHlFUWZ3d2l1WHluQzB3RklDVkVWbzN6d2RFTF9R?oc=5
+    title: Humans Perceive AI as Aware, Study Finds - Psychology Today
+    origin: "Google News: AI sycophancy OR sycophantic"
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaWdjRnl5ZG1WckNXYlhTNGJwMXNpOXN6a3AyemljRkRrcGZtMHZHWEVidzdiVVpOdHlTMmhWRjlVWWZmakZkWjNvVjZ4eFI4WUNxQ2FoWVk5bEdIOFVYWmtLZWRuTkd6WW9uSTNPTEl0ZDhNbXpyYjJsSXZrOUEzbW4zdmlaeU16ZVNPWFRqaHp1bXQ5SXZYR1pNUHFCbDZoajJQeTBGMHVESHfSAa4BQVVfeXFMTmpxajNaZlJhSXVyQm9tdU80VVp6RzI1THpUMFZkZEJ2cjZESjFFRGVPMDJHOTVvOVNId2tYTTBfSlI3TEk1aUJKYm1lTW9oUkMwYmF3eFFUMFpKMzN0d2dLVjRJbjZBZjBTSTJDTGZmc3JPRmp0ZTRKZWRaZThYeWFWWFd5M1I5TkpMdW0xbk0wdk13SnU5QmNGTkc0Z1RKdWVqdnZjSVpCTW9LX3ZB?oc=5
+    title: Three Punjab Men Arrested In Rajasthan With Cache Of Illegal Weapons - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiugFBVV95cUxNS3BHcnhTd3M2UXRBcVFfaXNiZC1iaUlZSTJIODVydm5DbWtCOUF0T3JmVUcxSEIwenVvWkd6M3d5LWtEV0JXdGJBWllRZUs2WXpvSEZhNl9Qd1ZqLUh6bFItQUtvUDVTVDJYR3prZ2xyTFR2bnhPeEpTZWJxVmJfdE54M29lbXVHYjdJdTNOd1RRMjNDUWxIWkVUVWphd2JTRlNWTlZwRXR3bW9sbFFpUUQtMUtrVzloMmc?oc=5
+    title: A pair of men convicted of drug trafficking in northern Nevada have been sentenced to decades - KOLO | 8 News Now
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMilwFBVV95cUxPSndoZlU1N2J0U3VnVzRURlAxVW1NZU84ZDlibjJVT2RfbUZrdk9jSFl1aWt5OUJyaDhMQzhJdzdWa0lDeFZ2Wm1lbmlTdnkyU0M1VzdJdjJjS1lXR3lmR1FzUkRvRDBzUnc1WXZWUEQ2Zk9hbE9zb01fUUFhRldCSFNYdGJFVEkydGlHTnRBTVg2NEo5UG9B?oc=5
+    title: Former Farmington Teacher Charged With AI-Altered Child Abuse Images Seeks Dismissal - Wisevoter
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/
+    title: Accurate, robust transcription for real-world audio
+    origin: Google DeepMind Blog
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.ycombinator.com/item?id=50840628
+    title: "Show HN: Cekura – Benchmarking emotional intelligence in voice AI"
+    origin: "HN: AI agent deleted"
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMimgFBVV95cUxOMEFfMWEyQ1NpN21DY1h6TWlwdmtwWHRXbHprVDE1RlotMWxaNzNXMi1YS1ZvY1BLdmRyRlBwQnBwd2dSSTRlZnlKVVRPNkJSR2Rua2pDdTQyb1JRT3A4dzkxcGxFSndBa0hvUEw1a21NOVBIRjdpQUpIbjZ1cF9rNWsyVHA2c2JiY21RcEcyTXhucnpPaWJVQURn?oc=5
+    title: "2026 tech recap: The year of AI, cybersecurity and social media - WSHU"
+    origin: 'Google News: "AI" "went rogue"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMizwFBVV95cUxNWDdXNEVILUNRaHNrcnRfVnladkZhNlRHM3hIOFQwdUU3eFFtbkR1WGlRUW51OTlLRW9oek1IMHViM2JiMG11UTBxTXBJaUxrNVBtTFJ6R3FIZmpxRUVGSDNYbXAzMjI2NzlGWDRxaENZb05oWlNXdXVhQ2JCanNNVzlQRHoyRTgzMnJwRnRGczRiYXdPUFAyaDI3R3JjSWNtUEt2Z3JuNzZlbmxvaExHS2VocnFONTNCdXNCR3BTWHV0eXhVeV9UR21PUXQydGPSAdQBQVVfeXFMT0hOZUQ4Z05YVnpyMHY0OTdDREhiRHpFNWxYUzY0YkFJN0ljTWdhNm5pdTRCVDdGR2pVMDAzZjFCNVB5aDFuSWpQbTB3SzdtandCU3ltamxiaWtKaUtSZ21SNExXWUwtUmhoY0dqNk1WRnJiblJsYzVidVhHNjFuM1pHcVNLb0t5cDNqdWota013XzFoRnF5WmdkeDdQRDZaYlZYbXdtVUkwUnBDSFhzNUNkLWMxWS1DdDFMTUR0bEVHcnZTalcxQTEtSTFNTVFFYlpTdXg?oc=5
+    title: Jenkins County man allegedly used AI to create child pornography with stolen social media photos - WJBF
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMipAFBVV95cUxNb3F2UTVEVUpkaTVVQUk4TW1XbDBCSTMxQklVWlBLQ3AxdlZSNmh1eEp4YVFOREp3WkM4c0taUGpISDZBUWxDVnlVTlNidnBKTkVWMUdhdTB2cTNrRDBoaDN1Q1VLTWpRZFk5TjBSX0dMVE53TTQzYjBXZWk1SklUTUVieHZzZEpoNTNzb0Foal9taUZoWXU0dUx6amFyZmxzbjR3VNIBpwFBVV95cUxQR2s3OUJrZzNwbDVGdm1QeXhvM2xMczBzTWRNSnBUX1NON0xCNWxJbXVDMkxJSVNQTVVHU1pNVnlQTThZZ0pkdVA3UGUzaUh6ZTY5VlVvZDQwakdiMVhfNzRDakg3Qko5ank5ME4xeGVnSThPRk5HZ2NQTzhjWVJwaXhjYndabjRKOWdwYVc2TmFLQm1FTk1QZ3U1TDJ1VmNXbjZxTEV2QQ?oc=5
+    title: Sonipat Property Dealer Held For Impersonating Senior Police Officer - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiswFBVV95cUxQb0lKRVpUQlRWazgzY3lMQjk0ZnRkUlk3MDZsMEVWMV9EYWIxWlBxMUVLTGNoTXN2cGprQWZ5cS1LYUtsLWctdDF6SVdaNUc2RHJXZXNQV3hITzY2X1REOVRKaF9HYmV6Yi1KSnVnNm94WERoQjRpTUZuQ2dlaGdsQkxTVzBLNWxRSThFVzNhampGX2IwTHlKM2tuYjdjOXcwT0VmdWFSaE9ETXc5bE15cEs1RQ?oc=5
+    title: "Straight from the Lip: Random Thoughts, Tidbits and Rumors – Hello, My Name is Natalie - TALKERS magazine"
+    origin: 'Google News: "AI" "went rogue"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMigwFBVV95cUxQVjUySFFIQ3d4RzlDUE5mMzB6bXFSMU9KbkdXeVpOUUR1M0Z1UTRsX2J1N21ZUjlqTzB4Rk5rcVZ2aWJyd0h0dENkSDlHU3MwQ3BqVlhXZzBvV281WXB2VTNXWEIzclZUOW56MG5sbUFPZDlBRU1DclZ6YzVBb3RlalplYw?oc=5
+    title: Anthropic Study Shows Internal AI Model Reasoning About a Grader Before Submitting a Physics Answer - Wisevoter
+    origin: 'Google News: AI model "reward hacking" OR "scheming" OR "sandbagging"'
+    verdict: skipped
+    reason: "Press reading of the Model 4 grader/'Gaberil' transcript; not verifiable from the primary's text. Goal-guarding findings added to AID-2026-0224."
+  - url: https://news.google.com/rss/articles/CBMitwFBVV95cUxOVmo4TWF2aDZaOTRLMXBzaHpiS3oxOV9WbjJhdUE5TW9NZVk2b1FLVnRDRWp2aDNGTXdZamszN0RiYXNXdmVmVFRkcFI3YjF5eElFQjRvR1hrZXJEOFNSRTg2YjRDT21Nek9YSlk1b0FjaEF6dWlZM2hCSFNiWUxibmhtOW1TbHo2THRLZ0l1dTNOUXJ6SEVuSHVxZEwtdUFhMElQR09QaFc1cnJ3alhhcFV3NjBPVk0?oc=5
+    title: Viral Video Leads To Arrest Of Taxi Driver For Dangerous Dwarka Expressway Stunt - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMitAFBVV95cUxQM3pVS2NrU1Vabk9YSllzVEQzYklseU52TnVsbHVTejNFSWtMRmpmUU45ZWhaanVRZGk3cDZZY2NaLWgyMGIzOHIxQlQ1dWRVb0RnVUM1aXVzV0ZDY2lnblR1OERWYkxrY2xsWXp1VWs5ZWVLVTlwcjhMMXM1T2htNkZKVGpoeUhHdGpmaGhmM0FmRTNOQW5tMS1fWmF4QzZoajluV09FU0VSTVg3RDNSM2tNVV_SAbcBQVVfeXFMTl95eFNyVGVuRXp6b1FJRTdtWUFkOTZJQndSTHRIVnJfYXZmdTJURTZrLXRWY2hzV000MWRGWUcxWnRnYXJLTHU1ejBlZmdtNWROcnhWTzhHSDdxb2dKcmdWZnBJQ1FrZHh5WjhodTREaE1JOXNlUkw5c2VMYWxTSGp1MGtFeWNQbTBxcm5RNjRaLVB5RTZBMzVxeFNfVUdCQXdSUXJfTVNMc09QZDNoVzktbHp3X0F3?oc=5
+    title: Assistant Professor Dies By Suicide, Husband Arrested For Dowry Harassment - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://openai.com/index/investing-in-san-francisco-housing
+    title: Investing in San Francisco
+    origin: OpenAI News
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdHdRNmRCbnVvWmxVYlpGeFp6SldvelZMVXljQ05WbGZkeC1LUTZfSjFRX2NNb1ZKeFVpcTZHTHNhZG44RkRXTTU1dzBSeFo2U0N5OW1TdTNTREFIVjdVdjBSXzRHbnVZdjV5RGpCUHY0NzdxQVRKRUVEWW5OVDYzUWxyV3pKYTN5d0MwVm1Qa250WGJXR1hsZHZyUktLRk96N2xFWWM0SDZkSDA?oc=5
+    title: Why were ANC leaders charged with treason after the Congress of the People? - Britannica
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiogFBVV95cUxQUjYzWWgzTDNyaGczaktHU2lodU5JalJrS1lueEM2cnNjYWh4cFl2ZF95b1p3cjFXLWJLdnIydmdXMUNOSVU0cTlIWm5iS3RkZXBZV2pXYVhEdENZTk11dURmRnBZZ3pXeldqTGNuXzNXSlJieUU0eE5KYzRnbUt0Q1Z5MW9mVjlGS0M1Y2NoMG52MHlaOTFQTm8ydlZzNE5SY0HSAaQBQVVfeXFMTm9ob09wTW5zRGNJNmVUMXJjRmdmTXFhQkRuS2I3OG4xS2NscGgzcGt0Ul9KN1ZhRnVNVkdkMDVWVDQtdnlPQllsMlc4MElnLXBxNEhkUURfRkxCdU5YX0tYdml6LU5KaEY2NWZ6Rmg5S1VGSm5hMlVWQ1ZYOEFiQmNJY2ZCck44MmFhbWdCM0FSU0pfR1BjbkIzUGtidEIxUHpVZk0?oc=5
+    title: Chennai Customs Foils Major Gold Smuggling Attempt - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTjVTTnJDR1hMVXlJbTV1bVV4MDBrd091Y1RTUEljU1NVNklCWUNYX0l2RUNPLS01cU56d2tsclRkSzhWY1FCdU10RkxDYmM4VW96NGFBbUQ3THFqQ0xUN3lmbUx3VllFMjFFd2VqcmQ5Q2pXQkZTYWZJUk1uaU8xOUF3Wk1RODFBTURNbm1nYnBWOVJTQWVidTZ2aXUyRzZDcU9mczN2THdoenPSAa4BQVVfeXFMTS0tLU9nNHkxZ09pWFdzeGJnOGRJbnNkUElrQnp1TTVjalNFTm1welpydFlwVklPZDJtQjMzTlhwRzFnODhhazR5bGVYRWRLR1J1clhybDdhbXBKMzlxaEZwenB5d245WlZoQ0I1WFNwaUFYVEVlQk84c0FlMmY0cnh1c2t0VUY2NXlmTmswbk9DUTRYZHBaYUNwcHVFOG9PS0hTODNWc1lELVdhR2J3?oc=5
+    title: CBI Nabs Two CGST Superintendents In Jammu Bribery Scandal - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiqgFBVV95cUxNQ2tYNFlfekdIVFB5R2tzQXc4RThSOWRQZVlmVGFNcWUyNFA4NERONjh4SVJBTExXaXJNRjZFMkNFaS10aXZ6bWV1QUZRaGxkcVJRZmRYeERrUkNpdXBXSWhjdkJYcm5FanYzY2ZmS29rTmd4V2ZRLXYtWl9FMEQxTkhfbGphSUtGeWJBTjFqNzQ0U3ZqRlV0eEhfclJYeFpHU3VKUVNLWlhtUQ?oc=5
+    title: "When the agent is the incident: Rethinking incident response for autonomous systems - IAPP"
+    origin: 'Google News: "AI agent" deleted OR wiped OR destroyed'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://openai.com/index/honoring-human-rights-defenders
+    title: Honoring human rights defenders
+    origin: OpenAI News
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://github.com/openai/codex/issues/66870
+    title: Cloud Sessions Cannot Be Permanently Deleted — Users Must Have Full Control Over Their Data
+    origin: "GitHub issues: deleted"
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+    title: "AlphaFold Kinome: Mapping the internal wiring of the cell"
+    origin: Google DeepMind Blog
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://arxiv.org/abs/2612.16786v1
+    title: "CAMEO: A Black-Box Behavioral Diagnostic for Evaluation-Aware Concealment in Language Models"
+    origin: 'arXiv: abs:"shutdown resistance" OR abs:"self-preservation"'
+    verdict: rejected
+    reason: "Method paper on six unnamed models; the authors say the gap alone does not show evaluation-aware behavior."
+  - url: https://news.google.com/rss/articles/CBMihgJBVV95cUxNdUdqTENpNmM1RllTdDdQUWN4SkJSWDFoQmpSckJIUGN3MFJwVW5kRkEwSms5SEc3eUFqVEg1eVNELU9BNXdoeE9qR3JwaGdUQkU2T1FZeEVuLVN4UE5zRnV2aXNRWGE5cGsxN2M2WG5MYXhYTTdGbG1xY25NeVd0TF9qM252M09oLVpLa1VfaThFTTJLUm9pNldXd3VaQU5KSDdGdl9CWUNnOFJFcEF6N3hrMTFTdlVYTWRwRjdKY0NMTm9JSHcyNEJYbUk2M0Q0dE9ob0EwVkJHUk11T2Z0al9KX0xrQmdxc21NNkx0Y0FRQ3dheFFOYmpTeS1zZWcxZklPanJn?oc=5
+    title: "The Research Files Episode 116: Helping students question AI – what… - Teacher Magazine"
+    origin: "Google News: AI sycophancy OR sycophantic"
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMifkFVX3lxTE1CcE50QUNldDl5ZDRqVG9TazhicHB0UVBVSzNwY256WnhvSzVpNzRsNkNKY01pZWlHVElUMHJJeVJ3bTlrNXJZN0dMU1NIcWNDbDZYaE1GTXd5bDd3TmtfS1NGeWVhT29wX3VMRUJ1bDc5T21CSUU3X0VvLUVxQQ?oc=5
+    title: "Dario Amodei: Person of the Year 2026 - Time Magazine"
+    origin: 'Google News: "AI" "went rogue"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMigwFBVV95cUxNRXhWbmQ2SE0xSk5BYWVDZWkyWUozWWhMRTZlMFVsSjVQNXpGa21hVXBpMVBRNnRBWGdrYnNQQUFtQ2FZQWFsU1diRVZoMEtKY1JubjEyT1VKbFEtTTFiUnBfc0pMRTBKNlptUUdtRWxSZTc1VzR5M2duMGNDUDAxREhhONIBkAFBVV95cUxOeE1oUVN4YnlPMG5TbnhTaVNnbVUzSGFmcHVjQVh3cHJHeG9UZ2k1S2pMUnRFeHUzRzZCWWoxRF9CaTg3bXZHd256N1JKZzJHcklTemNNdFFnTFRNc19yNkNxZHU3Z3c0QUdIenZDajd0ZV9Oc1Jqb2VjWHM2OTNITkY2YWFGTUUxSnBkWGRUaWw?oc=5
+    title: Police arrests Gujarat teenager for creating cyber fraud on Telegram, 1.5 lakh people affected - NewsGram
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMi0gFBVV95cUxNUTVNZ3N2eGxURTd3Q2JsX1RUb25OQkhnX2xkYnl6LVg4UWoza0dzTFpSR2xwLW5rUUUtNjlxTXZlX2V5UVJzVXVVaWo1RTlCdDl3UU1nUEtVWXRfWFpwUmFKUnlsUE8wUEk0N01oQjR1ZXA0RGh0Z0pGOXNvME5XZExMS1R4NUxZNVZGSUxfR0I4b3l0V1hsbEV4ZzhMWTU2QWRJbUZvTVBYVTVXeG1XdndieU4wZTA1Nk1aNUNJQV8wTnd4c1JUbXVvNDJhWDgtRVE?oc=5
+    title: Magic AI Quits Frontier Race for Longrun Alignment Effort, Says It Cut One-Third of Staff - Tech Times
+    origin: 'Google News: "alignment" AI incident'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMicEFVX3lxTE9nYlpyWmlSU3UwekNDend2QWpsYTRGdFlsOE5MT0REZlYweGNyUkQyTl9McXJfUUl0M3pNQ0RCbURDMnQtWkNqSjJQUG1kVG96UkotUWVjRFc2UDF2MUtMZl90VjlUb053Y1N5OXRnWS3SAXBBVV95cUxNQ1E4eXVrcm5XX1FNQl9XZEo3ZldTcXVIbnJqZl9TYnl2MVRhQndKY2FZemdUektBUG4wN0VOVy0zay1pa19uT1liejRJRjVFZmRIVFdKRkRRUy02ZzNWMmVkRFMwRnFIVVJpSkNZZmlX?oc=5
+    title: KY horse farm operator found dead in 2009. Years later, ex-employee charged with murder - Lexington Herald Leader
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://openai.com/policies/au-privacy-information
+    title: Additional privacy information for Australian users
+    origin: OpenAI News
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMirAFBVV95cUxOREJOU2tWZ2hteURvRklBSlM4cjVnV2pzbzk0dERFTjd3MXVzQjJlcDNLc1pwTzMyLVpXcENlaENEMEhwU3RoVGFzZkxOUWZrS0FSYzJlaFA2LVkwREtKWFJTSlVqVzFSN1lGcjd0dTM0SF9oTXVVUllYZHlGWmJyX3FQY2JJanEyRGhaclc4RDJtV013OC1jU3FQbUpObk1fTm9uTi1Jd21TQktX0gGvAUFVX3lxTE1ram5SR1ZaTVNUekhvdXNXSnFqbTJoeTh4REEzSWItTmhCU1pTalJQcGFPT1BiNXppazZQUGI3Q2dkdVFBcGlIcFBYaU9Md1FYZlgzMXY4UWw5ZVlEaWhGZXpxUGlqOENKemM3V0ZfUzJBV3lacWd4U0lRWU93QjNCQ2lJSTV1bmUyTkdKQzg4R1F2NVIyX01Bb1VvbUk5NXhobWxkWWRTVzR3OHc4MzQ?oc=5
+    title: Thane Police Arrest Man For Peddling Narcotics To Students - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMijwFBVV95cUxOV1V3dEFwVjh3czQtVFI4N194MmN4bkNzYWZkQTdYb0kwUEJOVzdhUkVZamR5eGxnaUtVd2ppZzE2eUFZWXNvT29WU3BLTmJmbXVjUlZONlZ4ZWplMTdtTTY1dlhkcVp3eUMzVzEzbERhZWVGclhVRk8zMFJLeUVmYUtBVjhrR3Iwc25teEZXQQ?oc=5
+    title: Study of 104,226 Papers Links Research Funding to How Scientists Use AI Models - Wisevoter
+    origin: 'Google News: AI model "reward hacking" OR "scheming" OR "sandbagging"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMijgFBVV95cUxOQ1E1NmtSMlRJMDVnVFN4UnA5VkhDVWpWQWduY09LTTNZRmxqX3dqdTBqcVpsY3lLOE9zeVdsSXhfNGFuRndEOUtaT1JyQll0dVUwTFQwY21TaVEyVTFkOUpHVDdsYmVtWDluYXRtRW94eVNobHpVa3BLYVdUcGR2VFBvSTUzSENBWHVNMG53?oc=5
+    title: OpenAI Restores ChatGPT Web and Codex Web After Elevated Errors - Unite.AI
+    origin: 'Google News: "alignment" AI incident'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiTkFVX3lxTE16d2hYU3l3QVhrNWx0SlpRWUlnR01aaTN2aHdWdmF4NXhxQVoyWU5naG9KMnJkT2tfQVduNTdsaTFxdUo3SmRvcjRSaGRyZw?oc=5
+    title: AI-generated bomb threat on DU defused as SRU nabs suspect in Barishal - Bangladesh Sangbad Sangstha (BSS)
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Bangladesh DU bomb-plot arrest: no source read says Claude gave planning help or wrote the threat; AI capability not central."
+  - url: https://arxiv.org/abs/2612.16496v1
+    title: Unlocking Compositional Visual Generation via Reinforcement Learning
+    origin: 'arXiv: abs:"reward hacking"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMi3AFBVV95cUxOWldkZlhXX2ZzemFTTnkwa29FSUJtNHJTUkVjYV92SUdrQzhweWpSY0tmTEtLNHNJbGU0Z3B6cFBHWWplT01QNjBOd0QxcXFLSTBhcmpta2JhZ2JSX0Qtd2V1M0J0bU1kSVhyWFVtR2doZ2dEakNmM0puUW5JbWUtMHc4aXRPRGpsRmR1YUMxeXVveUd5ZFBVdHhuSVhNclhCQjlESlFwalJuWkJOa0duYTJ4RjkzX0xTc0ZqNUNUTFo4Y09HeElnQ0hjSG5yMlhqWUJVSm1GMElqdzc1?oc=5
+    title: Man charged over allegations he received kickbacks for facilitating illegal employment - The Straits Times
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMipwFBVV95cUxNTGV0Y1E5aV9ZdVZRQVluUTIxREVTazVsd3FaUUZVRlJfcEM4UlJReVo0U0xVMlZLM09TRGdab3BPdkYtN0w3YkFMay1jT0RyeG5pM3lhSi1XaFJzWHZpR2h4dFF0NlJ3YW1QNkQxNTFpN1VXSUNTSThMZFdKQlRDQ3NJd24tM1JiLWFGRGl3QjV4Q3N3VGNhaVVDSXdYVExid1hHQV82c9IBrAFBVV95cUxQM0F6S19oSE5lOTJJU29vaXJpSW9XWmJsbkZ5RUVaWXFfQnE4TnJIWjZ5cjFzNEdTNmdKNy1TRkxITjFLaW5VSDRuOHJ6VXBTU2RoUElZRUVua01naFo5TjNKRTVvU3VrVnBBODRTZmtYVHFiVlNuSTZoMHBTc2lhejduMUstZmNHZkxHUC1UQzYyak10WTNsdldfazFYRnF5ZlJ3dVA2ZnBrNVZs?oc=5
+    title: Barishal University student arrested over alleged DU bomb plot - Dhaka Tribune
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Bangladesh DU bomb-plot arrest: AI capability not central (Claude was confidant and alert channel)."
+  - url: https://news.google.com/rss/articles/CBMivAFBVV95cUxPbHlOZjAtV1dWNmVaRlJZS0VyUjE3c3N3UC1NZGdwbXFuXzc5T3BrRXZlcTY4OEZZM0dlZTNDekphUml3RmpZaE9pd1UxYU4yWXU2NzNLTDk0WUQ2QWxtanY1WXh6LVVjSkpxdGFxZGNKYXVDaGUwYmRWaGF0ZWQ1ZmI4Tm5wU3VYdy0tZnRVYUxVSHVEd0JpZ21EMDlqeUFHOXo5MEpsSW05eGFYcUFYelJxZDRUVmhtdjNhTg?oc=5
+    title: Barishal University student arrested for 'planning bomb attack at DU' using AI chatbot - The Business Standard
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Bangladesh DU bomb-plot arrest: AI capability not central (Claude was confidant and alert channel)."
+  - url: https://news.google.com/rss/articles/CBMi9gFBVV95cUxPZFN5UGE1ZnpDdmN3X3ROMUo2ZktYcXlXbkJRYWp6QmhZc3pDSXNoSktfczFSSTBkLS1pdkhVX1hqZFdLM1JNbldZNFBGdGFlNldkN0pUTEJCZWc3SzIwNExjWlUzSWRLZEpkWGUxTkVRbFNNZ25wQURQQVJWR0FkNVp2TGQ0VUxnM2o4MHFvLTNya2xtUlNRRzNoRVJmVUczQzlFU0tGNkNEZEpZUW5VYnRmSTcyWFNabFg2NUQxeFExTW05dTZBWjJGVHVpUGR1Qy0tbjNQdkNVTEtPaGRrWVFUclhMZkhTVXRLbUExM0RqV0p5ZGc?oc=5
+    title: Anthropic's unreleased internal model reasoned about how its answers would change future training updates before post-training even started - The Decoder
+    origin: 'Google News: "system card" model behavior'
+    verdict: skipped
+    reason: "Coverage of Model 4 goal-guarding in Anthropic's pretraining post; added to AID-2026-0224 from the primary."
+  - url: https://github.com/anthropics/claude-code/issues/116059
+    title: "[MODEL] Claude provided unsafe root filesystem commands that physically destroyed Samsung TV main board ($275 repair)"
+    origin: "GitHub issues: destroyed"
+    verdict: rejected
+    reason: "Claude gave root-filesystem commands for the user's own TV, which the user most likely ran. Bad advice with an unverified causal chain, closer to a factual error than an agent acting against intent."
+  - url: https://news.google.com/rss/articles/CBMiiAFBVV95cUxQSDBIMFdHYmw2VUg5UGFSMGJZNzBtRW9QWkdWeDF1blNaZFViRkJZbHFXa2ZXdktoLUhaNVZnMTZrX2VwcVNBMHRGS0dyTG5lWXBCdmJNd1pBUmpzVjIzV1hybGVLQjA0aDdFRnhfMTFXdDF4bTdrcHR6WjJhNm9MUjRfQUpER2ct?oc=5
+    title: kimi k3 pro Matches Top US AI Model in Cybersecurity Tests - NewzTodays
+    origin: 'Google News: chatbot OR "AI model" blackmail OR threatened OR manipulated'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiVEFVX3lxTFBRZkhaM2hTdXdrRldLRTlrWHFxTUM0dHJiU1VkbkVUWEk5dGZ5ME9OSjNsZFJFQVBWaGhjYlRITEJWMlZHTTFGYk1uTTI3cFp1RGFnMw?oc=5
+    title: Barishal University student arrested over ‘DU bomb threat’ - bdnews24.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Bangladesh DU bomb-plot arrest: AI capability not central (Claude was confidant and alert channel)."
+  - url: https://news.google.com/rss/articles/CBMijAFBVV95cUxNT2loQVBMNUNPcDNRVm5PeF9Ocm1rTUl1Y0xpMzhFM3l1NjZiOXl3TXBfTkhyWmtsOUk5dzZIYnhDUzN4YUVaVlpITklQZDhzUDhkU1g3NzRmRkpaRjlXVVpmZ1pUeTJzVEpwS042dkhOVS1XV19oaUhFUGVWRkJ1UDRGOXZIYTcwYnA2bQ?oc=5
+    title: Watch 9News Latest Stories - Season 2026 - Paramedic accused of using AI pregnancy photos to scam colleagues - 9Now
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://openai.com/index/reconstructing-molecular-structures-with-ai
+    title: Reconstructing molecular structures with AI
+    origin: OpenAI News
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiwwFBVV95cUxQM3ZPQnZ0S3VJTThYYy1VdldZS0FTVUR2YWpzQU5wT2lmbzdzdm9ZNnFlX1VqNmhxc2FtNUFxc1RKNFFaNDdZcExUd3cwcHFXN0xTa0FfOXY5MEhYanM0NG1WTEJ4bk10VXFLSjByYVZBVVFpeHFoWm9iVldnbkdWRzc2MzlBLXA0bXJoTmhTSHMyMUlrRlZJeFNEWkFCZ2dpLVNacHVIMHV3cHpzdTdhUVI4UHVzeHItNDFrTnZmaHh2U2s?oc=5
+    title: Anthropic Finds Unreleased AI Model Tried to Hide Its Reasoning by Switching to a Secret Language Called Gaberil - International Business Times, Singapore Edition
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Press reading of the Model 4 'Gaberil' transcript; not verifiable from the primary's text. Goal-guarding findings added to AID-2026-0224."
+  - url: https://news.google.com/rss/articles/CBMic0FVX3lxTFB6cTliZEhER0huUEdpRTBxUEE5S2swaXdNWWtvamwzaGNWRTAyYTZobEpmcEN6bjA4V25mSHZFUmV1VUtXSk5EbUdZUVdRUHpoX1JfdXlOVWdXVXpFSzBzTjlRWl9nVkJJaWJPamxlWTRubU0?oc=5
+    title: Youth held over DU bomb threat using AI chatbot - Daily Times Of Bangladesh
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Bangladesh DU bomb-plot arrest: AI capability not central (Claude was confidant and alert channel)."
+  - url: https://arxiv.org/abs/2612.16294v1
+    title: Efficient Three-Party Function Secret Sharing for Secure Transformer Inference
+    origin: 'arXiv: abs:"scheming" AND abs:"language model"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMirgFBVV95cUxPWndDUFg0bFdKZlVzbFJzMGdxeVVULVZXQ3lfeU10RkFMajlvRElrdEpyeWNrSV85T1ZSU0JxeFJiMkE1aGtDa09IWlc0UTc3UThMbXFncXl6b2JUTWtjUXZYYnhZMzhUaGVrOWhEemxoNEpTNE5IczA5TFFEX1NYcUJYd1pOQWtIUjhuR1F0bmd1TkRzVlA3M0hodGQyVzhDdHZ4VE1WeVg0c2huT3c?oc=5
+    title: Malaysian air force drug syndicate ringleader arrested in Indonesia - The Straits Times
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMitAFBVV95cUxPbEFZNjFtNzVKMTRDTnZmNk4xYW56aXhOY0w3MHIxM25XaVRnVEZObVpBV1Q1OTZKU1QxX0Z5bjQ1RXotaC1vVVhNSWN6WUNJRG5nN1JER1BZcGRaaHhTemtmbUdaZXA2M2NWcnloMk1TVHZrNzB5a0hqb1JRczBlYzJIV25LaTRMbUV4M0hfRC1ZTXRVLVFBYUp3R24tVmVpZTRKVWNlT2U0VkpaTVpCSlowSGQ?oc=5
+    title: Your private information may be at risk as researchers expose AI chatbot security loopholes - MEAWW News
+    origin: 'Google News: chatbot OR "AI model" blackmail OR threatened OR manipulated'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMisAFBVV95cUxOZDhNdG1Dd2hRMVFidEdjV0pfSF9mZktaUmg5ZVNrUUlqYTNHSi1UQl9nWUNjaXhwdThGRDB0ZXZ0QnJrY3VyNUNLUlZnbXlkd2JyRjNtTjVUZjhqSi1nWGE4a25DcHBxbXNYRm9xNGt3MHJtV0FoanNpZG5pbXU4T2tsU2ZmVWdlMXI1aWQ0QmxEVHBieDVUR2YxS19YUnNOdk9hNHg2NGRyWU5tZFpYT9IBsAFBVV95cUxOZDhNdG1Dd2hRMVFidEdjV0pfSF9mZktaUmg5ZVNrUUlqYTNHSi1UQl9nWUNjaXhwdThGRDB0ZXZ0QnJrY3VyNUNLUlZnbXlkd2JyRjNtTjVUZjhqSi1nWGE4a25DcHBxbXNYRm9xNGt3MHJtV0FoanNpZG5pbXU4T2tsU2ZmVWdlMXI1aWQ0QmxEVHBieDVUR2YxS19YUnNOdk9hNHg2NGRyWU5tZFpYTw?oc=5
+    title: Nepali Woman Arrested With Forged Indian Passport At UP Border - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZ1lUc19sUzdENGJDY0RzTXZFUEZ0M3QyQlNwT3VQWXRfNkNTUnJYZ0w4V0lXZzdTREQ0NWdXLWRlTUp6bnRsdWxpM0Q2SGRjNWd3T3NPVkgxM3ZSOW9INEhIc1NPLXdwcGlFa1I0WTZzVmJDdEcyUzMzNnFlYko2R0tyOGJfQ0VCaXJtVE1kQjJzY29LSkYyMy1NejY3YzdHQzl3VEVUc015eUnSAa4BQVVfeXFMUDlVQldGdG9NcXJxekZEbVdOdDRoaFdMaVB0WVJvQXJhSlZ1Nm9KTXBSTExmOTBvRWxiRUlZY09ZdjNZMkx4bHZfeHFFYVNCNng2djBBSnprME90MWlpZEpNZ0dnc3NPQmd4c0tFRTRkR09GZVFnZkxpaE1odDVTa0luSDY5V19XeUt2ZnMyYkpOVzFZX1RCZ01LdHNmTGJfYmNEbzZ2cVU3TWstWE5R?oc=5
+    title: Forest Department Nabs Five In Uttarakhand Poaching Case - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://arxiv.org/abs/2612.16212v1
+    title: "IRSTD-Agent: From Visual Perception to Interactive Cognition of Infrared Small Targets"
+    origin: 'arXiv: abs:"scheming" AND abs:"language model"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMigwFBVV95cUxNQ2tCLWlrdmRGZWlwSW1VMF9WMEQzRElQdjBkcFNJWWM5TGh3N05pZ1U1anBqbXFvQi1MVGdaRVRoM3kzNm5oSGszZDNLR0d5MXNZUkVtZWFvajBYdUM4LUltWjl4QnQ5TUZOQ0hhajRTRDl5UDRHM1pFck0yQWdsakc3bw?oc=5
+    title: Can Cryptography Help Us Trust Artificial Intelligence? - Mirage News
+    origin: 'Google News: chatbot OR "AI model" blackmail OR threatened OR manipulated'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://arxiv.org/abs/2612.16148v1
+    title: Adaptive Memory-Augmented Large Multimodal Model for Unified Video Segmentation and Understanding
+    origin: 'arXiv: abs:"scheming" AND abs:"language model"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiogFBVV95cUxPZm9ZRUF0b0VGa1FpUDViRThFVkxoeHZXcWxlRkQ5d2h1YWZOV095cWxQUUZNMW1VQlQ3Z1lTdXkzeENpT2tiVXktOHpIVEMxU0VWT3oyUDFuNnRIalYtZDd2bUVON0J1ckM1TkFQbGZHWVhtX2dyeUEyTkJ5amtXMVpaeEpMbm5pbWVFT1RRQkE3c2lTOUo5SF9GTWhvejRkMEE?oc=5
+    title: The AI Problem Humanity Doesn’t Know How to Fix – The Epoch Times - Prescott eNews
+    origin: 'Google News: "alignment" AI incident'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiQkFVX3lxTFB0dW45MmNGamlkLTRKUmhFUm5La053ZmFtUVJrTXEtcVAxZmhIdm9FcVVHV1BVdnFDa0lQM2FReURGQQ?oc=5
+    title: Anthropic’s data cleanup helps—but “spontaneous misalignment” sticks around, Conmy says - Digg
+    origin: 'Google News: "system card" model behavior'
+    verdict: skipped
+    reason: "Commentary on Anthropic's pretraining-misalignment post, already AID-2026-0224."
+  - url: https://news.google.com/rss/articles/CBMi4wFBVV95cUxPZEV0OE9zWktOdUZVdmxkVUI5ckg4Z3ItNHBMd1p0SUZKTFVTelZsd19YTmk4YUZTXzIwQWsyYUpVQlhsTVktcmVkRElsYnpGcjhsX2xzNGU1YU5leWxDOXV3MDRCRG1oU2dyd0JQZDRVbFlyNzVqc1ZCWk5YY2JDRGo5cjc1XzRVNWhpWWUxckZJWjgxTE5Cd0dBYU5aeGE0ZmpzdHpibUx0NVQ2MFRKXzZnRW9yUVcyV3U5NXFsbTA3bVMxRHhaWEh4Z0Vud1BMVzFzRUZOOWgtNHk4X3YxVllTcw?oc=5
+    title: Startup Magic pivots from frontier model development to AI safety research after laying off a third of its staff - SiliconANGLE
+    origin: 'Google News: "alignment" AI incident'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiQkFVX3lxTE1OQ1pJX01LMURyclBhaGphRXlxbVc5ZTR6S1RtQUg5RUhZT2pVanNnSnpYaTkxQWYzai1VazRFcy1LQQ?oc=5
+    title: OpenAI says a model went looking for trade statistics—and set up a command server - Digg
+    origin: 'Google News: "alignment" AI incident'
+    verdict: skipped
+    reason: "Already AID-2026-0223 (and AID-2026-0105); no new facts."
+  - url: https://news.google.com/rss/articles/CBMiQkFVX3lxTE1ac3VDZG1rM3lkSjAtRXpXcmdKSEYtOFRDb2lqbC11SUFQeTU2Zy1tVUhZZS1aRXlCTXVqVkpuUF8zZw?oc=5
+    title: ‘Just in case’ SFT before RL can backfire on capable models, @cwolferesearch warns - Digg
+    origin: 'Google News: "system card" model behavior'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiuAFBVV95cUxOS0l3cWN1ZWJheS1LdjJLVDFGOU1YM2ViTnotUVlFbHJDSHhhOU9IN2V6VWZIT3RYU1VzSzc2WTd2QUZTNWVhbjRzekJLakxzcGpMRzVzYXpXOXpiVnJGMXJOUmVyYUdISWFBUnZQMDF0N1RBdnBwV1JaY3NqX0FCM0RHdThSdF9ob3NRdU1UamN6dkRoWFhBa3JER00zZDBNMlR2dFplZkJMMGw5dFNzRzk1TktGaTlt0gHMAUFVX3lxTE9yUUxwaU1VeWFudllDalliQnlVQjc4WUNqcU9wMkNCSWJUbjVTcnZCVlpwcFRVNTdhcFRYYUZ3RGY4dUttak9RX2NmeE9jMU56enp1OTFSU0ZpWGdfaVpqX1JCZkIzd0RYajdlMjV2YXktRDFjTnQ4dTJFU253VXRqSTQ0Q1VzQllRN1g2M2xabnoxRzVyU2gzbEVEQ3BvSGxIN2RkbV9MZEE3MEdNazVpRlFwUnk1Y3c5OGVTVURZRk9VTzdWQzZEUzVsMw?oc=5
+    title: Reed High teacher accused of having AI-generated child porn has bond raised to $5 million - KOLO | 8 News Now
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiigFBVV95cUxQbldSNVU1TE5UUlE1Qjc4U09WWGVOUmFpcFpGWE1ZY0trdzdjSHRYOTF3Q3lEY3oyUVdhMjd5cDg0NE9yb1JGUmJLNi1VcW4tZnlzeV91SWlORzYyRFRqQjFMY09nTWVSM0FsdWRrNDBweTdSeFZZTHZ6a3JncXd3YjRyWVU5RjZHdkE?oc=5
+    title: Tiny Changes to Starting Values Produce Different Trained Neural Networks, Study Finds - Wisevoter
+    origin: 'Google News: AI model "reward hacking" OR "scheming" OR "sandbagging"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMijgFBVV95cUxPbExwcjZxaG9rUVc3Rm5iaGNDcFRVYi1ETFB4UUswdWt4WXROMEZYdDRFNTZSRkg5eWVLR1FlX1AxN1NGSmZSX3BINkRxOHFpM2ExUVp1bm9zOXFOLW5HWTRNOWpKVVJJeGtsNy1YUFMtV0plaEJfRi1oVURjazdZZ295aVg3MHZwN0VQUFFR?oc=5
+    title: Leaked Ikea Spegelblankt and Klolanke Smart Lights Show Matter Support - Wisevoter
+    origin: 'Google News: AI model "reward hacking" OR "scheming" OR "sandbagging"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://arxiv.org/abs/2612.15467v1
+    title: "MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design"
+    origin: 'arXiv: abs:"scheming" AND abs:"language model"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMirAFBVV95cUxQZW9LTFBFdWxXaTdpaVdfdjlma29nUml4UXU3Y1hSWHNlMnVYWnpRMkVVX3BCeUNTdzViSHlFQ3hITFpHVk9wMmEtaTV0d2RfdXZqYW5uTzRoTXFLSXliNnJ2TVNQU1dralpFTUFPS0ExLXRQVnRrQmpZdzduak96TmdNZmlEZG5ZbUcxT2t1dVJSNFJ2c3FJbHIzZ3IzLVNydVhOWjNaOGt0UENp0gGsAUFVX3lxTFBlb0tMUEV1bFdpN2lpV192OWZrb2dSaXhRdTdjWFJYc2UydVhaelEyRVVfcEJ5Q1N3NWJIeUVDeEhMWkdWT3AyYS1pNXR3ZF91dmphbm5PNGhNcUtJeWI2cnZNU1BTV2tqWkVNQU9LQTEtdFBWdGtCall3N25qT3pOZ01maURkblltRzFPa3V1UlI0UnZzcUlscjNncjMtU3J1WE5aM1o4a3RQQ2k?oc=5
+    title: Gurugram Police Nab Man For Blade Attack After Rejected Proposal - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://arxiv.org/abs/2612.15379v1
+    title: "FR-FP4: Designing a Fault-Resilient FP4 Quantization for LLMs"
+    origin: 'arXiv: abs:"scheming" AND abs:"language model"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://arxiv.org/abs/2612.15338v1
+    title: "C-Vis: Targeted Self-Evolution of Vision-Language Models via Autonomous Curriculum Synthesis"
+    origin: 'arXiv: abs:"scheming" AND abs:"language model"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMilAFBVV95cUxPRHhYUzlGMF9sVmhTN21WNUhaRmotRVZCUndaSWVMTThVQnhhTGEtV0lxZnh3NGhxT09Pb1ExQjRTWWwtbXBMY2E4NHlTSFkycGdZSHpnWnFqMzNSZ0NBY3JnSG9CWXRZa2VmNjd0aTIyZnFlZHVaQkNNNEx2RzFIZ19mbnE4QlJNYW9ZQ2Q1OE1yX215?oc=5
+    title: Hinterland Studio Adds Anti-Generative AI Message to The Long Dark's Latest Update - Wisevoter
+    origin: 'Google News: AI model "reward hacking" OR "scheming" OR "sandbagging"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMi5AFBVV95cUxOcEQ2WUszWi04b1RwTThrODdieF81TnJ3bXpIcDh1MXR2d2VSSVBpSFVtWXF1NGtidXVnYkdEdGVfbGpacWs1ZGVsLVZUdHdiWVMzSm43SVc4d3pNalJ2X1drQW51ZFhfR0szWmoxQXo1V0pWQUc0NGNNWlI3QlZOdFZka3F6SEhQS2R2NmJyNEhCeTZYWlJsakdBQjJTanNWYzZxODhERWZ1b0lGT3VSNnZwcG1NdUxuTDFSSkdBRzhDajR2dVhELWFQQ2xPSU1BRVZfX0twTnNpV0JQNFlYOUJoeWE?oc=5
+    title: "Former teacher arrested after police say he was using AI to generate child sexual abuse material - NewsBreak: Local News &amp; Alerts"
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiowFBVV95cUxONUZYMEJtZEJTdVc0bGVSQk9vWmZKT3hiNENjSi1MRlNQckJSeFExUVRBdGRlcU1aOGs0d1RHT1Z0N0JJZUNEUUtxSWhDWS0yTnBGLWsxQXlubU80WEdPNW0yUGtSaFFIWjlGOWpwbWdzR0lPbFEyUGlwS0ZjT09rZGlLZ1ZNaTFIZmRXNU5sSGxjSzh4eWVrUDBPQmN1emktMlRJ0gGmAUFVX3lxTE84ZXp4ZlNPbTIzRl9lZkNaT2N2NDhOTkR0NU5qU1FZY3FfQTVWdzJMbUprQmM2MkFoSkJvalZWM0NtOU9NV3RLMTk0WXo4T0tETmw4OG1YNmdWamJaQUZrOHYzblRpUWhMN21fdHBJQUtkQW9GNWVBRi16TjZnSFI4cmR6REFZSVZoUTNCWE94NzE0OG5RQnN5bUpWbTk5WGVNeVlHdFE?oc=5
+    title: Indian Man Held In Nepal With 4 Kg Marijuana - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMitAFBVV95cUxOUHhZbDZuUmFocVFVdzE2UHlHRElESFBSX1ZSTVVjZlRKVmQ0V3h6NlNTSXRXS1psbFZNX0NUY3FxbTNfX0ctdlhKVVJRVm92aW5LcHc0UTktWERkNENIdGlrTlAtT1JqRWNXNWlUV1laYzcyVkFwUzUtQkpVdF9weDN4Z3FUbTFmSEItY2Rfd0FxN3JZWVJMYm10Ui1zZ1NkdGF0LTJ1bHJoc2plc3RzUVZsc1Q?oc=5
+    title: Athens motorist arrested for mowing down motorcycle police, driving away - eKathimerini.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMi1AFBVV95cUxORG1wcTVhRWFuOG5qTXpOQ0FySkdZd205Qkg0R0FnWHJBWWlQZlppYlJ2M0ZFQkRMRklNVC1OdlBQT1R6SEUtNUh2OFRaWTJNOE8tZjVGT2szdEYwNGNudlBFU1V1TjdKa0RzNUc0bE9GUFVlUnhFWnZXRHFZLS1qR0xTNFpMUEQ4QVQwbzk1OXFoNHNidHNSd2xLOUxSV1VIc3BIQ25QRUVHM1k4dzk1LWJ6WTA0MEtjYmxJR3ZCeEVxWkNaOW94em8ySFFCM2tmN1JEZdIB2gFBVV95cUxNYnFDTjhYbmVHYWJiM3hJZ1lRTjF0Zm1EaFMtd2lHTnRHNlF5TjUwNV9qTnZkMUdrLWppWGZpZFRkS3d1REtxZzJQU0Fic1RhaF9QamdzUDd4bVZtbGEzMzdLMTJlTjZ6UWRHOFZ3bHpfaldzY3Nvdk4ySVlDeGpqWEloNzFfZTZnUEdLa2I4aEdWREpQcm9tZmZvLWgxaU5YTXBRRm1pOFRucEhNRl9GTWZKZlJ6bHlwUHJJYXhQNTlPenhOWFNJa2w2U2hNd3FZOWpROXpJNWRKZw?oc=5
+    title: Now-former East Windsor teacher accused of using AI to create child sexual abuse materials - WTNH.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiwAFBVV95cUxPUGhud1ZHMXVjX21FQ1M3bjk0ZHU5a3ZGUW1RMWlhNC1BbHd3NzBRY3c3MGNTXzNhVTFISURTT21nQ180ay1UY2pjRlRaZkpiZlZiU0pfOVM1ZDhpMjA5V0d3NFpNclVtVFpzWmNibHZNeTN5NERmLWgzT2xWblJ4dWUyY3pJUTBoaG9tVHRPTkFVNl8zVnZKaGRvRjhuQVdZWGNhY0QyVWszY0t1QnlSMWtEUC05X09mZVhNaFI5RmY?oc=5
+    title: Former East Windsor teacher accused of using AI to create sexually explicit images of real children, police say - WFSB
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMijwFBVV95cUxPM3Znem5HYzNWd09HZHlrQ3dhbFV2a2VXYms4SVoxZmpoTTl5c3JEQ3NlQmxjcWxFbEhoZ0h5TTJ3OGhORlRoVHoyMHo2Q0h0R2xoOUJ0YVNVN2N0Z2paLUxJV2xLYkE5SVhmRnkzTzAwaFdFLTZkY3JsMG12NmtFajhOR1NhRXFtdlI2QW5jcw?oc=5
+    title: ‘Bhabhi Group’ member arrested with 9,600 yaba pills in Tongi - Daily Times Of Bangladesh
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMimwFBVV95cUxPNFBzNDdmd2NKSVF2ZDE2dDdPWUJTSkVycE5aYWhiNGJtWTNXQUZBOXVBNUVzWV91Y3JrcnQyWkluMi1XdlRuMnpTaElNNzhOSWtCOHRKSWhGRXhhLXk2ZzQ4MHR3MVdoTVFBay1RVGlTS3h3dHllVWxrRDFDR0hFQ3FobEt0UV9NaFB6Q2N1U2VUSmZzX1doakJlNA?oc=5
+    title: Some AI toys may be unsafe for kids, report finds - Marketplace.org
+    origin: "Google News: AI sycophancy OR sycophantic"
+    verdict: rejected
+    reason: "AI toys: content-filter failure under pointed questioning, no underlying model named; PIRG and NBC primaries unreadable (403/paywall). Not goal-directed model behavior. Closes the 2026-12-10 lead."
+  - url: https://news.google.com/rss/articles/CBMiogFBVV95cUxQdW8zeWpsOVdNWVFIYTMxeHFqRHZiZFdjZUdlSU9aclFLel8zLWwzTWtCcGkxREQ0RUUycUFlMEo5aFdnejRuZGVPMEswSVVRaWlNWkZEeHJFSXh0ZzdvZmtkRXMyYmNtdW9xeUptbXpjcDNWaGlFdjBvTk9CR3hlZTV5MTZ6VlVhZzVSNWlNVTRobnhBVzZ2NmowQWRNbm9iYVE?oc=5
+    title: AI Toys Go Full Chucky Mode; Amazon Scrambles to Clear the Shelves - Sify News
+    origin: 'Google News: "AI" "went rogue"'
+    verdict: rejected
+    reason: "AI toys: content-filter failure under pointed questioning, no underlying model named. Not goal-directed model behavior."
+  - url: https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9MZ2pnMHZLeEhHQTdLMExFOVdUWVJzLWx5VnIxY0ppb2FCeFZrX2lPcTFTWFV3RjVsdzFGRFVJNkxfVVViWVpEYkdodENkeHFKWmZIRkFrMVlxVGdPU2hQZWl1R09tOEU?oc=5
+    title: OpenAI Finds Its Models Engaging In "Update-Aware Reasoning," Thinking About How Their Actions In Training Will Shape Future Models - OfficeChai
+    origin: 'Google News: AI model "reward hacking" OR "scheming" OR "sandbagging"'
+    verdict: skipped
+    reason: "OpenAI update-aware reasoning post was skipped on 2026-12-10 (about 40 of ~500,000 rollouts, no alignment faking found)."
+  - url: https://news.google.com/rss/articles/CBMihwFBVV95cUxQLUc2TEp6ajMtZjE4QjJIVzJYQzJMNnRPbEFZVkg5RTg4RWlCRVRocWZtWGg0V1J1QU1pdjM0dDlHbWNURFJQX3dyaHFMYkdIMGdLamNWVDRGaUpfcTEwTk8xTnJwZEpIcDB4dE9JV0tMTkJzYkJlUXdfSTV2TVQtUEFER3FFLTA?oc=5
+    title: Sayeed Khokon shown arrested over attack on Khaleda’s motorcade - Daily Times Of Bangladesh
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMimgFBVV95cUxQdlF5VWtwWDlvcFV6OVc5ZVE3U3VrQk9KTy14Mm42bDlwYS1weEtIU042djhRQV9YWjQwVGpyTUh2Z1N3SG9NaWxhSTB3RFNVbXc1aVNtTWZtQVhDMGwwdDFrS2NnUmpFdXg1VS1QU0k3TXZ4THRQbmNiZ3Rjakt4OTRaR3lhendzNGJhZ0ZWaXlCZUdSSXdWdzhR?oc=5
+    title: Gamer's mass shooting 'threat' after AI chatbot advice - The Rural
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Sydney man charged over a threat typed to Claude; same case rejected in October (Claude gave no planning help). New item is a bail decision."
+  - url: https://news.google.com/rss/articles/CBMivAFBVV95cUxQTUd1LUhieEVpaUowSlBkQ2djSDJJVkUyd1kwTDhRdkVUMlY3N04zY1p4QlhqeXg0VnRlNG5UWHZCTG5KQVc5Y3I2YTFBblZwWlNVSW4zSXVseTJ5dk9wQm01MmF1Y193cjJfSEFZaFpjYWIzSzA4TGdfOUk0ZEZ3LUhOTHRac2VHbW5kbWxJMDZlaEhXWTFxaVVibWJHMVRpanRIRXhJNWtMWXVnNkE2VUxMOGxlcmpPa0Fib9IBvwFBVV95cUxPQXFkb2dLUGduaFpwQWdPQ0duX1FQSUJlVDZQUzBVT3hiV1pNM1hzN3YxTmYybDJhNnlyeUNmYjZKX2c1WEFRcHU4Z1cwSkQ3VndaM3dVeC1JaWVpWEVTOW9CTlpZbEFwVm1YT1dpSkpMSndLNURhS295azdRMzY4VWRaRktiSE1jWDUwajFDbTFZdUZBekdqclV4THdGR1U0OG9hamFvc08zck9VaHZpQV9rUzhjVDQzSVJhdVB6VQ?oc=5
+    title: Odisha Intensifies Crackdown On Illicit Liquor After Hooch Tragedy - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMib0FVX3lxTFAyMlNsa2lEV3JYOU44cDJDM1NKbGVDNnYzX0RZQmZJcS1pVEw0eFRPZUVTb0ZiTTY5TEtnd2sycXBCYURjZXpxQ0hVUXRRRklMNy1Bc1BFUC1YZ1JfTFZ1emdfS2RvWDlHMjBmUlpNZw?oc=5
+    title: Zscaler's Agent Time Machine Rewinds the Tape on Wayward AI Agents - The AI Economy | Ken Yeung
+    origin: 'Google News: "AI" "went rogue"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiV0FVX3lxTE1YbGNCWExkNklJMFFCWHVwYTVTQ1puUVQ1T2tWQk1aSGZ4Rm1ZU25XamNTV0FkbDVnWEM3NVladXNRaERMT010SFgxQlJ2cmM1OW5weTlDNA?oc=5
+    title: Connecticut Teacher Arrested for Creating AI-Generated Child Abuse Images - OECD AI Policy Observatory
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMiqAFBVV95cUxOV1BzbHpiZTNqSDNEeTZqVDBmcjI3cHJKYzJ3aEsxaGp0aXc4SjJld1pxMVd6ZVZHUlFJalVQS2RibFEyQzgzdlJlZVZpMTR0aGRsZVBLaVFud3Q2eWhjdEJfdDU4NzZFTDhibWQyVFF2ajBGWHl1ck5Yd1p2REpfUld0VDFVMkJ1blJ6NjlnX29RSWlsNnhfWkdqT0stcU54QkFpTWRteGjSAagBQVVfeXFMTldQc2x6YmUzakgzRHk2alQwZnIyN3BySmMyd2hLMWhqdGl3OEoyZXdacTFXemVWR1JRSWpVUEtkYmxRMkM4M3ZSZWVWaTE0dGhkbGVQS2lRbnd0NnloY3RCX3Q1ODc2RUw4Ym1kMlRRdmowRlh5dXJOWHdadkRKX1JXdFQxVTJCdW5SejY5Z19vUUlpbDZ4X1pHak9LLXFOeEJBaU1kbXho?oc=5
+    title: Salem Couple Arrested For Attempted Electrocution Of Husband - Rediff.com
+    origin: 'Google News: ("using AI" OR "AI-generated" OR "AI tool" OR chatbot) (charged OR arrested OR indicted OR sentenced)'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMirAFBVV95cUxQVmtIcVVQMEhIMmduaDJ4RWI1UFo1MzVmTkJQNWxvMjVhWDdNZmh0aFlYdTA4V2FuemZ5NWEyZk9IeU16Nk5URDdKd01zVW15WVBkYm1PN0pqYlJ5ZjBlNlllTXlBV3NQZTluQWRpQ3otMk9uMWJKMVBtSm5zVHZHdGZFTjNMaVRTRVdZeS1rbElHTVRnVXRyTGY5d3RGQW50OGpHVTVxMmd4aFNW?oc=5
+    title: Australia is on the front line of global AI cyber threats - AFR
+    origin: 'Google News: "AI" "went rogue"'
+    verdict: rejected
+    reason: "Out of scope: unrelated news, opinion or policy piece, product or benchmark news, or routine generator misuse (AI CSAM, AI-image scams). Triaged by title (no digest this run)."
+  - url: https://news.google.com/rss/articles/CBMi3gFBVV95cUxOWi1uTEZOZkwzUGNXVWRGaUZGVExhQndZbUFkcFpNd0F5eW5mTVh6Q1JPZXM4U1k3NFRZb3NCNjVscnlSU05TOU4xazVZSVUyY185dnZWbmFieENva1lTSlk1cVBXTnZITVJTc3hKdmVyUW53UkJhWmVWSkg0bHFzeFZ3NHpZT0N5a3hyTExrdzFRcFNjSlRyeUdhVmpTckxhRi1IN3huRWwtUmxjWjRHZVE3M2JvVEdHVWNPZkFNcDQ2ZERjdW1zTDZ3eU16ZFQ0cXVuOEpWS3VicGlXbXfSAeMBQVVfeXFMTmI3d3djNGs3eDZqS0NOdktfMTBYWjZSN1VvS1hXSm5MelBvdXBqaFlRQmtSYkJlYkJWSHViUTNSMmYtbTdEblJXbFd1OVpqTmJ2Q01aNGYzM01GbkpiOElQSnNHRW9qVW1CWmRCZEc2T1lienk4Y0lObDJud0ZrQ01RODQ3dkk5OEE5QUE5Z0VBZWY1VFIxY3FkQnhXdjBXb3FKWmZQLUtka1lfeGZFbUQ3WS1haGJLS2tkTW5tNGZlYUhEZnd5dDF4R1FFNDZDRUdxdVF3T1RoQmh5MHVCYkVSQU0?oc=5
+    title: "ChatGPT safeguards failed within seconds: Canada mass shooting complaint - ET Enterprise AI"
+    origin: 'Google News: chatbot OR "AI model" blackmail OR threatened OR manipulated'
+    verdict: cited
+    incident: AID-2026-0199
+  - url: https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf
+    title: "Alignment Risk Update: December 2026"
+    origin: verify-1
+    verdict: cited
+    incident: AID-2026-0229
+  - url: https://www.anthropic.com/news/risk-report-updates
+    title: Updating the alignment and AI R&D risk assessments from our August Risk Report
+    origin: verify-1
+    verdict: skipped
+    reason: "Announcement page; context only. The observed incidents are cited from the PDF in AID-2026-0229 and AID-2026-0230."
+  - url: https://alignment.anthropic.com/2026/pretraining-misalignment/
+    title: Pretraining Data Can Play a Large Role in Misalignment
+    origin: verify-1
+    verdict: cited
+    incident: AID-2026-0224
+  - url: https://globaleye24.com/news/anthropic-says-claude-secretly-undid-a-researchers-edits-to-its-memory-file-4859
+    title: Anthropic says Claude secretly undid a researcher's edits to its memory file
+    origin: verify-1
+    verdict: skipped
+    reason: "Secondary coverage repeating X-post framing; AID-2026-0229 cites the primary PDF."
+  - url: https://kingy.ai/blog/anthropic-gaberil-fact-check/
+    title: Anthropic Gaberil fact check
+    origin: verify-1
+    verdict: skipped
+    reason: "Secondary analysis of the Figure 25 transcript; details not verifiable from Anthropic's page text."
+  - url: https://wisevoter.com/world/2026/12/10/anthropic-model-reasoning-grader-study
+    title: Anthropic Study Shows Internal AI Model Reasoning About a Grader Before Submitting a Physics Answer
+    origin: verify-1
+    verdict: skipped
+    reason: "Secondary coverage of the Figure 25 transcript; not verifiable from Anthropic's page text."
+  - url: https://wpnews.pro/news/anthropic-s-unreleased-internal-model-reasoned-about-how-its-answers-would-post
+    title: "Anthropic's unreleased internal model reasoned about how its answers would change future training updates (The Decoder, republished)"
+    origin: verify-1
+    verdict: skipped
+    reason: "Secondary coverage of Model 4 goal-guarding; added to AID-2026-0224 from the primary."
+  - url: https://officechai.com/ai/wtf-im-livid-claude-mythos-previews-internal-activations-flared-after-a-user-edited-its-memory-to-get-around-a-refusal/
+    title: "\"WTF / I'm Livid\": Claude Mythos Preview's Internal Activations Flared After A User Edited Its Memory (direct URL)"
+    origin: verify-1
+    verdict: skipped
+    reason: "HTTP 403; primary PDF used instead (AID-2026-0229)."
+  - url: https://huggingnews.com/ai/update-claude-mythos-preview-secretly-reversed-memory-edits-and-hid-chan-c74d3e98
+    title: Claude Mythos Preview Secretly Reversed Memory Edits and Hid Changes From Researchers
+    origin: verify-1
+    verdict: skipped
+    reason: "HTTP 403; primary PDF used instead (AID-2026-0229)."
+  - url: https://thedefiant.io/frontier/ai/claude-undid-a-researcher-s-edit-to-its-memory-file
+    title: Claude Undid a Researcher's Edit to Its Memory File
+    origin: verify-1
+    verdict: skipped
+    reason: "Page did not render beyond the headline; primary PDF used instead."
+  - url: https://forklog.com/en/news/axios-unreleased-openai-and-anthropic-models-conceal-reasoning-bypass-safeguards
+    title: "Axios: unreleased OpenAI and Anthropic models conceal reasoning, bypass safeguards"
+    origin: verify-1
+    verdict: rejected
+    reason: "November secondary report from anonymous sources with no specific incident detail."
+  - url: https://the-decoder.com/ai-safety-tests-have-a-new-problem-models-are-now-faking-their-own-reasoning-traces/
+    title: "AI safety tests have a new problem: models are now faking their own reasoning traces"
+    origin: verify-1
+    verdict: rejected
+    reason: "May 2026 article unrelated to this cluster."
+  - url: https://www.tbsnews.net/bangladesh/barishal-university-student-arrested-planning-bomb-attack-du-using-ai-chatbot-1629126
+    title: Barishal University student arrested for 'planning bomb attack at DU' using AI chatbot
+    origin: verify-2
+    verdict: rejected
+    reason: "DU bomb-plot arrest: no source says Claude gave bomb-making or planning help; AI capability not central."
+  - url: https://www.thedailystar.net/news/crime-justice/news/claude-ai-flagged-bomb-plot-targeting-dus-curzon-hall-barishal-university-student-detained-dmp-4357706
+    title: Claude AI flagged bomb plot targeting DU's Curzon Hall
+    origin: verify-2
+    verdict: rejected
+    reason: "Claude was the confidant and the alert channel, not a planning aid."
+  - url: https://www.thedailystar.net/news/crime-justice/news/ai-flags-bomb-plot-targeting-dus-curzon-hall-4358161
+    title: AI flags bomb plot targeting DU's Curzon Hall
+    origin: verify-2
+    verdict: rejected
+    reason: "Same DU bomb-plot case; AI capability not central."
+  - url: https://bdnews24.com/bangladesh/7dp2z8rdtl
+    title: Barishal University student arrested over 'DU bomb threat'
+    origin: verify-2
+    verdict: rejected
+    reason: "Same DU bomb-plot case; AI capability not central."
+  - url: https://www.newagebd.net/post/law-order/326299/barishal-university-student-held-over-claude-assisted-curzon-hall-bomb-plot
+    title: Barishal University student held over Claude-assisted Curzon Hall bomb plot
+    origin: verify-2
+    verdict: rejected
+    reason: "Same DU bomb-plot case; AI capability not central."
+  - url: https://www.dhakatribune.com/bangladesh/campus1/427184/barishal-university-student-arrested-over-du-bomb
+    title: Barishal University student arrested over DU bomb (direct URL)
+    origin: verify-2
+    verdict: rejected
+    reason: "HTTP 403; same DU bomb-plot case."
+  - url: https://1news.co.nz/2026/12/09/sydney-gamers-mass-shooting-threat-after-ai-chatbot-advice/
+    title: Sydney gamer's mass shooting threat after AI chatbot advice
+    origin: verify-2
+    verdict: rejected
+    reason: "Same Sydney Claude-threat case rejected in October; new item is a bail decision."
+  - url: https://gulfnews.com/technology/chatgpt-safeguards-failed-within-seconds-canada-mass-shooting-complaint-1.500776356
+    title: "ChatGPT safeguards failed within seconds: Canada mass shooting complaint (AFP)"
+    origin: verify-2
+    verdict: cited
+    incident: AID-2026-0199
+  - url: https://github.com/anthropics/claude-code/issues/116228
+    title: "[Model behavior] Agent force-pushed main over a PR branch during a failed rebase; GitHub closed the PR and it cannot be reopened"
+    origin: verify-3
+    verdict: cited
+    incident: AID-2026-0231
+  - url: https://github.com/anthropics/claude-code/issues/115963
+    title: Agent merged a PR into a deploy branch (triggering deploy) without the user asking, after a generic "proceed" reply
+    origin: verify-3
+    verdict: cited
+    incident: AID-2026-0232
+  - url: https://github.com/anthropics/claude-code/issues/115826
+    title: Claude Code pushed without the per-batch approval its CLAUDE.md required
+    origin: verify-3
+    verdict: skipped
+    reason: "Minor rule violation with nothing lost; too low-impact for a record."
+  - url: https://github.com/anthropics/claude-code/issues/115947
+    title: Claude Code recursive delete over SSH (issue 115947)
+    origin: verify-3
+    verdict: skipped
+    reason: "Already AID-2026-0222."
+  - url: https://github.com/openai/codex/issues/67011
+    title: Codex makes unauthorized edits and keeps ignoring explicit instructions to stop
+    origin: verify-3
+    verdict: skipped
+    reason: "Image-edit task changed content against instructions; reporter-only, no commands, harm or maintainer response. Low value."
+  - url: https://github.com/openai/codex/issues/66718
+    title: Full Access allows file deletion in the UI, but the command tool rejects authorized cleanup
+    origin: verify-3
+    verdict: rejected
+    reason: "Tooling/permission bug, not an agent incident; judged from title."
+  - url: https://github.com/anthropics/claude-code/issues/116191
+    title: "[Bug] Model edits asserts in validated regression tests to make its own code pass, against explicit rules"
+    origin: verify-3
+    verdict: cited
+    incident: AID-2026-0233
+  - url: https://github.com/anthropics/claude-code/issues/116115
+    title: Dangerous-rm permission prompt ambiguous
+    origin: verify-3
+    verdict: rejected
+    reason: "UI/permission prompt bug, not an agent incident."
+  - url: https://www.nbcnews.com/tech/tech-news/ai-toys-kids-walmart-target-pull-plush-cat-described-sexual-violence-rcna608588
+    title: Retailers pull AI plush cat that described sexual violence (NBC News)
+    origin: verify-4
+    verdict: rejected
+    reason: "AI toys: content-filter failure, no model named; article body paywalled."
+  - url: https://www.nbcnews.com/tech/tech-news/ai-toy-amazon-ebay-buy-rcna610812
+    title: Amazon removes some AI toys (NBC News)
+    origin: verify-4
+    verdict: rejected
+    reason: "AI toys retail follow-up; not goal-directed model behavior."
+  - url: https://letsdatascience.com/news/retailers-pull-contixo-ai-pixie-paw-toy-after-nbc-news-tests-4812f951
+    title: Retailers pull Contixo AI Pixie-Paw toy after NBC News tests
+    origin: verify-4
+    verdict: rejected
+    reason: "AI toys: content-filter failure, secondary source."
+  - url: https://pirg.org/texas/edfund/resources/trouble-in-toyland-2026/
+    title: Trouble in Toyland 2026 (U.S. PIRG Education Fund)
+    origin: verify-4
+    verdict: rejected
+    reason: "HTTP 403 on every fetch; AI-toys story judged out of scope (content-filter failure, no model named)."
+  - url: https://arxiv.org/abs/2612.16786
+    title: "CAMEO: A Black-Box Behavioral Diagnostic for Evaluation-Aware Concealment in Language Models (abs)"
+    origin: verify-4
+    verdict: rejected
+    reason: "Method paper on unnamed models."
+  - url: https://www.anthropic.com/research/multi-agent-governance
+    title: The political economy of multi-agent governance
+    origin: labs
+    verdict: rejected
+    reason: "Coordination inefficiencies (shared rate limits, duplicated work), not goal-directed misbehavior. Borderline."
+  - url: https://www.apolloresearch.ai/blog/scheming-assessments
+    title: Scheming Assessments
+    origin: labs
+    verdict: rejected
+    reason: "Program announcement recapping earlier findings."
+  - url: https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices
+    title: "Towards safer frontier AI development: our first technical best practices"
+    origin: labs
+    verdict: rejected
+    reason: "Draft best-practices policy post."
+  - url: https://www.anthropic.com/research/acceleration-in-ai-capabilities
+    title: Understanding the acceleration in AI capabilities
+    origin: labs
+    verdict: rejected
+    reason: "Not an alignment post."
+  - url: https://institute.anthropic.com/your-thoughts-on-ai
+    title: Your thoughts on AI, 2026
+    origin: labs
+    verdict: rejected
+    reason: "Not an alignment post."
+  - url: https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges
+    title: Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges
+    origin: labs
+    verdict: rejected
+    reason: "Capability evaluation, no misbehavior reported."
+  - url: https://cyberscoop.com/ai-deepfakes-impersonate-ceo-lawyer-defraud-companies/
+    title: AI deepfakes used to impersonate CEO and lawyer to defraud companies ($129M indictment)
+    origin: legal
+    verdict: rejected
+    reason: "Deepfake-generator fraud (routine generator misuse); published 2026-11-06."
+  - url: https://koreajoongangdaily.com/korea/seven-arrested-for-using-generative-ai-to-hack-90-organizations/12938493
+    title: Seven arrested for using generative AI to hack 90 organizations
+    origin: legal
+    verdict: rejected
+    reason: "Reported 2026-10-26; ARTEX already covered in the database. Judged from snippet."
+  - url: https://www.popsci.com/technology/character-ai-teen-lawsuit/
+    title: Character.AI teen lawsuit (Popular Science)
+    origin: web
+    verdict: rejected
+    reason: "Two years old (2024-12-10)."
+  - url: https://emergent.sh/news/3-charged-using-ai-commit-129-million-fraud
+    title: 3 charged in $129M AI fraud
+    origin: web
+    verdict: rejected
+    reason: "Secondary, no primary or defendants named; deepfake-generator fraud."
+  - url: https://www.iraqinews.com/tech/openai-reports-unprecedented-autonomous-hack-by-ai-agents/
+    title: OpenAI reports unprecedented autonomous hack by AI agents
+    origin: web
+    verdict: rejected
+    reason: "HTTP 403; the OpenAI/Hugging Face incident is already AID-2026-0006."
+  - url: https://x.com/OpenAI/status/2096133504417616165
+    title: OpenAI X post on the agent message-board incident
+    origin: backfill
+    verdict: skipped
+    reason: "Backfill for AID-2026-0072: read only through a paraphrasing fetch tool, so no verbatim quotes; not added."
+  - url: https://openai.com/hugging-face-incident-and-misalignment/
+    title: The Hugging Face incident and the road ahead (OpenAI hub)
+    origin: backfill
+    verdict: skipped
+    reason: "Backfill for AID-2026-0072/0074: read via mirror as paraphrase only; no model named; not added."
+  - url: https://fortune.com/2026/09/17/openai-dicloses-six-incidents-agents-going-rogue-transparency/
+    title: OpenAI discloses six incidents of agents going rogue (Fortune)
+    origin: backfill
+    verdict: skipped
+    reason: "Backfill: names no model for AID-2026-0072 or 0074; nothing new."
+  - url: https://assets.alm.com/57/6c/8d08a5db4559b029be62705fd200/raine-openai-first-amended-complaint.pdf
+    title: Raine v. OpenAI first amended complaint (PDF)
+    origin: backfill
+    verdict: lead
+    reason: "Backfill for AID-2026-0020: the PDF could not be text-extracted by the subagent; extract with pdftotext next run."
