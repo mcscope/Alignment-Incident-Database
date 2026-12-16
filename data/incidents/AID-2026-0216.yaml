@@ -27,6 +27,12 @@ writeup: |
   many users were affected, or when the attackers first got in
   [@bleeping].
 
+  On December 7, Have I Been Pwned added 273.9 million email addresses
+  allegedly obtained in the breach, along with names, phone numbers and
+  physical addresses. A group calling itself "The Cabal" claimed
+  responsibility and published a sample of 6.9 million consumer rows [@hibp].
+  DoorDash did not respond when asked whether it disputes the count [@techcrunch].
+
   DoorDash closed the vulnerability, engaged an independent cybersecurity firm
   and contacted law enforcement. It does not know who the attackers are or why
   they did it [@doordash].
@@ -70,6 +76,15 @@ claims:
   - text: DoorDash has no evidence of the attackers' identity or motive.
     sources: [doordash]
     quote: "We have no evidence to indicate the identity or motive of the unauthorized actors."
+  - text: A collection of 274M unique email addresses allegedly obtained in the breach was provided to Have I Been Pwned, which lists 273.9M breached accounts with email addresses, names, phone numbers and physical addresses, added on 7 December 2026.
+    sources: [hibp]
+    quote: "A collection of 274M unique email addresses allegedly obtained in the breach was subsequently provided to HIBP."
+  - text: A group calling itself "The Cabal" claimed responsibility and published a sample of 6.9M consumer rows.
+    sources: [hibp]
+    quote: "and published a sample of 6.9M consumer rows containing email addresses, names, phone numbers and physical addresses"
+  - text: TechCrunch reports the breach affected more than 273 million customers, citing Have I Been Pwned.
+    sources: [techcrunch]
+    quote: "has affected more than 273 million customers, according to breach notification service Have I Been Pwned"
 sources:
   - id: doordash
     url: https://help.doordash.com/en-us/dashers/article/dx-november-2026-security-incident
@@ -84,6 +99,20 @@ sources:
     published: "2026-12-03"
     kind: news
     accessed: "2026-12-04"
+  - id: hibp
+    url: https://haveibeenpwned.com/Breach/DoorDash2026
+    title: DoorDash data breach (2026)
+    publisher: Have I Been Pwned
+    published: "2026-12-07"
+    kind: analysis
+    accessed: "2026-12-16"
+  - id: techcrunch
+    url: https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/
+    title: "DoorDash data breach leaks over 273M users' addresses"
+    publisher: TechCrunch
+    published: "2026-12-07"
+    kind: news
+    accessed: "2026-12-16"
 related: [AID-2026-0185, AID-2026-0213]
 tags: [cyberattack]
 assessment:
@@ -94,7 +123,7 @@ assessment:
   harm:
     severity: moderate
     categories: [privacy, security]
-    rationale: User contact information, and some Dasher delivery and bonus data, was accessed. No passwords or payment data were taken, and DoorDash has no evidence the data has been misused. The number of affected users is undisclosed.
+    rationale: User contact information, and some Dasher delivery and bonus data, was accessed. No passwords or payment data were taken, and DoorDash has no evidence the data has been misused. DoorDash has not disclosed the number of affected users, but Have I Been Pwned lists 273.9M breached accounts, and a group claiming the breach published a 6.9M-row sample.
   monetary_damage:
     low_usd: null
     high_usd: null
@@ -106,7 +135,7 @@ assessment:
     rationale: Exploiting a vulnerability to access user data is a computer crime regardless of AI's role, and DoorDash contacted law enforcement. No one has been charged.
 record:
   created: "2026-12-04"
-  updated: "2026-12-04"
+  updated: "2026-12-16"
   created_by: agent
   review_status: draft
   notes: >
@@ -118,4 +147,10 @@ record:
     25 window); when access first occurred is undisclosed. Unrelated to
     DoorDash's 2025 social-engineering breach. Written directly by the lead
     editor because the Gemini writer failed (OpenRouter out of credits);
-    quotes were checked against the fetched page text.
+    quotes were checked against the fetched page text. 2026-12-16 update: added
+    Have I Been Pwned's breach entry (273.9M accounts; claim of responsibility
+    by "The Cabal") and TechCrunch's coverage. TechCrunch reports no one
+    claiming the breach and DoorDash saying it has no information on the
+    attackers, which conflicts with HIBP's account of a claim; the group's
+    claim is unverified. HIBP and TechCrunch pages were read through a
+    summarizing fetch tool; quotes are short excerpts it returned verbatim.

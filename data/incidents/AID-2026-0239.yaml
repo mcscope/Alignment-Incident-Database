@@ -1,0 +1,130 @@
+id: AID-2026-0239
+slug: infomaniak-ai-tools-backup-breach
+title: "Attackers used advanced AI tools to find and exploit a flaw at Infomaniak and download customer database backups, Infomaniak says"
+date: "2026-12-04"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: infomaniak
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  Attackers downloaded backup copies of customer website databases from one
+  Infomaniak backup server on December 4, 2026. Infomaniak, a Swiss hosting
+  provider, says the attackers found and exploited the flaw with advanced AI
+  tools, and that a few hundred customer accounts were affected.
+writeup: |
+  On December 4, 2026, Infomaniak's security systems detected an unauthorized
+  download of backup copies of customers' website databases. Infomaniak
+  blocked access and replaced the affected keys, and says fewer than 0.2
+  percent of its client base was potentially affected [@infomaniak].
+
+  Infomaniak says the vulnerability predated the attack and was identified and
+  exploited using advanced AI tools. The download was limited to one backup
+  server. The backups were encrypted, but the attack compromised part of the
+  protection mechanism, including the encryption key, so Infomaniak treats the
+  data as compromised. No ransom demand or data leak had been detected when
+  the incident was closed on December 9 [@infomaniak].
+
+  The AI role rests on that single statement. Infomaniak has not described the
+  tools, named the attackers or given the volume of data taken
+  [@ictjournal; @insideit]. It says a few hundred customer accounts were
+  affected, hosted websites were not interrupted, and Infomaniak account
+  credentials were not affected [@infomaniak].
+claims:
+  - text: Infomaniak's security systems detected an unauthorised download on 4 December 2026.
+    sources: [infomaniak]
+    quote: "On 4 December 2026, our security systems detected an unauthorised download"
+  - text: Infomaniak says fewer than 0.2 percent of its client base is potentially affected.
+    sources: [infomaniak]
+    quote: "Fewer than 0.2 per cent of our total client base are potentially affected."
+  - text: Infomaniak says the vulnerability was identified and exploited using advanced artificial intelligence tools.
+    sources: [infomaniak]
+    quote: "it was identified and exploited using advanced artificial intelligence tools"
+  - text: The vulnerability existed before the attack.
+    sources: [infomaniak]
+    quote: "The vulnerability existed prior to the attack."
+  - text: Infomaniak says the attack compromised part of the backup protection mechanism, including the encryption key.
+    sources: [infomaniak]
+    quote: "the attack compromised part of the backup protection mechanism itself, including the encryption key."
+  - text: No ransom demands or data leaks had been detected.
+    sources: [infomaniak]
+    quote: "To date, no ransom demands or data leaks have been detected."
+  - text: The incident affected a few hundred customer accounts.
+    sources: [infomaniak]
+    quote: "It affected a few hundred customer accounts."
+  - text: Infomaniak account credentials were not affected.
+    sources: [infomaniak]
+    quote: "Infomaniak account credentials have not been affected."
+  - text: ICTjournal reports that Infomaniak says the flaw was discovered and exploited using advanced artificial intelligence tools.
+    sources: [ictjournal]
+    quote: "la faille a été découverte et exploitée à l'aide d'outils d'intelligence artificielle avancés"
+  - text: Infomaniak gives no further technical detail on the access method, citing security reasons.
+    sources: [ictjournal]
+    quote: "Infomaniak ne fournit pas davantage de détails techniques sur le mode d'accès"
+  - text: The total volume of data concerned is not specified.
+    sources: [ictjournal]
+    quote: "Le volume total de données concernées n'est pas précisé."
+  - text: Infomaniak gives no information on the attackers' identity or the volume of data taken.
+    sources: [insideit]
+    quote: "Zur Identität der Angreifer und zum Umfang des entwendeten Datenvolumens macht Infomaniak keine Angaben."
+sources:
+  - id: infomaniak
+    url: https://infomaniakstatus.com/en/l1jPWM4PEW/
+    title: Security incident involving database backups
+    publisher: Infomaniak
+    published: "2026-12-05"
+    kind: primary
+    accessed: "2026-12-16"
+  - id: ictjournal
+    url: https://www.ictjournal.ch/news/2026-12-07/infomaniak-victime-dun-vol-de-sauvegardes-de-bases-de-donnees
+    title: "Infomaniak victime d'un vol de sauvegardes de bases de données"
+    publisher: ICTjournal
+    published: "2026-12-07"
+    kind: news
+    accessed: "2026-12-16"
+  - id: insideit
+    url: https://www.inside-it.ch/infomaniak-meldet-datendiebstahl-20261208
+    title: Cyberangriff auf Infomaniak
+    publisher: Inside IT
+    published: "2026-12-08"
+    kind: news
+    accessed: "2026-12-16"
+related: [AID-2026-0216, AID-2026-0185, AID-2026-0213]
+tags: [cyberattack]
+assessment:
+  reach:
+    level: deployed
+    rationale: A real intrusion into a production backup server of a commercial hosting provider.
+  harm:
+    severity: moderate
+    categories: [privacy, security]
+    rationale: Database backups of a few hundred customer accounts were downloaded and, with the encryption key compromised, are treated as exposed. They may hold personal data of site users. No ransom demand or leak had been detected, and Infomaniak account credentials and site uptime were unaffected.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No figures in the sources.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    rationale: Exploiting a vulnerability to download customer data is a computer crime regardless of AI's role. No one has been identified or charged, and the sources do not say whether the incident was reported to law enforcement.
+record:
+  created: "2026-12-16"
+  updated: "2026-12-16"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI role rests on a single sentence in Infomaniak's own status-page
+    update of 7 December 2026 ("identified and exploited using advanced
+    artificial intelligence tools"); no tool, model, attacker or technical
+    detail has been published, hence status reported and models unknown. The
+    press pieces repeat the company's statement and add no independent
+    confirmation. `date` is the detection and download date (4 December); the
+    status page's first entry is dated 5 December. Drafted by a Claude writer
+    subagent because the Gemini writer was unavailable (OpenRouter out of
+    credits). The scout editor re-checked every quote on the pages through a
+    fetch tool (raw page text was not available). The download being limited
+    to one backup server is in the status page's 7 December update but is not
+    quoted as a separate claim.

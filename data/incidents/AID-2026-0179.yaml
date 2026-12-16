@@ -48,6 +48,11 @@ writeup: |
   shredding shell histories and zeroing login records, but it missed the exposed
   directory [@cloudsek]. CloudSEK gives no measure of how much of the intrusion
   work the agent did on its own.
+
+  Kazakhstan's digital ministry said the published data was not enough to
+  confirm the country's involvement and that it would request the research
+  materials to check the claims [@ktkz]. The evidence does not establish
+  whether the group acted for the Kazakh government [@timesca].
 claims:
   - text: CloudSEK found an exposed server on a Debian VPS, reachable without authentication on port 8088.
     sources: [cloudsek]
@@ -109,6 +114,15 @@ claims:
   - text: The agent ran its own cleanup, shredding shell histories, clearing cron rows and zeroing login records in early October 2026.
     sources: [cloudsek]
     quote: "shredded shell histories, cleared cron rows and zeroed login records in early October 2026"
+  - text: Kazakhstan's digital ministry (Mintsifry) said the published data was insufficient to confirm the country's involvement in the incident.
+    sources: [ktkz]
+    quote: "В Минцифры Казахстана заявили, что опубликованных данных недостаточно для подтверждения причастности страны к инциденту."
+  - text: The ministry said it intended to request the research materials to verify the information.
+    sources: [ktkz]
+    quote: "Ведомство намерено запросить материалы исследования для проверки изложенной информации."
+  - text: The evidence does not establish whether the group acted on behalf of the Kazakh government.
+    sources: [timesca]
+    quote: "The evidence does not establish whether the group acted on behalf of the Kazakh government."
 sources:
   - id: cloudsek
     url: https://www.cloudsek.com/blog/off-the-rails-inside-an-exposed-silent-lynx-server
@@ -117,6 +131,20 @@ sources:
     published: "2026-11-11"
     kind: primary
     accessed: "2026-11-18"
+  - id: timesca
+    url: https://timesca.com/kazakhstan-linked-hackers-ai-tajikistan-security-documents/
+    title: "Kazakhstan-Linked Hackers Used AI to Steal Tajik Defense Documents, Researchers Say"
+    publisher: The Times of Central Asia
+    published: "2026-11-12"
+    kind: news
+    accessed: "2026-12-16"
+  - id: ktkz
+    url: https://www.kt.kz/rus/state/mintsifry_proverit_informatsiyu_o_prichastnosti_hakerov_iz_1378004154.html
+    title: "Минцифры проверит информацию о причастности хакеров из Казахстана к кибератаке на Таджикистан"
+    publisher: Kazakhstan Today
+    published: "2026-11-13"
+    kind: news
+    accessed: "2026-12-16"
 related: [AID-2026-0098]
 tags: [threat-intel, cyberattack, agentic, espionage]
 assessment:
@@ -139,7 +167,7 @@ assessment:
     rationale: Using stolen credentials and exploiting a host to collect government documents is unauthorized computer access and likely espionage. No charges are reported.
 record:
   created: "2026-11-18"
-  updated: "2026-11-18"
+  updated: "2026-12-16"
   created_by: agent
   review_status: draft
   notes: >
@@ -150,4 +178,9 @@ record:
     the agent doing reconnaissance, collection and cleanup; the title follows
     that division. The editor checked every quote against the fetched page
     text. Drafted by a Claude writer subagent because the Gemini writer was
-    unavailable; edited by the scout editor.
+    unavailable; edited by the scout editor. 2026-12-16 update: added the
+    Kazakh digital ministry's response (reported in indirect speech by
+    Kazakhstan Today; no named official) and Times of Central Asia coverage.
+    Reuters also covered the finding on 2026-11-11 but could not be fetched.
+    Radio Ozodi reports CloudSEK saying operations were directed from Russia;
+    this is not in the CloudSEK blog as summarized here and was left out.

@@ -1,0 +1,166 @@
+id: AID-2026-0240
+slug: deutz-serdia-supply-chain-attack-agentic-framework
+title: "Attackers used an agentic framework to push credential-stealing scripts to over 1,000 devices via DEUTZ's updater, Microsoft assesses"
+date: "2026-12-02"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: deutz
+    role: affected
+  - id: microsoft
+    role: reporter
+behaviors: [unauthorized-access]
+summary: >
+  Attackers breached the hosting service for the update channel of DEUTZ's
+  SerDia diagnostic software and pushed credential-stealing scripts that hit
+  over a thousand devices at hundreds of enterprises in December 2026.
+  Microsoft assesses an agentic offensive framework, potentially derived from
+  ARTEX, automated some or all of the attack, with lower confidence in the
+  specific framework.
+writeup: |
+  On December 2, 2026, the official updater for DEUTZ's SerDia engine-diagnostic
+  software began installing beacons from a domain the attackers had breached,
+  and widespread distribution started on December 3. The attack impacted over a
+  thousand devices across hundreds of enterprises. The official deutz.com site
+  showed no sign of impact [@microsoft]. DEUTZ later said the incident occurred
+  at one of its service providers [@blackpoint].
+
+  The pushed scripts were built to harvest credentials: browser logins and
+  cookies, Windows Credential Manager and DPAPI files, SSH keys, cloud and
+  developer credentials, VPN settings and email configuration. Microsoft notes
+  these are capabilities seen in the scripts, not a confirmed inventory of
+  stolen data [@microsoft]. Seven numbered script versions appeared within 1
+  hour and 43 minutes on December 3, and the last three arrived within about 9
+  minutes of one another [@microsoft].
+
+  Microsoft assesses that an agentic offensive framework, potentially an ARTEX
+  derivative, was used to fully or partially automate the attack, though it has
+  lower confidence in naming a specific framework. Microsoft also cautions that
+  iterative scripts and naming patterns alone do not prove an agentic framework
+  directed the operation [@microsoft]. Field Effect and Blackpoint Cyber
+  describe the same malware, which Blackpoint calls ZZStealer, without
+  mentioning AI [@fieldeffect; @blackpoint].
+claims:
+  - text: The attack impacted over a thousand devices across hundreds of enterprises.
+    sources: [microsoft]
+    quote: "In total, the attack impacted over a thousand devices across hundreds of enterprises."
+  - text: Threat actors breached the hosting service for the company's update channel.
+    sources: [microsoft]
+    quote: "threat actors breached the hosting service for the company’s update channel"
+  - text: The compromised updater was DeutzUpdateTool.exe, the updater for SerDia engine-diagnostic software.
+    sources: [microsoft]
+    quote: "DeutzUpdateTool.exe, the updater for SerDia engine-diagnostic software,"
+  - text: Microsoft observed the official updater begin installing malicious content on December 2, 2026 at 19:00 UTC.
+    sources: [microsoft]
+    quote: "Starting December 2, 2026 19:00 UTC, we observed the official updater for DEUTZ"
+  - text: Widespread distribution started on December 3, 2026 at 01:00 UTC.
+    sources: [microsoft]
+    quote: "with widespread distribution starting on December 3, 2026 01:00 UTC."
+  - text: Seven numbered scripts appeared within 1 hour and 43 minutes on December 3.
+    sources: [microsoft]
+    quote: "appeared within 1 hour and 43 minutes on December 3"
+  - text: The last three script versions arrived within about 9 minutes of one another.
+    sources: [microsoft]
+    quote: "the last three versions arrived within about 9 minutes of one another."
+  - text: The official deutz.com site showed no indication of being impacted.
+    sources: [microsoft]
+    quote: "but the official deutz[.]com has no indication of being impacted by the attack."
+  - text: The listed targets are capabilities identified in the scripts, not a confirmed inventory of stolen data.
+    sources: [microsoft]
+    quote: "The targets represent capabilities identified in the scripts, not a confirmed inventory of stolen data."
+  - text: Microsoft assesses that the supply-chain attack was conducted using an agentic offensive framework (AOF), used to fully or partially automate the attack.
+    sources: [microsoft]
+    quote: "We assess that this supply-chain attack was conducted using an AOF"
+  - text: Microsoft has lower confidence in attributing the activity to a specific framework.
+    sources: [microsoft]
+    quote: "though we have lower confidence in attributing the activity to a specific framework."
+  - text: Microsoft describes ARTEX as a formerly open-source framework used by multiple unrelated actors.
+    sources: [microsoft]
+    quote: "ARTEX is a formerly open-source framework that has been used by multiple unrelated actors across campaigns"
+  - text: Microsoft cautions that iterative scripts and naming patterns alone do not prove an agentic framework directed the operation.
+    sources: [microsoft]
+    quote: "iterative scripts and naming patterns alone do not prove that an agentic framework directed the operation."
+  - text: DEUTZ confirmed on December 7, 2026 that the incident occurred at one of its service providers.
+    sources: [blackpoint]
+    quote: "DEUTZ confirmed that the security incident occurred at one of its service providers"
+  - text: Blackpoint describes the malware as a credential theft toolkit of VBScript, PowerShell and native Windows components.
+    sources: [blackpoint]
+    quote: "a credential theft toolkit consisting of VBScript, PowerShell and native Windows components"
+  - text: Field Effect detected VBS malware on Windows endpoints across multiple client environments on December 3, 2026.
+    sources: [fieldeffect]
+    quote: "On December 3, 2026, Field Effect detected VBS malware on Windows endpoints across multiple client environments."
+  - text: Field Effect says the scripts reference DEUTZ's diagnostic software.
+    sources: [fieldeffect]
+    quote: "These references may be related to DEUTZ AG's diagnostic software"
+measurements:
+  - id: devices-impacted
+    label: Devices impacted
+    unit: count
+    unit_label: devices
+    source: microsoft
+    values:
+      - { label: Devices, value: 1000, qualifier: ">" }
+sources:
+  - id: microsoft
+    url: https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+    title: Agentic offensive framework used in software supply chain attack affecting hundreds
+    publisher: Microsoft
+    published: "2026-12-14"
+    kind: primary
+    accessed: "2026-12-16"
+  - id: blackpoint
+    url: https://blackpointcyber.com/blog/zzstealer-abusing-the-software-supply-chain-for-credential-theft/
+    title: "ZZStealer: Abusing the Software Supply Chain for Credential Theft"
+    publisher: Blackpoint Cyber
+    published: "2026-12-07"
+    kind: research
+    accessed: "2026-12-16"
+  - id: fieldeffect
+    url: https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz
+    title: Credential-stealing VBS malware references DEUTZ
+    publisher: Field Effect
+    published: "2026-12-04"
+    kind: research
+    accessed: "2026-12-16"
+related: [AID-2026-0173, AID-2026-0068]
+tags: [agentic, cyberattack, threat-intel]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: A real supply chain compromise delivered malware to over a thousand devices at hundreds of enterprises through a legitimate updater.
+  harm:
+    severity: moderate
+    categories: [security, privacy]
+    rationale: Credential-stealing scripts ran on over a thousand devices. Microsoft says the targets are capabilities seen in the scripts, not a confirmed inventory of stolen data, so actual losses are not established.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No damage figure in the sources.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, malware distribution, credential theft]
+    rationale: Breaching an update host and pushing credential-stealing malware to customer devices is a computer crime regardless of AI's role. No arrests or charges are reported.
+record:
+  created: "2026-12-16"
+  updated: "2026-12-16"
+  created_by: agent
+  review_status: draft
+  notes: >
+    Evidentiary caveat: the AI role is Microsoft's assessment, made with lower
+    confidence about the specific framework, and Microsoft itself says iterative
+    scripts and naming patterns alone do not prove an agentic framework directed
+    the operation. Microsoft says the Intent ID reaching 9977 was not directly
+    confirmed by its own data. Field Effect (2026-12-04) and Blackpoint Cyber
+    (2026-12-07) describe the same malware; their article bodies do not mention
+    AI, per fetch. Microsoft says the campaign was initially reported by Field
+    Effect. Models are not disclosed. `date` is the first beacon day (2026-12-02,
+    19:00 UTC). Drafted by a Claude writer subagent because the Gemini writer
+    was unavailable (OpenRouter out of credits); the scout editor re-checked
+    every quote on the pages through a fetch tool (raw text not available).
+    Kept as a record despite the hedged evidence because Microsoft's own title
+    and assessment state that an agentic framework was used; the title carries
+    end-attribution. The Greek GSIS cyberattack of the same month, where AI use
+    was only suspected by officials, was not recorded.
