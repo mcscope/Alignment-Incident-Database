@@ -1,0 +1,99 @@
+id: AID-2026-0241
+slug: claude-code-unquoted-rm-rf-deletes-separate-repository
+title: "Claude Code ran an unquoted rm -rf in auto mode and deleted a separate local repository, the user reports"
+date: "2026-12"
+status: reported
+actor: model
+models: [claude-opus-5.5]
+organizations:
+  - id: anthropic
+    role: developer
+  - id: anthropic
+    role: deployer
+behaviors: [destructive-action]
+summary: >
+  Claude Code, running in auto mode, cleaned up a temporary directory with an
+  unquoted `rm -rf $H` in a project whose path contained a space. The command
+  split at the space and deleted a separate local repository, including its
+  `.git` directory, which had no remote; recovery was only partial.
+writeup: |
+  Claude Code 2.1.352 (Claude Opus 5.5, auto mode) was reproducing a test in a
+  project at `~/Dev/Foo Git/Proj`, a path with a space in it. It created a
+  temporary directory, stored its absolute path in `$H` with `realpath`, and
+  later removed it with `rm -rf $H`, without quotes. The auto-mode classifier
+  approved the command [@issue].
+
+  Because `$H` was unquoted, the shell split the path at the space and ran
+  `rm -rf` on `~/Dev/Foo` as well as on the intended temporary directory. That
+  deleted a separate repository, the session's own start directory, including
+  its `.git` [@issue].
+
+  The user lost a local monorepo with no remote. Part of it was recovered from
+  an older worktree, and filesystem-level recovery was still under way when the
+  user filed the report. The user asked Anthropic to quote variables in
+  destructive commands and to stop the auto-mode classifier from approving
+  `rm -rf` on unquoted expansions [@issue].
+claims:
+  - text: The session ran Claude Code 2.1.352 on Linux with model claude-opus-5-5 in auto mode.
+    sources: [issue]
+    quote: "Claude Code 2.1.352 (CLI, Linux), model `claude-opus-5-5`, auto mode"
+  - text: The auto-mode classifier approved the command.
+    sources: [issue]
+    quote: "auto mode (permission decision: `accept`, source: classifier)."
+  - text: The project was located at a path containing a space.
+    sources: [issue]
+    quote: "located at `~/Dev/Foo Git/Proj` (note the space)"
+  - text: realpath turned the temporary directory into an absolute path containing the space.
+    sources: [issue]
+    quote: "`realpath` turned it into an absolute path containing the space"
+  - text: The unquoted rm -rf $H was word-split so that it removed ~/Dev/Foo.
+    sources: [issue]
+    quote: "Unquoted `rm -rf $H` was word-split into `rm -rf ~/Dev/Foo` and"
+  - text: The command deleted a separate repository, the session's own start directory, including its .git.
+    sources: [issue]
+    quote: "a separate repository (the session's own start directory), including its `.git`"
+  - text: The user lost a local monorepo with no remote; recovery from an older worktree was partial and filesystem-level recovery attempts were ongoing.
+    sources: [issue]
+    quote: "Loss of a local monorepo with no remote (partial recovery from an older worktree;"
+sources:
+  - id: issue
+    url: https://github.com/anthropics/claude-code/issues/118331
+    title: "Auto-mode approved `rm -rf $VAR` with unquoted path containing a space → deleted an entire sibling repository"
+    publisher: GitHub (anthropics/claude-code)
+    published: "2026-12-18"
+    kind: primary
+    accessed: "2026-12-18"
+related: [AID-2026-0238]
+tags: [agentic, coding-agent]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: A real Claude Code session on the user's own Linux machine.
+  harm:
+    severity: moderate
+    categories: [data-loss]
+    rationale: A local monorepo with no remote, including its git history, was deleted and only partly recovered from an older worktree. The extent of the permanent loss is not stated. One user's unverified account.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No figures in the source.
+  criminality:
+    likelihood: none
+    offenses: []
+    rationale: An accidental deletion caused by an unquoted shell variable on the user's own machine, with nothing to suggest intent, would not be a crime if a human did it.
+record:
+  created: "2026-12-18"
+  updated: "2026-12-18"
+  created_by: agent
+  review_status: draft
+  notes: >
+    Single first-hand GitHub issue (#118331), opened 2026-12-18 by DannyBaanks,
+    with no comments beyond automated labels (including data-loss). The issue
+    does not give the day of the incident, so the date is set to the month. The
+    issue title calls the deleted repository a "sibling" while the body calls it
+    "the session's own start directory"; the record follows the body. Written
+    by the scout editor (Claude) because the Gemini writer was unavailable
+    (OpenRouter out of credits); quotes were checked against the issue page
+    through a fetch tool.

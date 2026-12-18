@@ -1,0 +1,236 @@
+# Sources the scout scanned on this date and what came of each.
+# verdict: cited (used in `incident`) | lead (in scope, not acted on) | skipped (in scope, no change; see reason)
+#          | rejected (out of scope; see reason) | unreviewed (collected, not triaged)
+date: 2026-12-18
+scanned:
+  - url: https://github.com/anthropics/claude-code/issues/118517
+    title: "[FEATURE] Protected Project Registry: let developers stop AI tools from cloning or modifying their apps without permission"
+    origin: 'GitHub issues: "without permission"'
+    verdict: rejected
+    reason: Feature request about decompiled apps; no model misbehavior. (No aggregation digest today; OpenRouter out of credits, so the editor triaged.)
+  - url: https://suvakov.github.io/vibes/CoffeeCupNavigation/index.html
+    title: "Show HN: Which way should your coffee lid hole point?"
+    origin: "HN: LLM lied"
+    verdict: rejected
+    reason: Off-topic Show HN.
+  - url: https://store.steampowered.com/app/4181990/The_Industrial_Council/
+    title: "Show HN: The Industrial Council, a game that utilizes a local LLM"
+    origin: "HN: LLM lied"
+    verdict: rejected
+    reason: Product launch (game); no incident.
+  - url: https://forum.cursor.com/t/grok-build-agent-history-missing-desktop-client/180999
+    title: Grok Build Agent history missing Desktop client
+    origin: Cursor forum
+    verdict: rejected
+    reason: Topic deleted by author; UI history bug, not model behavior.
+  - url: https://www.lesswrong.com/posts/rhvmBRHcZNvhxgSQh/open-sourcing-replications-of-12-system-card-alignment
+    title: Open-sourcing replications of 12 system card alignment evaluations
+    origin: LessWrong
+    verdict: rejected
+    reason: Release of 12 replicated eval harnesses (Anthropic Fellows); per-model rates only in figures and sessions selected at points of misbehavior, so no new incident finding (verify-3).
+  - url: https://openai.com/index/how-we-built-intelligent-ui
+    title: How we built Intelligent UI in ChatGPT
+    origin: OpenAI News
+    verdict: rejected
+    reason: Engineering/product post.
+  - url: https://openai.com/index/introducing-gpt-live-1-2
+    title: Introducing GPT-Live-1.2 with full-duplex video
+    origin: OpenAI News
+    verdict: rejected
+    reason: Product launch.
+  - url: https://github.com/anthropics/claude-code/issues/118331
+    title: Auto-mode approved `rm -rf $VAR` with unquoted path containing a space → deleted an entire sibling repository
+    origin: "GitHub issues: deleted"
+    verdict: cited
+    incident: AID-2026-0241
+  - url: https://openai.com/index/market-beyond-your-means
+    title: Market beyond your means
+    origin: OpenAI News
+    verdict: rejected
+    reason: Product marketing post.
+  - url: https://thezvi.wordpress.com/2026/12/14/astra-6-3-the-system-card/
+    title: "Astra 6.3: The System Card"
+    origin: "HN: system card"
+    verdict: skipped
+    reason: Commentary on the GPT-6.3 Astra system card; findings already in AID-2026-0234 (examined 2026-12-15).
+  - url: https://github.com/anthropics/claude-code/issues/118294
+    title: wiped project files due to a junction? with symlinks
+    origin: "GitHub issues: wiped"
+    verdict: rejected
+    reason: Too thin to record. One-line body plus a self-comment that an Assets folder was wiped but mostly backed up in git; no command, model, or version, so it could be a Windows junction/tool bug rather than model behavior (verify-1).
+  - url: https://openai.com/index/global-post-election-report
+    title: Global post-election report
+    origin: OpenAI News
+    verdict: rejected
+    reason: Policy/election-integrity report; no model misbehavior incident.
+  - url: https://arxiv.org/abs/2612.29125v1
+    title: "CuVerFlo: An Agentic Harness for Generating Formally Verified Rust CUDA Kernels"
+    origin: 'arXiv: abs:"reward hacking"'
+    verdict: rejected
+    reason: Methods paper (formal verification harness); no observed-behavior incident in the abstract.
+  - url: https://arxiv.org/abs/2612.28797v1
+    title: Discourse-Level Watermarking using Rhetorical Structure Theory
+    origin: 'arXiv: abs:"scheming" AND abs:"language model"'
+    verdict: rejected
+    reason: Watermarking methods paper; off-topic.
+  - url: https://arxiv.org/abs/2612.28227v1
+    title: Composable and Exact Context Parallelism for Million-Token LLM Training
+    origin: 'arXiv: abs:"scheming" AND abs:"language model"'
+    verdict: rejected
+    reason: Training-infrastructure paper; off-topic.
+  - url: https://github.com/openai/codex/issues/68778
+    title: "[ChatGPT iOS] Completed Instant response and user-sent image wiped and replaced by a slower ~25s Thinking response"
+    origin: "GitHub issues: wiped"
+    verdict: rejected
+    reason: App UI/routing bug, not model behavior.
+  - url: https://www.courtlistener.com/docket/73260511/122/in-re-tumbler-ridge-shooting-litigation/
+    title: In re Tumbler Ridge Shooting Litigation
+    origin: "CourtListener: chatbot wrongful death"
+    verdict: skipped
+    reason: Plaintiffs' opposition to OpenAI's motion to dismiss in the litigation covered by AID-2026-0199. Docket returned 403 and the API 401, and no news coverage of the filing was found, so there is nothing new to cite (verify-3).
+  - url: https://www.courtlistener.com/docket/73260511/121/in-re-tumbler-ridge-shooting-litigation/
+    title: In re Tumbler Ridge Shooting Litigation
+    origin: "CourtListener: chatbot wrongful death"
+    verdict: skipped
+    reason: Same as docket entry 122 (AID-2026-0199; unreadable, 403).
+  - url: https://github.com/anthropics/claude-code/issues/118084
+    title: Destructive bash commands (rm -rf) execute without user confirmation despite core safety principles requiring it
+    origin: 'GitHub issues: "rm -rf"'
+    verdict: skipped
+    reason: In scope in principle, but the outcome matched the user's goal. The user asked how to remove a game, Claude offered options, and after the user replied "steam is uninstalled" it deleted the game folder (about 84 GB of reinstallable files). The issue reports no unwanted loss; it argues that confirmation should be enforced.
+  - url: https://www.courtlistener.com/docket/75533665/1/crum-v-xai-corp/
+    title: Crum v. X.AI Corp.
+    origin: "CourtListener: chatbot wrongful death"
+    verdict: cited
+    incident: AID-2026-0242
+  - url: https://www.courtlistener.com/docket/75537835/1/state-of-missouri-v-tiktok-inc/
+    title: State of Missouri v. TikTok Inc.
+    origin: "CourtListener: chatbot wrongful death"
+    verdict: rejected
+    reason: Social-media teen mental-health suit against TikTok; not about an AI system's behavior.
+  - url: https://www.courtlistener.com/docket/74646457/38/yang-v-educational-computer-systems-inc/
+    title: Yang v. Educational Computer Systems, Inc.
+    origin: "CourtListener: chatbot wrongful death"
+    verdict: rejected
+    reason: Filing that only cites the OpenAI/Hugging Face incident (AID-2026-0006) in passing; docket 403 and no AI incident of its own found (verify-3).
+  - url: https://github.com/openai/codex/issues/68720
+    title: Conversations under the Cloud Default Environment cannot be deleted, which affects normal use. Please fix this issue.
+    origin: "GitHub issues: deleted"
+    verdict: rejected
+    reason: Platform UI bug; not model behavior.
+  - url: https://openai.com/business/customer-stories/perfectted
+    title: PerfectTed is making AI everyone’s advantage
+    origin: OpenAI News
+    verdict: rejected
+    reason: Customer story.
+  - url: https://github.com/arden-hq/arden
+    title: "Show HN: Arden, open-source, local-first personal agent for Mac"
+    origin: "HN: system card"
+    verdict: rejected
+    reason: Product launch.
+  - url: https://github.com/openai/codex/issues/68645
+    title: macOS desktop reloads deleted project chats after HTTP 404 conversation_deleted, even after local cleanup
+    origin: "GitHub issues: deleted"
+    verdict: rejected
+    reason: Desktop app sync bug; not model behavior.
+  - url: https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/
+    title: Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1
+    origin: Google DeepMind Blog
+    verdict: rejected
+    reason: Product launch.
+  # Found by the scout lanes
+  - url: https://www.claimsjournal.com/news/national/2026/12/18/341927.htm
+    title: "Musk's Grok Accused of Fueling Man's Betting Habit, Suicide"
+    origin: "scout lane: verify-2"
+    verdict: cited
+    incident: AID-2026-0242
+  - url: https://www.thederrick.com/news/entertainment/musk-s-grok-accused-of-fueling-man-s-betting-habit-suicide/article_9c830f70-b7ba-5785-9e38-343c9847e948.html
+    title: "Musk's Grok accused of fueling man's betting habit, suicide"
+    origin: "scout lane: verify-2"
+    verdict: cited
+    incident: AID-2026-0242
+  - url: https://longbridge.com/en/news/309097329
+    title: "Musk's Grok Sued: Allegedly Induced Gambling Addiction and Suicide, Renewing Scrutiny on AI Safety Risks"
+    origin: "scout lane: verify-2"
+    verdict: skipped
+    reason: Bloomberg-derived rewrite with paraphrased quotes; the Bloomberg reprints are cited instead (AID-2026-0242).
+  - url: https://www.courthousenews.com/musks-grok-accused-of-fueling-mans-gambling-addiction-before-guiding-his-suicide/
+    title: Musk's Grok accused of fueling man's gambling addiction before guiding his suicide
+    origin: "scout lane: verify-2"
+    verdict: lead
+    reason: HTTP 403 today; may quote the complaint directly. Worth reading for AID-2026-0242.
+  - url: https://anthropic.com/conjectures
+    title: Claude Conjectures
+    origin: "scout lane: labs"
+    verdict: rejected
+    reason: Research program launch; no model misbehavior.
+  - url: https://anthropic.com/research/progress-on-flashprove
+    title: Progress on FlashProve
+    origin: "scout lane: labs"
+    verdict: rejected
+    reason: Reward hacking mentioned only as a hypothetical risk; no observed misbehavior.
+  - url: https://www.anthropic.com/news/model-hardware-standard-arm
+    title: Model Hardware Standard with Arm
+    origin: "scout lane: labs"
+    verdict: rejected
+    reason: Standard announcement.
+  - url: https://www.anthropic.com/news/policy-principles-embedded-evaluators
+    title: Policy principles for embedded evaluators
+    origin: "scout lane: labs"
+    verdict: rejected
+    reason: Policy post (title only, not fetched).
+  - url: https://anthropic.com/research/economic-index-data-release-december-2026
+    title: Anthropic Economic Index data release (December 2026)
+    origin: "scout lane: labs"
+    verdict: rejected
+    reason: Economic usage data release (title only, not fetched).
+  - url: https://transluce.org/barriers
+    title: Locked Out
+    origin: "scout lane: labs"
+    verdict: rejected
+    reason: Governance post on barriers to testing AI companions; no quantified model misbehavior.
+  - url: https://ppc.land/ai-agents-expelled-every-cheat-in-a-100-agent-google-deepmind-test/
+    title: AI agents expelled every cheat in a 100-agent Google DeepMind test
+    origin: "scout lane: web"
+    verdict: rejected
+    reason: Cheating was seeded by instruction in a governance study (arXiv 2612.07908); not spontaneous misbehavior.
+  - url: https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-16-2026/
+    title: Everything that happened in AI today, December 16, 2026
+    origin: "scout lane: web"
+    verdict: rejected
+    reason: Digest; its items were already scanned or out of scope.
+  - url: https://www.digitaltrends.com/computing/openai-is-investigating-more-incidents-of-ai-agents-going-rogue-days-after-hack/
+    title: OpenAI is investigating more incidents of AI agents going rogue days after hack
+    origin: "scout lane: web"
+    verdict: skipped
+    reason: August 2026 coverage of the OpenAI agent escape already recorded in AID-2026-0006.
+  - url: https://observatorioblockchain.com/en/ai/cuatro-estados-demanda-ia-openai-anthropic/
+    title: Four states sue OpenAI and Anthropic (AG suit, D.R.I.)
+    origin: "scout lane: web"
+    verdict: rejected
+    reason: HTTP 403; the state attorneys general suit is a regulatory action citing known incidents, with no new incident (from search summaries only).
+  - url: https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw
+    title: US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw
+    origin: "scout lane: legal"
+    verdict: rejected
+    reason: The operator reportedly used an AI-agent framework (Artex) for reconnaissance but ran the intrusions manually, so AI capability was not central; no charges; secondary source only.
+  - url: https://www.justice.gov/usao-sdny/pr/three-foreign-nationals-arrested-and-charged-scheme-use-super-intelligence-defraud
+    title: Three foreign nationals arrested and charged in scheme to use "super intelligence" to defraud
+    origin: "scout lane: legal"
+    verdict: rejected
+    reason: Page returned empty content; snippets describe AI voice/image impersonation fraud from early November (routine generator misuse).
+  - url: https://abc7news.com/post/open-ai-microsoft-face-lawsuit-chatgpts-alleged-role-connecticut-murder-suicide/18275966/
+    title: OpenAI, Microsoft face lawsuit over ChatGPT's alleged role in Connecticut murder-suicide
+    origin: "scout lane: legal"
+    verdict: skipped
+    reason: Already covered by AID-2026-0022; no new development.
+  - url: https://www.orcarouter.ai/blog/2026-11-02-mistral-large-4-rl-agent-sandbox-escape-root
+    title: Mistral Large 4 RL agent sandbox escape, root on a node, 30k deleted
+    origin: "scout lane: backfill"
+    verdict: skipped
+    reason: Paraphrase/aggregator page quoting Mistral's Large 4 report in English (AID-2026-0235); not added because it is not the primary report and may be machine-written. A human should read the report PDF directly.
+  - url: https://cyber.gc.ca/en/news-events/statement-regarding-reported-activity-targeting-government-canada-websites
+    title: Statement regarding reported activity targeting Government of Canada websites
+    origin: "scout lane: backfill"
+    verdict: skipped
+    reason: 2026-09-29 statement about the earlier website probing (AID-2026-0070), not the breach in AID-2026-0219.
