@@ -46,8 +46,10 @@ writeup: |
   person working with an AI model [@vectra-nemesiis]. A Forbes report relayed
   by The News International says intruders in the same campaign compromised a
   Justice Department emergency alert platform. The sources do not tie that
-  breach to ARTEX specifically, and no Justice Department statement is cited
-  [@thenews-doj]. Microsoft names no threat actor [@vectra-nemesiis], and no
+  breach to ARTEX specifically [@thenews-doj]. The Justice Department confirmed
+  on December 16 that one of its legacy systems had been hit, and Reuters put
+  about 80 government entities among the targets of the wider wave
+  [@itechpost-doj]. Microsoft names no threat actor [@vectra-nemesiis], and no
   arrests or charges are reported.
 claims:
   - text: Microsoft released the patch for CVE-2026-142748 (NemesIIS) in its December 8, 2026 security updates.
@@ -122,6 +124,12 @@ claims:
   - text: The report says Gambit Security uncovered the breach after finding exposed activity logs on an attacker-controlled server.
     sources: [thenews-doj]
     quote: "Israeli cybersecurity firm Gambit Security uncovered the breach after discovering exposed activity logs on an attacker-controlled server."
+  - text: The Justice Department confirmed on December 16 that one of its legacy systems had been affected by a cyberattack.
+    sources: [itechpost-doj]
+    quote: "The US Department of Justice confirmed on December 16 that one of its legacy systems had been affected by a cyberattack."
+  - text: Reuters reported that about 80 government entities were among the targets of the wider wave of attacks.
+    sources: [itechpost-doj]
+    quote: "Reuters reported that approximately 80 government entities were among the targets of the wider wave of cyberattacks."
 measurements:
   - id: agentic-confidence-ratings
     label: Organizations by confidence that an agentic framework drove the activity
@@ -178,7 +186,14 @@ sources:
     published: "2026-12-17"
     kind: news
     accessed: "2026-12-19"
-related: [AID-2026-0068, AID-2026-0240]
+  - id: itechpost-doj
+    url: https://www.itechpost.com/articles/238066/20261217/us-department-justice-investigates-data-breach-following-ai-powered-cyberattack.htm
+    title: US Department of Justice Investigates Data Breach Following AI-Powered Cyberattack
+    publisher: iTech Post
+    published: "2026-12-17"
+    kind: news
+    accessed: "2026-12-20"
+related: [AID-2026-0068, AID-2026-0240, AID-2026-0247]
 tags: [agentic, cyberattack, threat-intel]
 assessment:
   reach:
@@ -199,7 +214,7 @@ assessment:
     rationale: Exploiting a vulnerability to run code on other organizations' servers and plant web shells is a computer crime regardless of the AI's role. The attackers are unattributed and no arrests or charges are reported.
 record:
   created: "2026-12-19"
-  updated: "2026-12-19"
+  updated: "2026-12-20"
   created_by: agent
   review_status: draft
   notes: >
@@ -218,4 +233,9 @@ record:
     Vectra page shows 2026-12-14 as its publish date (updated 2026-12-15).
     Organizations Bitdefender, Vectra AI, Infrawatch and eSentire are not in
     the taxonomy and are not listed. `date` is the first exploitation day
-    (2026-12-09, 08:44 UTC per Bitdefender).
+    (2026-12-09, 08:44 UTC per Bitdefender). 2026-12-20 update: added iTech
+    Post (2026-12-17) for the Justice Department's 2026-12-16 confirmation
+    that a legacy system was hit. iTech Post links the intrusion to the wider
+    IIS campaign "reportedly" and does not state that the DOJ system was
+    exploited through CVE-2026-142748. The DOJ statement itself was not
+    read (BleepingComputer returned 403).
