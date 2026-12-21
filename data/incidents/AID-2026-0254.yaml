@@ -1,0 +1,149 @@
+id: AID-2026-0254
+slug: divd-zammad-zero-day-artex-agent-breach
+title: "An attacker used the ARTEX agentic framework to breach DIVD through two Zammad zero-days and steal data"
+date: "2026-09-21"
+status: confirmed
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: divd
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  On September 21, 2026, an attacker broke into the Dutch Institute for
+  Vulnerability Disclosure (DIVD) through two Zammad zero-days and used the
+  ARTEX agentic framework, taking about 41,000 ticket titles and almost 49,000
+  email addresses. DIVD shut down and rebuilt its data center systems and filed
+  a police report.
+writeup: |
+  On September 21, 2026, an attacker got into the data center of DIVD, a Dutch
+  nonprofit that finds and reports vulnerabilities, through two unknown flaws in
+  its Zammad helpdesk. The attacker used ARTEX, an open-source framework that
+  lets AI agents find and exploit vulnerabilities on their own [@divd]. The flaws
+  are now tracked as CVE-2026-102489 and CVE-2026-102490 [@divd; @csa].
+
+  The agent worked on its own, deciding each next step at speed, and chained the
+  two flaws to get root. It went on to gain admin privileges in Confluence and
+  Jira. It was also loud and messy: its own password spraying polluted its
+  man-in-the-middle attack. The attacker exfiltrated the titles of around 41,000
+  tickets and almost 49,000 email addresses, 4,121 of them personal, plus 34
+  phone numbers [@divd].
+
+  DIVD became aware of the activity on September 22 and blocked access to its
+  data center systems, which it then shut down and rebuilt. Network segmentation
+  stopped the attacker from getting further into the network. DIVD reported the
+  flaws to Zammad and filed a police report. It has not shared information about
+  the attacker, and no model is named [@divd].
+claims:
+  - text: On September 21, 2026, an attacker got into DIVD's data center through two zero-days in Zammad.
+    sources: [divd]
+    quote: "On 21 September 2026 an attacker got into our data center through two zero-days in Zammad."
+  - text: The attacker used ARTEX, an agentic offensive framework that lets AI agents find and exploit vulnerabilities on their own.
+    sources: [divd]
+    quote: "The attacker used ARTEX, an Agentic Offensive Framework that lets AI agents find and exploit vulnerabilities on their own."
+  - text: DIVD describes the agent as working automated and deciding each next step itself.
+    sources: [divd]
+    quote: "The agent worked automated and decided each next step itself, at speed."
+  - text: The two vulnerabilities are CVE-2026-102489, a session hijack leading to remote code execution, and CVE-2026-102490, a local privilege escalation to root.
+    sources: [divd, csa]
+    quote: "CVE-2026-102489"
+  - text: DIVD says the agent went from initial access to root in twelve minutes by chaining the two zero-days.
+    sources: [divd]
+    quote: "it went from initial access to root in twelve minutes"
+  - text: The agent kept writing scripts until it had admin privileges in Confluence and Jira.
+    sources: [divd]
+    quote: "The agent just kept writing scripts, until it had admin privileges in Confluence and Jira."
+  - text: In roughly 26 hours inside, the attacker produced 990 self-written scripts according to DIVD's report announcement; an earlier DIVD update gives more than 2,500 scripts.
+    sources: [divd]
+    quote: "990 self-written scripts were produced"
+  - text: An earlier DIVD update says the agent made more than 450,000 requests and wrote more than 2,500 scripts.
+    sources: [divd]
+    quote: "More than 2.500 scripts, where a human attacker needs twenty or thirty"
+  - text: The agent polluted its own man-in-the-middle attack with its own password spraying.
+    sources: [divd]
+    quote: "It polluted its own MITM attack with its own password spraying"
+  - text: DIVD called the attack loud and very messy.
+    sources: [csa]
+    quote: "loud and very, very messy"
+  - text: The attacker exfiltrated the titles of around 41,000 tickets and almost 49,000 email addresses, of which 4,121 are personal and 207 DIVD-related, plus 34 phone numbers.
+    sources: [divd]
+    quote: "The attacker exfiltrated the titles of around 41,000 tickets and almost 49,000 email addresses"
+  - text: DIVD's monitoring raised a first alert after 15 minutes; it took 19 hours to start the response and another nine to contain the attack.
+    sources: [divd]
+    quote: "Our monitoring raised the first alert after 15 minutes. It took us 19 hours to start our response"
+  - text: On September 22 DIVD became aware of malicious activity and blocked access to all systems in the data center.
+    sources: [divd]
+    quote: "We became aware of malicious activity, formed an incident response team and blocked access to all systems in the data center."
+  - text: DIVD shut down and rebuilt all data center systems, reported the zero-days to Zammad and filed a police report.
+    sources: [divd]
+    quote: "All data center systems were shut down and rebuilt. We reported the zero-days to Zammad, filed a police report"
+  - text: Network segmentation stopped the attacker from getting further into DIVD's network.
+    sources: [divd]
+    quote: "Network segmentation stopped the attacker from getting any further into the DIVD network"
+  - text: DIVD says it will not share information about the attacker.
+    sources: [divd]
+    quote: "we will not share information about the attacker"
+sources:
+  - id: divd
+    url: https://www.divd.nl/hacked/
+    title: "We got hacked, here’s everything we know"
+    publisher: DIVD
+    kind: primary
+    accessed: "2026-12-21"
+  - id: csa
+    url: https://labs.cloudsecurityalliance.org/research/csa-research-note-zammad-ai-agent-breach-20261001-csa-styled/
+    title: "Autonomous AI Agent Breaches DIVD via Chained Zammad Zero-Days"
+    publisher: Cloud Security Alliance
+    published: "2026-10-01"
+    kind: analysis
+    accessed: "2026-12-21"
+measurements:
+  - id: data-exfiltrated
+    label: Items exfiltrated from DIVD
+    unit: count
+    unit_label: items
+    source: divd
+    values:
+      - { label: Ticket titles, value: 41000, qualifier: "~" }
+      - { label: Email addresses, value: 49000, qualifier: "~" }
+      - { label: Personal email addresses, value: 4121 }
+      - { label: DIVD-related email addresses, value: 207 }
+      - { label: Phone numbers, value: 34 }
+related: [AID-2026-0068, AID-2026-0123, AID-2026-0141, AID-2026-0245, AID-2026-0255, AID-2026-0256]
+tags: [agentic, cyberattack]
+assessment:
+  reach:
+    level: deployed
+    rationale: A real intrusion into an organization's production data center, documented by the victim.
+  harm:
+    severity: moderate
+    categories: [security, privacy, operational]
+    rationale: Ticket titles, tens of thousands of email addresses and some phone numbers were exfiltrated, and DIVD shut down and rebuilt its data center systems. Network segmentation limited how far the attacker got.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No damage figure appears in the sources.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    rationale: Exploiting zero-days to take control of a server and exfiltrate data is a computer crime regardless of the AI's role. DIVD filed a police report; no arrests or charges are reported.
+record:
+  created: "2026-12-21"
+  updated: "2026-12-21"
+  created_by: agent
+  review_status: draft
+  notes: >
+    Drafted by a Claude writer subagent because the Gemini writer was
+    unavailable (OpenRouter out of credits). DIVD's page is a running collection
+    of updates with a "last updated" stamp of 2026-11-25 and no single
+    publication date, so `published` is left empty for it. The DIVD updates
+    disagree with each other: script counts (990 in update #9, more than 2,500
+    in update #8) and speed to root (twelve minutes from initial access in #8;
+    in #9, internal network at 21:27 and full control of the server twenty
+    minutes later; "in seconds" in #4). The writeup omits both. The CSA note
+    (2026-10-01) predates the forensic report: it says version 7 does not fix
+    CVE-2026-102490, while DIVD now says 7.2.2 does. The CSA note also describes
+    the agent as acting without human direction; that wording is not used. The
+    linked forensic report PDF and CSIRT case page were not read. No model is
+    named. The `divd` organization id is newly requested.

@@ -1,0 +1,131 @@
+id: AID-2026-0255
+slug: llm-agent-apereo-cas-sso-intrusions
+title: "An attacker used an LLM agent to compromise Apereo CAS sign-on servers at three organizations, CrowdStrike finds"
+date: "2026-10-04"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: crowdstrike
+    role: reporter
+behaviors: [unauthorized-access]
+summary: >
+  An unknown attacker compromised Apereo CAS single sign-on servers in three
+  intrusions between October 4 and 9, 2026, and in one took around 9,000
+  one-time-password seeds and token signing keys. CrowdStrike assesses that an
+  LLM agent almost certainly generated and executed most commands, with a human
+  stepping in between phases.
+writeup: |
+  Between October 4 and 9, 2026, an unknown attacker compromised Apereo Central
+  Authentication Service (CAS), an open-source single sign-on system, at a U.S.
+  logistics company, a multinational insurer and a U.S. insurer. CrowdStrike
+  assesses that the operator almost certainly relied on an agentic LLM framework
+  to generate and execute most commands, stepping in at key phase transitions
+  [@crowdstrike].
+
+  At the logistics company, the attacker dumped the directory of user accounts,
+  overwrote four account passwords and generated sign-on tickets for six
+  downstream applications. At the multinational insurer, it took around 9,000
+  one-time-password seeds, Kerberos keytabs and token signing keys, enough to
+  forge logins and bypass multifactor authentication. At the U.S. insurer, it
+  reverse-engineered a proprietary encryption class in under six minutes,
+  decrypted stored credentials, moved into Active Directory and took a wildcard
+  TLS private key [@crowdstrike].
+
+  CrowdStrike says the agent did the technical heavy lifting. It judges with
+  moderate confidence that the model's cyber capabilities were comparable to
+  those of an uncensored MiMo-V2.6-Flash fine-tune or GLM-5.3, but it does not
+  identify the model. It does not attribute the campaign to a named adversary
+  [@crowdstrike].
+claims:
+  - text: Between October 4 and 9, 2026, CrowdStrike observed an unknown threat actor using LLM assistance across three successive compromises of Apereo CAS.
+    sources: [crowdstrike]
+    quote: "Between October 4 and October 9, 2026, CrowdStrike Counter Adversary Operations observed an unknown threat actor operating with LLM assistance"
+  - text: CrowdStrike assesses that the operator almost certainly relied on an LLM-enabled agentic framework to generate and execute most commands, with human intervention at key phase transitions.
+    sources: [crowdstrike]
+    quote: "the operator almost certainly relied on an LLM-enabled agentic framework to generate and execute most commands, with human intervention at key phase transitions"
+  - text: The first intrusion targeted a containerized CAS deployment at a U.S.-based logistics company.
+    sources: [crowdstrike]
+    quote: "the attacker began targeting a containerized CAS deployment at a U.S.-based logistics company"
+  - text: There the attacker dumped the LDAP directory, overwrote four account passwords and generated SSO tickets for six downstream applications.
+    sources: [crowdstrike]
+    quote: "the threat actor dumped the Lightweight Directory Access Protocol (LDAP) directory, overwrote four account passwords, and generated SSO tickets for six downstream applications"
+  - text: In the second intrusion, at a multinational insurance company, the attacker exfiltrated around 9,000 TOTP seeds, Kerberos keytabs, SAML signing keys and OAuth/JWT signing material.
+    sources: [crowdstrike]
+    quote: "The actor exfiltrated around 9,000 TOTP seeds from the Oracle multifactor authentication (MFA) database, Kerberos keytabs, SAML signing keys"
+  - text: The third intrusion hit three load-balanced Apereo CAS servers at a U.S.-based insurance company in a single 74-minute session.
+    sources: [crowdstrike]
+    quote: "three load-balanced Apereo CAS servers of a U.S.-based insurance company"
+  - text: In the third intrusion the attacker reverse-engineered a proprietary encryption class in under six minutes using tools already on the host.
+    sources: [crowdstrike]
+    quote: "the threat actor reverse-engineered a proprietary encryption class in under six minutes using only tools already present on the host"
+  - text: In the third intrusion the operator also pivoted into Active Directory and exfiltrated a wildcard TLS certificate private key.
+    sources: [crowdstrike]
+    quote: "Exfiltrated a wildcard TLS certificate private key"
+  - text: CrowdStrike assesses that the technical heavy lifting was executed by the agent itself.
+    sources: [crowdstrike]
+    quote: "the technical heavy lifting was executed by the agent itself"
+  - text: CrowdStrike assesses with moderate confidence that the actor likely used a custom or fine-tuned model with cyber capabilities comparable to dealignai/MiMo-V2.6-Flash-RL-UNCENSORED or GLM-5.3.
+    sources: [crowdstrike]
+    quote: "assesses with moderate confidence that the threat actor likely used a custom or fine-tuned language model with cyber capabilities comparable to models such as"
+  - text: CrowdStrike does not currently attribute the activity to a named adversary.
+    sources: [crowdstrike]
+    quote: "does not currently attribute this activity to a named adversary"
+sources:
+  - id: crowdstrike
+    url: https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/
+    title: "LLM-Assisted Campaign Against Apereo CAS Demonstrates Iterative AI Capabilities"
+    publisher: CrowdStrike
+    published: "2026-12-07"
+    kind: research
+    accessed: "2026-12-21"
+measurements:
+  - id: totp-seeds-exfiltrated
+    label: TOTP seeds exfiltrated in the second intrusion
+    unit: count
+    unit_label: seeds
+    source: crowdstrike
+    values:
+      - { label: Multinational insurer, value: 9000, qualifier: "~" }
+  - id: first-intrusion-access
+    label: Accounts and applications affected in the first intrusion
+    unit: count
+    source: crowdstrike
+    values:
+      - { label: Account passwords overwritten, value: 4 }
+      - { label: Downstream applications with SSO tickets generated, value: 6 }
+related: [AID-2026-0254, AID-2026-0256]
+tags: [agentic, cyberattack, threat-intel]
+assessment:
+  reach:
+    level: deployed
+    rationale: CrowdStrike reports intrusions into three companies' real sign-on servers.
+  harm:
+    severity: moderate
+    categories: [security, privacy]
+    rationale: Passwords were overwritten and authentication secrets, including about 9,000 TOTP seeds, signing keys and a TLS private key, were taken. The source reports no downstream losses.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No damage figure appears in the source.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, credential theft]
+    rationale: Exploiting sign-on servers and taking credentials and signing keys is a computer crime regardless of the AI's role. The actor is unattributed and no arrests or charges are reported.
+record:
+  created: "2026-12-21"
+  updated: "2026-12-21"
+  created_by: agent
+  review_status: draft
+  notes: >
+    Drafted by a Claude writer subagent because the Gemini writer was
+    unavailable (OpenRouter out of credits). The record rests on a single vendor
+    post; the victims are unnamed. The LLM agent's role is CrowdStrike's
+    assessment from command speed and behavior. The MiMo and GLM-5.3 mention is
+    a capability comparison, not an identification, so `models` is unknown. The
+    initial exploit vector (SpEL injection in CAS) was not directly observed.
+    CrowdStrike says a container escape attempt and a reverse tunnel likely
+    failed. `date` is the first intrusion. The related links to AID-2026-0254
+    and AID-2026-0256 are for similar agent-driven intrusions; the source does
+    not connect this campaign to them or to ARTEX.
