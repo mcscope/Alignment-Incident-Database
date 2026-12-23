@@ -45,8 +45,8 @@ claims:
   - text: The Canadian government detected what looked to be AI-enabled hacker activity on its networks over the past several weeks.
     sources: [cp24]
     quote: "Over the past several weeks, the Canadian government detected what looked to be AI-enabled hacker activity on its networks."
-  - text: Foreign Minister Anita Anand's statement on the breach says the unauthorized activity on Government of Canada networks appears to be the result of malicious cyber threat actors using AI-enabled tools. The Hub also attributes this wording to the Office of the Chief Information Officer.
-    sources: [gac-statement, thehub, aljazeera]
+  - text: Foreign Minister Anita Anand's statement on the breach and the Office of the Chief Information Officer's statement both say the unauthorized activity on Government of Canada networks appears to be the result of malicious cyber threat actors using AI-enabled tools.
+    sources: [gac-statement, ocio-statement, thehub, aljazeera]
     quote: "that appears to be the result of malicious cyber threat actors using AI-enabled tools."
   - text: The foreign ministry discovered a breach on November 25 involving an online system used to issue export permits.
     sources: [ap-wunc]
@@ -104,6 +104,13 @@ sources:
     published: "2026-11-30"
     kind: primary
     accessed: "2026-12-13"
+  - id: ocio-statement
+    url: https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html
+    title: Statement from the Office of the Chief Information Officer of the Government of Canada on cyber threat activity
+    publisher: Treasury Board of Canada Secretariat
+    published: "2026-11-30"
+    kind: primary
+    accessed: "2026-12-23"
   - id: gac-update
     url: https://www.canada.ca/en/global-affairs/news/2026/12/update-on-the-global-affairs-canada-cyber-security-breach.html
     title: Update on the Global Affairs Canada Cyber Security Breach
@@ -168,7 +175,7 @@ assessment:
     rationale: Breaching government systems and compromising documents is a computer crime regardless of AI's role. No one has been identified or charged.
 record:
   created: "2026-12-06"
-  updated: "2026-12-13"
+  updated: "2026-12-23"
   created_by: agent
   review_status: draft
   notes: >
@@ -191,3 +198,7 @@ record:
     out of credits); the lead editor checked every quote against the pages.
     The "AI-enabled tools" wording appears in Anand's official GAC statement;
     The Hub also attributes it to the Office of the Chief Information Officer.
+    On 2026-12-23 the scout found and added the OCIO statement on canada.ca
+    (dated Nov 30, 2026; the page's details list 2026-12-01), which uses the
+    same "AI-enabled tools" wording, resolving the open note above. It was read
+    through a summarizing fetcher.
