@@ -1,0 +1,137 @@
+id: AID-2026-0281
+slug: o-unc-103-artex-agents-semiconductor-media-identity-systems
+title: "A likely PRC-aligned operator ran AI agents against identity systems at chip and media organizations, Okta finds"
+date: "2026-12"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: okta
+    role: reporter
+behaviors: [unauthorized-access]
+summary: >
+  An operator that Okta assesses is likely aligned with China used ARTEX and
+  other agentic attack frameworks against a large number of organizations,
+  concentrated in the US semiconductor and media industries. The agents mapped
+  identity systems, got in with previously obtained secrets and reset
+  credentials on privileged accounts.
+writeup: |
+  In a campaign still active in December 2026, an operator tracked as O-UNC-103
+  used agentic offensive frameworks, including ARTEX, against a large number of
+  organizations, concentrated in the US semiconductor and media industries. Okta
+  Threat Intelligence, which documented the activity, assesses that the cluster
+  is likely aligned with the interests of the People's Republic of China
+  [@okta].
+
+  The agents mapped the targets' identity systems, and the attackers registered
+  fraudulent accounts and tested for OAuth 2.0 misconfigurations. In one
+  intrusion, this went on for 36 hours before first access. The agents then got
+  in with previously obtained secrets and tokens; how these were obtained is
+  unknown. Wherever a password gave an agent access, policy did not require
+  multifactor authentication. Once inside, the agents created users, reset
+  passwords and other authentication factors on privileged accounts, and read
+  OAuth client secrets [@okta].
+
+  Some of the techniques and infrastructure resemble CrowdStrike's reporting on
+  VAPOR PANDA, but Okta tracks O-UNC-103 as its own cluster and does not
+  attribute it to a specific entity [@okta].
+claims:
+  - text: Okta Threat Intelligence is tracking an active threat cluster, O-UNC-103, that uses agentic offensive frameworks including ARTEX against a large number of organizations.
+    sources: [okta]
+    quote: "that is using agentic offensive frameworks (AOFs), including ARTEX, to attack a large number of organizations"
+  - text: The targeted organizations are concentrated in the US semiconductor and media industries.
+    sources: [okta]
+    quote: "a large number of organizations concentrated in the US semiconductor and media industries"
+  - text: The activity remained active as of December 2026.
+    sources: [okta]
+    quote: "which remains active as of December 2026"
+  - text: Okta assesses that the cluster is likely aligned with the interests of the People's Republic of China.
+    sources: [okta]
+    quote: "We assess that this cluster is likely aligned with the interests of the People’s Republic of China (PRC)."
+  - text: The agents performed reconnaissance of identity systems to map service providers and identity providers.
+    sources: [okta]
+    quote: "agents performed reconnaissance of identity systems to map the service providers, identity providers"
+  - text: The attackers registered fraudulent accounts to test for misconfigurations.
+    sources: [okta]
+    quote: "attackers also registered fraudulent accounts to test for misconfigurations"
+  - text: In most cases, Okta observed basic web application testing that attempted to abuse common OAuth 2.0 misconfigurations.
+    sources: [okta]
+    quote: "basic web application testing that attempted to abuse common OAuth 2.0 misconfigurations"
+  - text: In one intrusion, the attacker conducted reconnaissance and created fraudulent accounts over 36 hours before first access.
+    sources: [okta]
+    quote: "over an extended period of 36 hours prior to first access."
+  - text: The agents abused previously obtained secrets or tokens to gain initial access.
+    sources: [okta]
+    quote: "Agents abused previously-obtained secrets or tokens"
+  - text: Okta does not know how the secrets and tokens were obtained.
+    sources: [okta]
+    quote: "We do not know how these secrets and tokens were obtained."
+  - text: In every intrusion where an account password gave an agent access, multifactor authentication was not required by policy.
+    sources: [okta]
+    quote: "multifactor authentication was not required in policy."
+  - text: After gaining access, the agents created new users.
+    sources: [okta]
+    quote: "Creating new users"
+  - text: The agents reset passwords and other MFA factors on other privileged accounts.
+    sources: [okta]
+    quote: "Resetting passwords and other MFA factors on other privileged accounts"
+  - text: The agents routinely sought additional secrets, including OAuth client secrets for application integrations.
+    sources: [okta]
+    quote: "Agents routinely sought additional secrets, including reading OAuth client secrets for application integrations."
+  - text: In several events, stolen API tokens were abused to assign user accounts to targeted applications.
+    sources: [okta]
+    quote: "stolen API tokens were abused to assign user accounts to targeted applications"
+  - text: Some tactics and infrastructure of the activity are similar to CrowdStrike's reporting on VAPOR PANDA.
+    sources: [okta]
+    quote: "some TTPs and infrastructure of this activity are similar to reporting from CrowdStrike on VAPOR PANDA"
+  - text: Okta clusters O-UNC-103 from its own visibility and says it cannot specifically attribute it to any entity.
+    sources: [okta]
+    quote: "although we cluster O-UNC-103 activity based on our own visibility and cannot specifically attribute to any entity."
+sources:
+  - id: okta
+    url: https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/
+    title: "State-aligned ARTEX operator targets chipmakers and newsmakers"
+    publisher: Okta Threat Intelligence
+    published: "2026-12-17"
+    kind: primary
+    accessed: "2026-12-24"
+measurements:
+  - id: recon-before-access
+    label: Reconnaissance before first access in one intrusion
+    unit: hours
+    source: okta
+    values:
+      - { label: One intrusion, value: 36 }
+related: [AID-2026-0141]
+tags: [threat-intel, cyberattack, agentic]
+assessment:
+  reach:
+    level: deployed
+    rationale: Okta reports intrusions into real organizations' identity systems, not a lab or evaluation.
+  harm:
+    severity: moderate
+    categories: [security]
+    rationale: Privileged accounts were compromised and their passwords and authentication factors reset. Okta does not name victims, count them or quantify data taken.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: The source gives no figures for losses or remediation costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, credential theft]
+    rationale: Using secrets without authorization to enter organizations' systems and reset privileged credentials is computer intrusion in nearly every jurisdiction. No charges are reported.
+record:
+  created: "2026-12-24"
+  updated: "2026-12-24"
+  created_by: agent
+  review_status: draft
+  notes: >
+    Based on a single vendor post, read through WebFetch's summarizing model,
+    which returned short verbatim fragments rather than the full text; a
+    reviewer should re-check quotes against the page. Kept separate from
+    AID-2026-0141 because Okta reports only similar TTPs and infrastructure with
+    VAPOR PANDA and does not say the actors are the same. Okta gives no start
+    date for the activity, so `date` is the month it was reported as still
+    active. Victims are unnamed. The fragments read do not name the underlying
+    LLM, so models is `unknown`.

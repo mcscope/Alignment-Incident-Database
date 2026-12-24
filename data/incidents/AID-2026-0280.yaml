@@ -1,0 +1,163 @@
+id: AID-2026-0280
+slug: pentestcode-ai-agent-download-site-malware-swap
+title: "An AI agent broke into download sites and swapped their files for an operator's malware, Censys finds"
+date: "2026-12-20"
+status: confirmed
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: censys
+    role: reporter
+behaviors: [unauthorized-access]
+summary: >
+  Starting on 20 December 2026, a Russian-language operator used PentestCode, an
+  open-source AI penetration-testing agent, to break into download sites and make
+  their downloads serve malware. Censys found swapped downloads on five sites,
+  including the ROM site Vimm's Lair, which switched off downloads.
+writeup: |
+  A Russian-language operator pointed PentestCode, an open-source AI
+  penetration-testing agent, at download sites and directed it with short
+  instructions in Russian. The goal was to make the sites' download links serve
+  the operator's own installer. The agent's goal record covered 36 target
+  domains, and Censys reconstructed the campaign from 3,062 files in an open
+  directory on the operator's server [@censys].
+
+  The agent found a different way into each site. On MyRealGames, Ziperto and two
+  Vimm's Lair download servers it placed PHP webshells and ran commands. It then
+  changed database records, page content or files so that download buttons
+  returned the malware. Five sites had swapped downloads: Vimm's Lair,
+  MyRealGames, Ziperto, Windows10Download and ETS2World. On Vimm's Lair, 59 game
+  archives were replaced and a script on all 129,444 game pages sent downloads to
+  the malware. The linked loader installs a remote-control bot [@censys].
+
+  The operator also built access on Vimm's Lair to outlast cleanup, including
+  database triggers that restored removed changes [@censys]. Vimm's Lair
+  switched off downloads on 22 December [@dexerto]. The sources do not say how
+  many visitors were infected [@censys; @dexerto].
+claims:
+  - text: A Russian-language operator ran the attacks through PentestCode, an open-source AI penetration-testing agent.
+    sources: [censys]
+    quote: "It ran the attacks through PentestCode, an open-source AI penetration-testing agent"
+  - text: The operator directed the agent with short instructions in Russian.
+    sources: [censys]
+    quote: "The operator directed the agent with short instructions in Russian."
+  - text: The operator's goal was to make the sites' download links serve the operator's own installer.
+    sources: [censys]
+    quote: "serve the operator’s own Installer-setup.exe"
+  - text: The agent's goal record covers 36 target domains, most of them software and download sites.
+    sources: [censys]
+    quote: "covers 36 target domains, most of them software and download sites."
+  - text: Censys worked from 3,062 files in an open directory on the operator's server.
+    sources: [censys]
+    quote: "3,062 files from an open directory on the operator’s server."
+  - text: The files record attacks on public download sites from 2026-12-20 20:38 UTC to 2026-12-22 10:53 UTC.
+    sources: [censys]
+    quote: "The files record attacks on public download sites from 2026-12-20 20:38 UTC to 2026-12-22 10:53 UTC."
+  - text: The agent found a different way into each site.
+    sources: [censys]
+    quote: "The agent found a different way into each site."
+  - text: On MyRealGames, Ziperto and two Vimm's Lair download servers, the agent placed PHP webshells and ran commands.
+    sources: [censys]
+    quote: "the agent placed PHP webshells and ran commands."
+  - text: The agent then changed database records, page content or files so that download buttons returned the payload.
+    sources: [censys]
+    quote: "It then changed database records, page content, or files so that download buttons returned the payload."
+  - text: The files record swapped downloads on five sites, Vimm's Lair, MyRealGames, Ziperto, Windows10Download and ETS2World.
+    sources: [censys]
+    quote: "The files record swapped downloads on five sites."
+  - text: On Vimm's Lair, 59 game archives were replaced with archives holding the payload.
+    sources: [censys]
+    quote: "59 game archives replaced with archives holding the payload."
+  - text: A script on all 129,444 Vimm's Lair game pages sent downloads to the payload.
+    sources: [censys]
+    quote: "A script on all 129,444 game pages that sends downloads to the payload."
+  - text: On MyRealGames, 508 game executables were replaced with the payload.
+    sources: [censys]
+    quote: "508 game executables replaced with the payload."
+  - text: On Ziperto, download links in 18,792 posts were changed to the payload.
+    sources: [censys]
+    quote: "Download links in 18,792 posts changed to the payload."
+  - text: The loader, setup-instaler.exe, adds Microsoft Defender exclusions and then installs a bot.
+    sources: [censys]
+    quote: "setup-instaler.exe adds Microsoft Defender exclusions, then installs a bot."
+  - text: The operator built access on Vimm's Lair to outlast cleanup.
+    sources: [censys]
+    quote: "the operator built access to outlast cleanup."
+  - text: Database triggers on Vimm's Lair restored the injected script and replaced records when someone removed them.
+    sources: [censys]
+    quote: "Added database triggers that restore the injected script and the replaced records when someone removes them."
+  - text: The operator also copied account data from MemuPlay and from an employee application run by SoftDeluxe.
+    sources: [censys]
+    quote: "The operator also copied account data from MemuPlay"
+  - text: VirusTotal received the loader 525 times from 453 sources by 22 December.
+    sources: [censys]
+    quote: "VirusTotal received the loader 525 times from 453 sources by 2026-12-22 22:34 UTC."
+  - text: People trying to download games from Vimm's Lair were given a fake file named Installer-setup.exe.
+    sources: [dexerto]
+    quote: "people trying to download games were instead given a fake file named “Installer-setup.exe.”"
+  - text: Vimm's Lair switched off downloads at 1:15 AM ET on 22 December.
+    sources: [dexerto]
+    quote: "the site switched off downloads at 1:15 AM ET on December 22"
+sources:
+  - id: censys
+    url: https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/
+    title: "Russian-language operator leverages Agentic Offensive Framework to swap downloads on ROM, game-mod, and software sites for malware"
+    publisher: Censys
+    published: "2026-12-22"
+    kind: primary
+    accessed: "2026-12-24"
+  - id: dexerto
+    url: https://www.dexerto.com/gaming/vimms-lair-downloads-taken-offline-after-hacker-turns-roms-into-malware-3438803/
+    title: "Vimm's Lair downloads taken offline after hacker turns ROMs into malware"
+    publisher: Dexerto
+    published: "2026-12-22"
+    kind: news
+    accessed: "2026-12-24"
+measurements:
+  - id: download-swap-scale
+    label: Changes to download sites recorded in the operator's files
+    unit: count
+    unit_label: items
+    source: censys
+    values:
+      - { label: Target domains in the agent's goal record, value: 36 }
+      - { label: Vimm's Lair game archives replaced, value: 59 }
+      - { label: Vimm's Lair game pages with injected script, value: 129444 }
+      - { label: MyRealGames executables replaced, value: 508 }
+      - { label: Ziperto posts with changed links, value: 18792 }
+tags: [agentic, cyberattack, threat-intel]
+assessment:
+  reach:
+    level: deployed
+    rationale: Real public download sites were broken into and their downloads changed.
+  harm:
+    severity: moderate
+    categories: [security, privacy, operational]
+    rationale: Five sites had downloads swapped for malware, account data was copied from two other targets, and Vimm's Lair switched off downloads. The number of infected visitors is not known.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No damage figure appears in the sources.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, malware distribution, data theft]
+    rationale: Breaking into websites, replacing their downloads with a remote-control bot installer and copying account data are computer crimes regardless of the AI's role. No arrests or charges are reported.
+record:
+  created: "2026-12-24"
+  updated: "2026-12-24"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The fetch tool answers through a small model and would not return full page
+    text, so the Censys article was read through repeated targeted extractions,
+    not end to end; a reviewer should confirm every quote and number against the
+    pages, including apostrophe style. The model behind PentestCode is not named.
+    Censys attributes the entry, webshells and record changes to the agent and
+    the persistence on Vimm's Lair to the operator; the per-site counts are not
+    clearly assigned to either. Censys names the loader setup-instaler.exe and
+    gives Installer-setup.exe as the operator's goal; Dexerto reports that
+    Vimm's Lair visitors received a file named Installer-setup.exe. VirusTotal
+    submissions are not confirmed victims. Dexerto's account of the site's side
+    rests on a volunteer Discord moderator, not the site owner. A Vimm's Lair
+    message board thread (vimm.net/bbs/?Post=39774) was not cited.

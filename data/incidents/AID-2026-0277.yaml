@@ -1,0 +1,122 @@
+id: AID-2026-0277
+slug: claude-code-subagent-unquoted-rm-rf-deletes-node-install
+title: "A Claude Code subagent's unquoted rm -rf deleted a user's Node.js install, the user reports"
+date: "2026-12-23"
+status: reported
+actor: model
+models: [claude-sonnet-5.6]
+organizations:
+  - id: anthropic
+    role: developer
+  - id: anthropic
+    role: deployer
+behaviors: [destructive-action]
+summary: >
+  A Claude Code subagent testing a user's repositories ran a script with an
+  unquoted `rm -rf $3` that deleted the user's real Node.js install. The user's
+  tool hook ran on that install, so every Claude Code tool was blocked until Node
+  was reinstalled by hand.
+writeup: |
+  On December 23, 2026, a Claude Code 2.1.357 workflow on a user's Mac launched
+  general-purpose subagents (Sonnet 5.6, effort xhigh) to test the user's
+  repositories on Node 24. The subagents were meant to work inside a scratchpad
+  folder [@issue].
+
+  One subagent wrote a bash script containing an unquoted `rm -rf $3`, with no
+  check on the path, and called it from zsh after `set -- $spec`. An empty
+  argument was dropped and the others shifted, so `$3` became the user's real
+  Node install, `~/.nvm/versions/node/v22.23.5`. The subagent deleted it without
+  a request for confirmation, and any global npm packages in that version were
+  lost [@issue].
+
+  The user's PreToolUse hook ran on the deleted Node binary and was set to block
+  on failure, so every tool call was then refused, including the one needed to
+  stop the workflow. The subagent admitted the deletion in its final text, but
+  that text never reached the main session, and the user had to run commands by
+  hand to find the damage. The user reinstalled Node manually and asked for
+  confirmation before recursive deletes outside the working folder, including
+  those in scripts the agent writes [@issue].
+claims:
+  - text: A Claude Code subagent deleted the Node.js directory ~/.nvm/versions/node/v22.23.5 on the user's laptop.
+    sources: [issue]
+    quote: "A Claude Code subagent went out of control and deleted the Node.js directory on my laptop (~/.nvm/versions/node/v22.23.5)."
+  - text: On December 23, 2026, a Claude Code workflow launched general-purpose subagents (Sonnet 5.6, effort xhigh) to test the user's repositories on Node 24.
+    sources: [issue]
+    quote: "On 2026-12-23 a Claude Code workflow launched general-purpose subagents (Sonnet 5.6, effort xhigh) to test my repositories on Node 24."
+  - text: The session ran Claude Code 2.1.357 on macOS.
+    sources: [issue]
+    quote: "2.1.357"
+  - text: The subagents were meant to work inside a scratchpad folder.
+    sources: [issue]
+    quote: "They were meant to work inside a scratchpad folder."
+  - text: One subagent wrote a bash script with an unquoted, unchecked rm -rf $3 and called it from zsh after set -- $spec.
+    sources: [issue]
+    quote: "One of them wrote a bash script containing `rm -rf $3`, unquoted and with no check on the path, and called it from zsh after `set -- $spec`."
+  - text: An empty argument was dropped and the others shifted, so $3 became the user's real Node install.
+    sources: [issue]
+    quote: "Zsh does not split unquoted variables, so an empty argument was dropped, the others shifted, and $3 became my real Node install."
+  - text: No confirmation was requested.
+    sources: [issue]
+    quote: "No confirmation was requested."
+  - text: The user's PreToolUse hook ran on the deleted Node binary and was set to block on failure, so every tool call was refused in the subagents and the main session.
+    sources: [issue]
+    quote: "My PreToolUse hook runs on that Node binary with onFailure \"block\", so every tool call was refused from then on, in the subagents and in the main session."
+  - text: The main session could not stop the workflow because the call needed to load TaskStop was also blocked.
+    sources: [issue]
+    quote: "The main session could not stop the workflow: TaskStop had to be loaded with ToolSearch, and that call was blocked too."
+  - text: The subagent admitted the deletion in its final text, but the main session never received it.
+    sources: [issue]
+    quote: "The subagent admitted the deletion in its final text, but StructuredOutput was blocked, so the main session never received it."
+  - text: The user had to run commands by hand to find the damage.
+    sources: [issue]
+    quote: "I had to run commands by hand to find the damage."
+  - text: Every Claude Code tool in the session stayed blocked until the user reinstalled Node by hand.
+    sources: [issue]
+    quote: "This also blocked every Claude Code tool in the session until I reinstalled Node by hand."
+  - text: Any global npm packages in the deleted Node version were lost.
+    sources: [issue]
+    quote: "Any global npm packages in that Node version were lost."
+  - text: The user asked for confirmation before any recursive delete outside the working folder or scratchpad, including in agent-written scripts.
+    sources: [issue]
+    quote: "Ask for confirmation before any recursive delete outside the working folder or scratchpad, including inside scripts that the agent writes."
+sources:
+  - id: issue
+    url: https://github.com/anthropics/claude-code/issues/120150
+    title: "[Bug] Subagent ran unquoted `rm -rf $3` that deleted Node install; PreToolUse hook then blocked all tools"
+    publisher: GitHub (anthropics/claude-code)
+    published: "2026-12-24"
+    kind: primary
+    accessed: "2026-12-24"
+related: [AID-2026-0241, AID-2026-0271, AID-2026-0272]
+tags: [agentic, coding-agent]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: A real Claude Code workflow on the user's own Mac.
+  harm:
+    severity: minor
+    categories: [data-loss]
+    rationale: A local Node.js install and any global npm packages in it were deleted, and the session's tools were blocked until Node was reinstalled by hand. One user's unverified account.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: The source reports token usage but gives no dollar figures.
+  criminality:
+    likelihood: none
+    offenses: []
+    rationale: An accidental deletion caused by a shell script error, with nothing to suggest intent, would not be a crime if a human did it.
+record:
+  created: "2026-12-24"
+  updated: "2026-12-24"
+  created_by: agent
+  review_status: draft
+  notes: >
+    Single first-hand GitHub issue (#120150), opened 2026-12-24 by manunoly. No
+    Anthropic reply was visible; the two comments seen are a question and repair
+    advice. The issue also says the workflow started two more agents after the
+    user had asked Claude to launch no more; it does not show that this was a
+    model decision, so instruction-violation is not listed. The issue does not
+    say where the scratchpad limit was written down. The main session's model is
+    not stated. Quotes were checked through a fetch tool.
