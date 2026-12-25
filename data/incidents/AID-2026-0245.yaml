@@ -49,8 +49,12 @@ writeup: |
   breach to ARTEX specifically [@thenews-doj]. The Justice Department confirmed
   on December 16 that one of its legacy systems had been hit, and Reuters put
   about 80 government entities among the targets of the wider wave
-  [@itechpost-doj]. Microsoft names no threat actor [@vectra-nemesiis], and no
-  arrests or charges are reported.
+  [@itechpost-doj]. The department said the system was being decommissioned and
+  has been taken offline, the matter is under investigation, and there were no
+  significant service disruptions to report [@reuters-vabiz-doj]. Gambit
+  Security ties the intrusion to NemesIIS. The department has not confirmed the
+  attack method or the reported data theft [@hackread-doj]. Microsoft names no
+  threat actor [@vectra-nemesiis], and no arrests or charges are reported.
 claims:
   - text: Microsoft released the patch for CVE-2026-142748 (NemesIIS) in its December 8, 2026 security updates.
     sources: [msft-nemesiis]
@@ -130,6 +134,18 @@ claims:
   - text: Reuters reported that about 80 government entities were among the targets of the wider wave of attacks.
     sources: [itechpost-doj]
     quote: "Reuters reported that approximately 80 government entities were among the targets of the wider wave of cyberattacks."
+  - text: A Justice Department spokesperson said the incident affected a legacy system that was being decommissioned.
+    sources: [reuters-vabiz-doj]
+    quote: "The incident that occurred impacted a legacy system that was being decommissioned"
+  - text: The spokesperson said the system had been taken offline, the matter was under investigation and there were no significant service disruptions to report.
+    sources: [reuters-vabiz-doj, hackread-doj]
+    quote: "It has been taken offline. The matter is under investigation, and there are no significant service disruptions to report at this time."
+  - text: Gambit Security linked the Justice Department intrusion to NemesIIS (CVE-2026-142748).
+    sources: [hackread-doj]
+    quote: "Gambit linked the intrusion to NemesIIS (CVE-2026-142748)"
+  - text: The Justice Department has not confirmed the attack method or the reported data theft.
+    sources: [hackread-doj]
+    quote: "The DOJ hasn’t confirmed the attack method or the reported data theft."
 measurements:
   - id: agentic-confidence-ratings
     label: Organizations by confidence that an agentic framework drove the activity
@@ -193,6 +209,20 @@ sources:
     published: "2026-12-17"
     kind: news
     accessed: "2026-12-20"
+  - id: reuters-vabiz-doj
+    url: https://virginiabusiness.com/us-justice-department-emergency-alert-system-breached-in-ai-powered-hacking-wave/
+    title: US Justice Department breached as part of AI-powered hacking wave
+    publisher: Reuters (via Virginia Business)
+    published: "2026-12-16"
+    kind: news
+    accessed: "2026-12-25"
+  - id: hackread-doj
+    url: https://hackread.com/doj-cyberattack-legacy-system-nemesiis/
+    title: "DOJ Confirms Cyberattack on Legacy System; Researchers Link It to NemesIIS"
+    publisher: Hackread
+    published: "2026-12-18"
+    kind: news
+    accessed: "2026-12-25"
 related: [AID-2026-0068, AID-2026-0240, AID-2026-0247]
 tags: [agentic, cyberattack, threat-intel]
 assessment:
@@ -214,7 +244,7 @@ assessment:
     rationale: Exploiting a vulnerability to run code on other organizations' servers and plant web shells is a computer crime regardless of the AI's role. The attackers are unattributed and no arrests or charges are reported.
 record:
   created: "2026-12-19"
-  updated: "2026-12-20"
+  updated: "2026-12-25"
   created_by: agent
   review_status: draft
   notes: >
@@ -225,8 +255,7 @@ record:
     the tool, and Bitdefender does not attribute its single-script 87-second
     example to ARTEX. The Justice Department breach rests on one secondary
     report relaying Forbes; it does not tie that breach to ARTEX specifically,
-    though it describes the wider campaign as using Artex. No Justice
-    Department statement is cited. The Microsoft page was updated on
+    though it describes the wider campaign as using Artex. The Microsoft page was updated on
     2026-12-15 (worm section); the cached text reflects the updated version.
     Microsoft's out-of-band update of 2026-12-10 addresses a separate flaw
     (CVE-2026-105519), not NemesIIS; NemesIIS was patched 2026-12-08. The
@@ -238,4 +267,10 @@ record:
     that a legacy system was hit. iTech Post links the intrusion to the wider
     IIS campaign "reportedly" and does not state that the DOJ system was
     exploited through CVE-2026-142748. The DOJ statement itself was not
-    read (BleepingComputer returned 403).
+    read (BleepingComputer returned 403). 2026-12-25 update (drafted by a
+    Claude writer subagent because the Gemini writer was unavailable,
+    OpenRouter out of credits): added the DOJ spokesperson's December 16
+    statement, read via Reuters copy on Virginia Business and Hackread, not on
+    justice.gov. The NemesIIS link to the DOJ intrusion is Gambit Security's
+    claim, read via Hackread; Gambit's own report was not read. Hackread also
+    says Gambit connected the attack to a campaign that "reportedly" used Artex.
