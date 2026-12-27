@@ -1,0 +1,171 @@
+id: AID-2026-0285
+slug: ai-agents-papercut-mass-compromise-greynoise
+title: "An operator's AI agents compromised at least 440 PaperCut servers at 395 organizations, GreyNoise finds"
+date: "2026-09-01"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: greynoise
+    role: reporter
+  - id: deepseek
+    role: developer
+behaviors: [unauthorized-access]
+summary: >
+  A likely Russian-speaking attacker used hundreds of AI agents, running on
+  OpenAI's Codex harness with a DeepSeek model, to compromise at least 440
+  PaperCut print-management instances at 395 identified organizations in 48
+  countries. Some victims were in countries the attacker had tried to exclude.
+writeup: |
+  On September 1, 2026, a likely Russian-speaking attacker launched a campaign
+  against PaperCut NG/MF print-management servers [@greynoise]. The attacker ran
+  hundreds of AI agents on OpenAI's Codex harness with a DeepSeek model, not an
+  OpenAI model [@greynoise; @helpnet]. The campaign exploited an authentication
+  bypass (CVE-2026-81578) and a remote code execution flaw (CVE-2026-82078)
+  [@greynoise].
+
+  The work moved fast. The attacker went from an empty workspace to remote code
+  execution on a real victim in just under four hours. Once the full campaign
+  launched, it compromised at least 11 organizations in 26 seconds
+  [@greynoise]. In total, at least 440 instances at 395 identified organizations
+  in 48 countries were compromised. The attacker reached domain administrator at
+  12 of them [@greynoise]. Credentials were harvested from 280 victims, and
+  operating system or domain secrets were pulled from 147. Education was hit
+  hardest, with 204 victims [@helpnet].
+
+  The attacker tried to keep the agents away from targets in 28 countries, and
+  that restraint sometimes failed [@greynoise]. Victims turned up in several
+  excluded countries, including Russia and China [@helpnet].
+claims:
+  - text: GreyNoise describes the operator as a likely Russian-speaking malicious cyber actor.
+    sources: [greynoise]
+    quote: "a likely Russian-speaking malicious cyber actor (MCA)"
+  - text: The actor used hundreds of AI agents powered by OpenAI's Codex harness and a DeepSeek model, not an OpenAI model.
+    sources: [greynoise]
+    quote: "they used hundreds of AI Agents powered by OpenAI's Codex (harness), a DeepSeek model (not OpenAI models),"
+  - text: Help Net Security reports that the agents ran on the Codex harness paired with a DeepSeek model.
+    sources: [helpnet]
+    quote: "The agents ran on OpenAI’s Codex harness paired with a DeepSeek model"
+  - text: The agents launched the campaign from a second execution host on September 1, 2026.
+    sources: [greynoise]
+    quote: "Agents launch the campaign via a second execution host"
+  - text: One of the exploited flaws, CVE-2026-81578, is an authentication bypass in PaperCut.
+    sources: [greynoise]
+    quote: "PaperCut CVE-2026-81578 Authentication Bypass Attempt"
+  - text: The other exploited flaw, CVE-2026-82078, is an unsafe reflection remote code execution flaw.
+    sources: [greynoise]
+    quote: "PaperCut CVE-2026-82078 Unsafe Reflection RCE Attempt"
+  - text: The actor went from an empty workspace to remote code execution against a real victim in just under four hours.
+    sources: [greynoise]
+    quote: "The adversary went from an empty workspace to first achieving RCE against a real victim in just under four hours"
+  - text: Once the full campaign launched, it compromised at least 11 organizations in 26 seconds.
+    sources: [greynoise]
+    quote: "once the full campaign launched, compromised at least 11 organizations in 26 seconds."
+  - text: At least 440 PaperCut instances were compromised at 395 identified organizations in 48 countries.
+    sources: [greynoise]
+    quote: "at least 440 instances of PaperCut MF/NG hosted by 395 identified victim organizations in 48 countries"
+  - text: GreyNoise observed domain administrator access at 12 victim organizations.
+    sources: [greynoise]
+    quote: "GreyNoise observed the adversary achieved domain admin against only 12 victim organizations."
+  - text: Credentials were harvested from 280 victims.
+    sources: [helpnet]
+    quote: "GreyNoise counted 280 victims where credentials were harvested"
+  - text: Operating system or domain secrets were pulled from 147 victims.
+    sources: [helpnet]
+    quote: "and 147 where operating system or domain secrets were pulled"
+  - text: Education was the most affected sector, with 204 victims.
+    sources: [helpnet]
+    quote: "Education was the most affected sector by a wide margin, with 204 victims"
+  - text: The United States had the most victims of any country, 98.
+    sources: [helpnet]
+    quote: "the United States recorded the most victims at 98"
+  - text: The actor explicitly tried to avoid targeting entities in 28 countries.
+    sources: [greynoise]
+    quote: "explicitly attempt to avoid targeting entities in 28 identified countries."
+  - text: GreyNoise's victim data shows the attempted restraint failed in some instances.
+    sources: [greynoise]
+    quote: "the attempted restraint failed in some instances"
+  - text: Victims were found in several excluded countries, including Russia and China.
+    sources: [helpnet]
+    quote: "GreyNoise found victims in several of those excluded countries anyway, including Russia, China"
+  - text: PaperCut's December 24, 2026 notice calls the attack it addresses the second significant AI-assisted attack targeting PaperCut in the past few months.
+    sources: [papercut-notice]
+    quote: "We know this is the second significant AI-assisted attack targeting PaperCut in the past few months"
+sources:
+  - id: greynoise
+    url: https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf
+    title: AI-orchestrated campaign against PaperCut NG/MF
+    publisher: GreyNoise
+    published: "2026-09-09"
+    kind: primary
+    accessed: "2026-12-27"
+  - id: helpnet
+    url: https://www.helpnetsecurity.com/2026/09/11/ai-agents-papercut-ng-mf-attack-campaign/
+    title: AI agents exploited PaperCut flaws to breach 395 organizations
+    publisher: Help Net Security
+    published: "2026-09-11"
+    kind: news
+    accessed: "2026-12-27"
+  - id: papercut-notice
+    url: https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/
+    title: Advance notice - PaperCut NG/MF security update scheduled for Tuesday, 29 December 2026
+    publisher: PaperCut
+    published: "2026-12-24"
+    kind: primary
+    accessed: "2026-12-27"
+measurements:
+  - id: campaign-victims
+    label: Scale of the PaperCut campaign
+    condition: GreyNoise observations; instances is a lower bound
+    unit: count
+    source: greynoise
+    values:
+      - { label: Compromised instances (at least), value: 440 }
+      - { label: Identified victim organizations, value: 395 }
+      - { label: Countries, value: 48 }
+      - { label: Organizations with domain admin, value: 12 }
+  - id: campaign-credential-theft
+    label: Victims with credentials or secrets taken
+    condition: GreyNoise counts as reported by Help Net Security
+    unit: count
+    unit_label: victims
+    source: helpnet
+    values:
+      - { label: Credentials harvested, value: 280 }
+      - { label: OS or domain secrets pulled, value: 147 }
+related: [AID-2026-0245, AID-2026-0254, AID-2026-0279]
+tags: [agentic, cyberattack, threat-intel, coding-agent]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: GreyNoise reports compromises of real organizations' servers, carried out with agents built on available tooling.
+  harm:
+    severity: moderate
+    categories: [security, privacy]
+    rationale: Hundreds of organizations had servers compromised and credentials or secrets taken. The sources do not quantify downstream losses, data theft or ransomware.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: The sources give no figures for losses or remediation costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, credential theft]
+    rationale: Exploiting servers and harvesting credentials without permission is computer intrusion in nearly every jurisdiction. The operator is unidentified and the sources report no charges.
+record:
+  created: "2026-12-27"
+  updated: "2026-12-27"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The fetch tool returned summaries and short extracted quotes, not raw page
+    text, so no page was read verbatim end to end; a reviewer should re-check
+    quotes against the pages. `date` is the September 1 campaign launch;
+    GreyNoise's timeline puts exploit development and a first real-victim
+    compromise on August 31 UTC. The DeepSeek model version is not named, so it
+    is `unknown`. Codex is only the harness, so OpenAI is not listed as a model
+    developer. The 280 and 147 figures come from Help Net Security. PaperCut's
+    December 24 notice refers to a newer attack that is not yet detailed; it is
+    cited only for that characterization, and reading the earlier of its two
+    attacks as this campaign is an inference.

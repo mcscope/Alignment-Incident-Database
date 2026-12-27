@@ -1,0 +1,181 @@
+id: AID-2026-0286
+slug: artex-agents-us-government-defense-suppliers-socradar
+title: "AI agents running ARTEX attacked or probed 51 US government organizations, SOCRadar finds"
+date: "2026-11"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: socradar
+    role: reporter
+behaviors: [unauthorized-access]
+summary: >
+  AI agents running the open-source ARTEX framework attacked or probed 51 US
+  government organizations, ran code at three defense suppliers and took files
+  from a federal foreign-affairs department, SOCRadar found. Human operators
+  chose the targets.
+writeup: |
+  Since mid-November 2026, AI agents running the open-source ARTEX framework
+  have attacked or probed 51 US government organizations [@siliconangle].
+  SOCRadar reconstructed the activity from five servers that attackers left
+  exposed online. Across five campaigns, human operators chose the targets and
+  the agents handled scanning, exploitation and documentation [@cyberscoop;
+  @siliconangle]. In every campaign with surviving task data, the agents were
+  told they were running an "authorized penetration test" [@siliconangle].
+
+  The agents ran code on systems at three defense suppliers. At a federal health
+  department, an agent created its own administrator account and extracted 14
+  password hashes [@cyberscoop; @siliconangle]. On a Defense Department software
+  platform, agents registered under false identities, one posing as an Air Force
+  colonel, though the accounts stayed low-privileged [@cyberscoop;
+  @siliconangle]. At a firearms manufacturer, an agent dumped a database tied to
+  14 government and law-enforcement email domains [@cyberscoop].
+
+  In one campaign, agents exploiting the NemesIIS flaw planted web shells at a
+  federal foreign-affairs department and took 1,221 files, 120 of them marked
+  "Sensitive But Unclassified" [@cyberscoop; @siliconangle]. Outside government,
+  the agents compromised five organizations and gained unauthorized access at 21
+  more [@siliconangle]. SOCRadar found no evidence of state direction and began
+  notifying affected organizations before publishing [@cyberscoop].
+claims:
+  - text: SOCRadar based its findings on five servers used by attackers and left exposed online.
+    sources: [siliconangle, cyberscoop]
+    quote: "Drawing on five attacker servers that operators left open to the internet"
+  - text: Across five campaigns, operators chose the targets while the agents handled scanning, exploitation and documentation.
+    sources: [cyberscoop]
+    quote: "operators chose the targets while the agents handled scanning, exploitation and documentation."
+  - text: Since mid-November, AI agents running the open-source ARTEX framework have been attacking government organizations.
+    sources: [siliconangle]
+    quote: "since mid-November, autonomous artificial intelligence agents running the open-source ARTEX framework"
+  - text: The agents attacked or probed 51 US government organizations.
+    sources: [siliconangle, cyberscoop]
+    quote: "have attacked or probed 51 U.S. government organizations."
+  - text: Another 167 US government organizations appeared only on target lists.
+    sources: [siliconangle]
+    quote: "Another 167 U.S. government organizations appeared only on target lists."
+  - text: In every campaign with surviving task data, the agents were told they were running an authorized penetration test.
+    sources: [siliconangle]
+    quote: "agents in every campaign with surviving task data were told they were running an \"authorized penetration test.\""
+  - text: The agents executed code on systems belonging to three defense suppliers.
+    sources: [cyberscoop]
+    quote: "agents executed code on systems belonging to three defense suppliers."
+  - text: At a federal health department, an agent created its own administrator account and extracted 14 administrator password hashes.
+    sources: [siliconangle, cyberscoop]
+    quote: "created its own administrator account and extracted 14 administrator password hashes."
+  - text: On a Defense Department software platform, agents registered under false identities, one posing as an Air Force colonel.
+    sources: [cyberscoop]
+    quote: "agents registered under false identities, one posing as an Air Force colonel"
+  - text: The platform intrusion was part of a campaign that ran from November 15 to 17.
+    sources: [siliconangle]
+    quote: "campaign that ran from Nov. 15 to Nov. 17."
+  - text: The accounts the agents registered stayed in a low-privilege group without cloud roles.
+    sources: [siliconangle]
+    quote: "the accounts stayed in a low-privilege group without cloud roles."
+  - text: At a firearms manufacturer, an agent turned an exposed file-upload function into a full database dump.
+    sources: [cyberscoop]
+    quote: "an agent turned an exposed file-upload function into a full database dump"
+  - text: The firearms manufacturer's database held orders and accounts tied to 14 US government and law-enforcement email domains.
+    sources: [cyberscoop]
+    quote: "containing orders and accounts tied to 14 U.S. government and law-enforcement email domains"
+  - text: The operator took 12 gigabytes of backups and uploads from the firearms manufacturer.
+    sources: [cyberscoop]
+    quote: "the operator took 12 gigabytes of backups and uploads."
+  - text: The foreign-affairs campaign exploited NemesIIS, tracked as CVE-2026-142748.
+    sources: [siliconangle]
+    quote: "exploiting NemesIIS, a vulnerability tracked as CVE-2026-142748"
+  - text: Agents deployed web shells at a federal foreign-affairs department and gained administrator rights on a database server.
+    sources: [cyberscoop]
+    quote: "agents deployed web shells at a federal foreign-affairs department, gained administrator rights on a database server"
+  - text: The agents exfiltrated 1,221 files, 120 of them marked Sensitive But Unclassified.
+    sources: [cyberscoop]
+    quote: "exfiltrated 1,221 files, 120 of them marked “Sensitive But Unclassified.”"
+  - text: Outside government, the agents compromised five organizations and gained unauthorized access at 21 more.
+    sources: [siliconangle]
+    quote: "the agents compromised five organizations and gained unauthorized access at 21 more."
+  - text: A credential test of 108 pairs drawn from 81 government and military email domains validated none.
+    sources: [cyberscoop]
+    quote: "tested 108 credential pairs drawn from 81 government and military email domains"
+  - text: SOCRadar found no evidence of state direction.
+    sources: [cyberscoop]
+    quote: "found no evidence of state direction"
+  - text: SOCRadar began notifying affected organizations before publishing the research.
+    sources: [cyberscoop]
+    quote: "SOCRadar told CyberScoop it began notifying the affected organizations before it published the research."
+sources:
+  - id: cyberscoop
+    url: https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/
+    title: Exposed servers reveal how AI agents are going after the US government
+    publisher: CyberScoop
+    published: "2026-12-24"
+    kind: news
+    accessed: "2026-12-27"
+  - id: siliconangle
+    url: https://siliconangle.com/2026/12/24/artex-agents-posed-as-an-air-force-colonel-in-attacks-on-us-government-organizations/
+    title: ARTEX agents posed as an Air Force colonel in attacks on US government organizations
+    publisher: SiliconANGLE
+    published: "2026-12-24"
+    kind: news
+    accessed: "2026-12-27"
+measurements:
+  - id: government-organizations
+    label: US government organizations targeted
+    unit: count
+    unit_label: organizations
+    source: siliconangle
+    values:
+      - { label: Attacked or probed, value: 51 }
+      - { label: Only on target lists, value: 167 }
+  - id: non-government-victims
+    label: Organizations outside government
+    unit: count
+    unit_label: organizations
+    source: siliconangle
+    values:
+      - { label: Compromised, value: 5 }
+      - { label: Further unauthorized access, value: 21 }
+  - id: foreign-affairs-files
+    label: Files taken from a federal foreign-affairs department
+    unit: count
+    unit_label: files
+    source: cyberscoop
+    values:
+      - { label: Exfiltrated, value: 1221 }
+      - { label: Marked Sensitive But Unclassified, value: 120 }
+related: [AID-2026-0068, AID-2026-0245, AID-2026-0279]
+tags: [agentic, cyberattack, threat-intel]
+assessment:
+  reach:
+    level: deployed
+    context: open-source
+    rationale: Agents running a public framework acted against real government and company systems.
+  harm:
+    severity: moderate
+    categories: [security, privacy]
+    rationale: Code execution, new administrator accounts, password hashes, database dumps and more than a thousand files taken, some marked sensitive. Many of the 51 government organizations were only attacked or probed.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: The sources give no figures for losses or remediation costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    rationale: Exploiting government and company systems and taking data without permission is computer intrusion. The "authorized penetration test" framing did not reflect any consent. The operators are unidentified and no charges are reported.
+record:
+  created: "2026-12-27"
+  updated: "2026-12-27"
+  created_by: agent
+  review_status: draft
+  notes: >
+    SOCRadar's own report returned 403 to the editor and was not read; all
+    findings come from CyberScoop and SiliconANGLE, so the record is `reported`.
+    The fetch tool returned summaries and short extracted quotes, not raw page
+    text; a reviewer should re-check quotes. CyberScoop says the activity grew
+    over the past two months, while SiliconANGLE dates the government targeting
+    from mid-November; `date` follows the latter. The NemesIIS campaign exploits
+    a flaw first exploited in December (see AID-2026-0245), so not all activity
+    is from November. No model is named. The "authorized penetration test"
+    statement is from SiliconANGLE only. That the targets had not consented is
+    also from SiliconANGLE. Five servers, five campaigns and mixed operator
+    languages suggest more than one operator; SOCRadar did not tie the campaigns
+    to a specific group.

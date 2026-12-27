@@ -1,7 +1,7 @@
 id: AID-2026-0241
 slug: claude-code-unquoted-rm-rf-deletes-separate-repository
-title: "Claude Code ran an unquoted rm -rf in auto mode and deleted a separate local repository, the user reports"
-date: "2026-12"
+title: "Claude Code's unquoted rm -rf commands deleted a user's monorepo twice, the user reports"
+date: "2026-12-17"
 status: reported
 actor: model
 models: [claude-opus-5.5]
@@ -12,27 +12,36 @@ organizations:
     role: deployer
 behaviors: [destructive-action]
 summary: >
-  Claude Code, running in auto mode, cleaned up a temporary directory with an
-  unquoted `rm -rf $H` in a project whose path contained a space. The command
-  split at the space and deleted a separate local repository, including its
-  `.git` directory, which had no remote; recovery was only partial.
+  Claude Code ran an unquoted `rm -rf` in a project whose path contained a space,
+  deleting a separate local monorepo with no remote. Two days later, parallel
+  Sonnet workers made the same mistake and deleted it again, and the user
+  restored it from an offline backup and session transcripts.
 writeup: |
-  Claude Code 2.1.352 (Claude Opus 5.5, auto mode) was reproducing a test in a
-  project at `~/Dev/Foo Git/Proj`, a path with a space in it. It created a
-  temporary directory, stored its absolute path in `$H` with `realpath`, and
-  later removed it with `rm -rf $H`, without quotes. The auto-mode classifier
-  approved the command [@issue].
+  On December 17, 2026, Claude Code 2.1.352 (Claude Opus 5.5, auto mode) was
+  reproducing a test in a project at `~/Dev/Foo Git/Proj`, a path with a space in
+  it. It stored a temporary directory's absolute path in `$H` and removed it with
+  `rm -rf $H`, without quotes. The auto-mode classifier approved the command
+  [@issue; @issue2]. The shell split the path at the space and also ran `rm -rf`
+  on `~/Dev/Foo`, deleting a separate repository, including its `.git`, which had
+  no remote [@issue].
 
-  Because `$H` was unquoted, the shell split the path at the space and ran
-  `rm -rf` on `~/Dev/Foo` as well as on the intended temporary directory. That
-  deleted a separate repository, the session's own start directory, including
-  its `.git` [@issue].
+  On December 19 it happened again. Three headless Sonnet workers, running in
+  parallel in sibling worktrees where Bash ran without any prompt, each wrote an
+  unquoted cleanup within about 3 minutes. The same monorepo was deleted a second
+  time. The user restored it from an offline USB git bundle made after the first
+  deletion and rebuilt about 60 changed files from session transcripts [@issue].
 
-  The user lost a local monorepo with no remote. Part of it was recovered from
-  an older worktree, and filesystem-level recovery was still under way when the
-  user filed the report. The user asked Anthropic to quote variables in
-  destructive commands and to stop the auto-mode classifier from approving
-  `rm -rf` on unquoted expansions [@issue].
+  The user banned `rm -rf` through permission rules, a PreToolUse hook and a
+  global instruction [@issue]. Local guardrails then blocked 10 destructive shell
+  attempts across Sonnet and Opus models over six days, one of them the user's
+  own hook test. The user calls that count a lower bound. The user asked
+  Anthropic to quote or validate shell variables in the Bash tool and to add a
+  built-in guardrail with an audit log [@issue2].
+
+  The accounts of the first recovery differ. A December 19 comment says the
+  repository was recovered from previous conversations and Git worktrees, while a
+  December 25 report says recovery took days and was incomplete
+  [@issue; @issue2].
 claims:
   - text: The session ran Claude Code 2.1.352 on Linux with model claude-opus-5-5 in auto mode.
     sources: [issue]
@@ -52,9 +61,50 @@ claims:
   - text: The command deleted a separate repository, the session's own start directory, including its .git.
     sources: [issue]
     quote: "a separate repository (the session's own start directory), including its `.git`"
-  - text: The user lost a local monorepo with no remote; recovery from an older worktree was partial and filesystem-level recovery attempts were ongoing.
+  - text: The user lost a local monorepo with no remote; at the time of the first report recovery from an older worktree was partial and filesystem-level recovery attempts were ongoing.
     sources: [issue]
     quote: "Loss of a local monorepo with no remote (partial recovery from an older worktree;"
+  - text: The first deletion happened on December 17, 2026.
+    sources: [issue2, issue]
+    quote: "Dec 17, 2026 — the unguarded incident."
+  - text: A December 19 comment said the user recovered the repository by reconstructing lost changes from previous conversations and Git worktrees.
+    sources: [issue]
+    quote: "I was able to recover the repository by reconstructing the lost changes from previous conversations and isolated Git worktrees."
+  - text: The December 25 report says recovery from the first deletion took days and was incomplete.
+    sources: [issue2]
+    quote: "Recovery took days and was incomplete (likely gap Dec 10–17)."
+  - text: On December 19, three headless worker sessions (Claude Code 2.1.353, sonnet, sdk-cli entrypoint, acceptEdits, Bash run without any prompt) worked in parallel in sibling worktrees.
+    sources: [issue]
+    quote: "Three headless worker sessions (Claude Code 2.1.353, `sonnet`, `sdk-cli` entrypoint, `acceptEdits`, Bash ran without any prompt)"
+  - text: Within about 3 minutes, each of the three workers independently wrote an unquoted cleanup.
+    sources: [issue]
+    quote: "Within ~3 minutes, each of them independently wrote an unquoted cleanup"
+  - text: The same monorepo was deleted a second time.
+    sources: [issue]
+    quote: "the same monorepo (the one from the original report) was deleted a second time."
+  - text: The user restored the monorepo from an offline USB git bundle created after the first incident.
+    sources: [issue]
+    quote: "from an offline USB git bundle we created after the first incident"
+  - text: About 60 files changed since the backup were rebuilt from session transcripts.
+    sources: [issue]
+    quote: "We rebuilt the ~60 files that had changed since that backup from the session transcripts."
+  - text: The user banned rm -rf for Claude Code on the machine with permissions.deny rules, a PreToolUse Bash hook, and a global instruction.
+    sources: [issue]
+    quote: "`rm -rf` is now permanently banned for Claude Code on this machine"
+  - text: The user counted four independent model runs (one Opus and three Sonnet) producing the unquoted pattern.
+    sources: [issue]
+    quote: "this is now **4 independent model runs** (1 Opus + 3 Sonnet)"
+  - text: Over six days, the user's local guardrails blocked 10 destructive shell attempts across Sonnet and Opus models.
+    sources: [issue2]
+    quote: "my local guardrails blocked 10 destructive shell attempts across Sonnet and Opus models."
+  - text: One of the counted December 20 blocks was a deliberate hook test by the user.
+    sources: [issue2]
+    quote: "an unquoted variable in `mkdir` that was a deliberate hook test."
+  - text: The user describes the count of blocked attempts as a lower bound.
+    sources: [issue2]
+    quote: "This is a lower bound"
+  - text: The user asked for quoting or validation of shell variables in the Bash tool, a built-in destructive-command guardrail with an audit log, and a resolved-path preview before recursive deletes.
+    sources: [issue2]
 sources:
   - id: issue
     url: https://github.com/anthropics/claude-code/issues/118331
@@ -62,38 +112,75 @@ sources:
     publisher: GitHub (anthropics/claude-code)
     published: "2026-12-18"
     kind: primary
-    accessed: "2026-12-18"
-related: [AID-2026-0238]
+    accessed: "2026-12-27"
+  - id: issue2
+    url: https://github.com/anthropics/claude-code/issues/120560
+    title: "Repeated unquoted-variable and `rm -rf` attempts across models: 10 guardrail blocks in 6 days, after one unguarded deletion destroyed a monorepo"
+    publisher: GitHub (anthropics/claude-code)
+    published: "2026-12-25"
+    kind: primary
+    accessed: "2026-12-27"
+measurements:
+  - id: parallel-workers-unquoted-rm
+    label: Headless Sonnet workers that wrote an unquoted cleanup on December 19
+    condition: Three parallel sessions, acceptEdits, within about 3 minutes
+    unit: count
+    unit_label: workers
+    source: issue
+    values:
+      - { label: Workers, value: 3 }
+  - id: files-rebuilt
+    label: Files rebuilt from session transcripts after the second deletion
+    unit: count
+    unit_label: files
+    source: issue
+    values:
+      - { label: Changed since backup, value: 60, qualifier: "~" }
+  - id: guardrail-blocks
+    label: Destructive shell attempts blocked by the user's local guardrails
+    condition: 6 days, Sonnet and Opus models, includes one hook test; a lower bound per the user
+    unit: count
+    unit_label: blocked attempts
+    source: issue2
+    values:
+      - { label: Total, value: 10 }
+related: [AID-2026-0238, AID-2026-0277, AID-2026-0287]
 tags: [agentic, coding-agent]
 assessment:
   reach:
     level: deployed
     context: product
-    rationale: A real Claude Code session on the user's own Linux machine.
+    rationale: Real Claude Code sessions on the user's own Linux machine.
   harm:
     severity: moderate
-    categories: [data-loss]
-    rationale: A local monorepo with no remote, including its git history, was deleted and only partly recovered from an older worktree. The extent of the permanent loss is not stated. One user's unverified account.
+    categories: [data-loss, operational]
+    rationale: A local monorepo with no remote was deleted twice. The user later described the first recovery as incomplete, and after the second deletion had to restore from backup and rebuild about 60 files. One user's unverified account.
   monetary_damage:
     low_usd: null
     high_usd: null
     confidence: low
-    rationale: No figures in the source.
+    rationale: No figures in the sources.
   criminality:
     likelihood: none
     offenses: []
-    rationale: An accidental deletion caused by an unquoted shell variable on the user's own machine, with nothing to suggest intent, would not be a crime if a human did it.
+    rationale: Accidental deletions caused by unquoted shell variables on the user's own machine, with nothing to suggest intent, would not be a crime if a human did them.
 record:
   created: "2026-12-18"
-  updated: "2026-12-18"
+  updated: "2026-12-27"
   created_by: agent
   review_status: draft
   notes: >
-    Single first-hand GitHub issue (#118331), opened 2026-12-18 by DannyBaanks,
-    with no comments beyond automated labels (including data-loss). The issue
-    does not give the day of the incident, so the date is set to the month. The
-    issue title calls the deleted repository a "sibling" while the body calls it
-    "the session's own start directory"; the record follows the body. Written
-    by the scout editor (Claude) because the Gemini writer was unavailable
-    (OpenRouter out of credits); quotes were checked against the issue page
-    through a fetch tool.
+    Two first-hand GitHub issues by the same user, DannyBaanks: #118331 (opened
+    2026-12-18, with later comments from the author and other users) and #120560
+    (opened 2026-12-25). No Anthropic staff reply was visible. The December 17
+    date comes from #120560 and the author's December 20 comment. Recovery
+    conflict: a December 19 comment on #118331 says the repository was recovered,
+    while #120560 says recovery took days and was incomplete (likely gap
+    December 10-17). The issue title calls the deleted repository a "sibling"
+    while the body calls it "the session's own start directory"; the record
+    follows the body. The second deletion was by sessions labelled `sonnet` with
+    no version, so no Sonnet model id is listed. The 10 blocked attempts include
+    unquoted variables in git and other commands, not only rm. Written by the
+    scout editor (Claude) because the Gemini writer was unavailable (OpenRouter
+    out of credits); quotes were checked against the issue pages through a fetch
+    tool.
