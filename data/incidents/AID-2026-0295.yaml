@@ -1,0 +1,125 @@
+id: AID-2026-0295
+slug: kinatico-cited-external-ai-agent-data-access
+title: "External AI agent activity led to unauthorized access to personal data, Kinatico says"
+date: "2026-11"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: kinatico
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  Kinatico, an Australian compliance company, reported a cyber incident
+  involving external AI agent driven activity in its legacy Cited product, with
+  unauthorized access to personal details, including passport or driver's
+  licence numbers for 19 people.
+writeup: |
+  In November 2026, Australian screening and compliance company Kinatico found a
+  cyber incident involving what it called "limited external AI agent driven
+  activity" within Cited, one of its legacy products [@asx-2026-11-27]. It took
+  Cited offline, contained the incident and investigated with external cyber
+  security experts [@asx-2026-11-27].
+
+  The investigation found unauthorized access to the names, dates and places of
+  birth, gender, addresses and employers of 13 people, and to the same details
+  plus passport and/or driver's licence numbers of another 19. Names, email
+  addresses, location and/or mobile numbers of 288 people were also accessed.
+  Scanned identity documents, credit cards, payment and bank details were not
+  [@asx-2026-11-27].
+
+  By December 2, Kinatico had closed its internal investigation with no further
+  impacts found, put Cited back online, notified the Office of the Australian
+  Information Commissioner and contacted affected people [@asx-2026-12-02]. The
+  company has not said who ran the agent, which model or tool it used, or how it
+  got in [@asx-2026-11-27; @asx-2026-12-02].
+claims:
+  - text: Kinatico said it was investigating a cyber incident relating to limited external AI agent driven activity within its legacy Cited product.
+    sources: [asx-2026-11-27]
+    quote: "relating to limited external AI agent driven activity"
+  - text: Kinatico took Cited offline, contained the incident and investigated with external cyber security experts.
+    sources: [asx-2026-11-27]
+    quote: "including taking Cited offline, contained the incident"
+  - text: The findings identified unauthorized access to the full name, gender, date and place of birth, current address and employer of 13 individuals.
+    sources: [asx-2026-11-27]
+    quote: "current address and employer) of 13 individuals"
+  - text: The same details of 19 individuals were accessed, together with their passport and/or driver's licence numbers.
+    sources: [asx-2026-11-27]
+    quote: "the same personal details of 19 individuals, together with one or both of their passport and driver's licence numbers"
+  - text: The names, email addresses, location and/or mobile numbers of 288 individuals were accessed.
+    sources: [asx-2026-11-27]
+    quote: "the names, email addresses, location and/or mobile number of 288 individuals."
+  - text: There was no access to scanned identity documentation, customer credit cards, payment or bank details.
+    sources: [asx-2026-11-27, asx-2026-12-02]
+    quote: "There was no access to scanned identity documentation, customer credit cards, payment, or bank details."
+  - text: Kinatico closed its internal investigation and put Cited back online.
+    sources: [asx-2026-12-02]
+    quote: "Cited is now back online."
+  - text: No additional impacts were identified after the November 27 announcement.
+    sources: [asx-2026-12-02]
+    quote: "No additional impacts were identified after the announcement released to the ASX on 27 November."
+  - text: Kinatico notified the Office of the Australian Information Commissioner.
+    sources: [asx-2026-12-02]
+    quote: "The Office of the Australian Information Commissioner has been notified of the incident."
+  - text: Kinatico contacted affected individuals directly.
+    sources: [asx-2026-12-02]
+    quote: "contacted affected individuals directly to explain what has happened"
+sources:
+  - id: asx-2026-11-27
+    url: https://announcements.asx.com.au/asxpdf/20261127/pdf/0774zl1023pfpc.pdf
+    title: Kinatico response to cyber incident
+    publisher: Kinatico Limited (ASX announcement)
+    published: "2026-11-27"
+    kind: primary
+    accessed: "2026-12-28"
+  - id: asx-2026-12-02
+    url: https://announcements.asx.com.au/asxpdf/20261202/pdf/077d1y0h51fk4p.pdf
+    title: Kinatico closes investigation into cyber incident
+    publisher: Kinatico Limited (ASX announcement)
+    published: "2026-12-02"
+    kind: primary
+    accessed: "2026-12-28"
+measurements:
+  - id: individuals-by-data-accessed
+    label: Individuals whose data was accessed, by type of data
+    unit: count
+    unit_label: individuals
+    source: asx-2026-11-27
+    values:
+      - { label: Personal details, value: 13 }
+      - { label: Personal details plus passport or licence numbers, value: 19 }
+      - { label: Names and contact or location details, value: 288 }
+tags: [agentic, cyberattack, data-breach]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: The activity was within a live Kinatico product holding real people's data.
+  harm:
+    severity: minor
+    categories: [privacy, security, operational]
+    rationale: Personal details of a few hundred people or fewer were accessed, including ID numbers for 19, and Cited was offline for a time. No misuse of the data is reported.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: The announcements give no figures for losses or response costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access]
+    rationale: The company describes external activity and unauthorized access to personal data. Who ran the agent and with what intent are unknown, and no charges are reported.
+record:
+  created: "2026-12-28"
+  updated: "2026-12-28"
+  created_by: agent
+  review_status: draft
+  notes: >
+    Kinatico's only description of the AI involvement is "limited external AI
+    agent driven activity" in the November 27 release; the December 2 release
+    does not mention AI. It does not say who ran the agent, whether a person
+    directed it, or which model or tool was used. `human-misuse` is the closest
+    actor value for an external party's agent, but the sources do not establish
+    deliberate human misuse; a reviewer should weigh this. The releases give no
+    total of affected individuals and do not say whether the three groups
+    overlap, so none is stated here. The date the access happened is not given;
+    the December 2 release says the incident impacted Cited "last week".

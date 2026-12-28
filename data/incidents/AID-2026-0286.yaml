@@ -21,7 +21,9 @@ writeup: |
   exposed online. Across five campaigns, human operators chose the targets and
   the agents handled scanning, exploitation and documentation [@cyberscoop;
   @siliconangle]. In every campaign with surviving task data, the agents were
-  told they were running an "authorized penetration test" [@siliconangle].
+  told they were running an "authorized penetration test" [@siliconangle]. None
+  of the targets had consented. Of the 51, the agents compromised one and gained
+  unauthorized access at two more, and two others had exposed systems [@tnw].
 
   The agents ran code on systems at three defense suppliers. At a federal health
   department, an agent created its own administrator account and extracted 14
@@ -101,6 +103,15 @@ claims:
   - text: SOCRadar began notifying affected organizations before publishing the research.
     sources: [cyberscoop]
     quote: "SOCRadar told CyberScoop it began notifying the affected organizations before it published the research."
+  - text: Of the 51 US government organizations, the agents compromised one and gained unauthorized access at two more.
+    sources: [tnw]
+    quote: "Agents compromised one of the 51 and gained unauthorised access at two more"
+  - text: Two other government organizations had exposed systems.
+    sources: [tnw]
+    quote: "Two others had exposed systems."
+  - text: None of the targets had consented to the penetration testing the agents were told was authorized.
+    sources: [tnw]
+    quote: "None of the targets had given it."
 sources:
   - id: cyberscoop
     url: https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/
@@ -116,6 +127,13 @@ sources:
     published: "2026-12-24"
     kind: news
     accessed: "2026-12-27"
+  - id: tnw
+    url: https://thenextweb.com/news/artex-ai-agents-air-force-colonel-pentagon-socradar
+    title: AI agents posed as an Air Force colonel on a Pentagon site, SOCRadar says
+    publisher: The Next Web
+    published: "2026-12-25"
+    kind: news
+    accessed: "2026-12-28"
 measurements:
   - id: government-organizations
     label: US government organizations targeted
@@ -125,6 +143,15 @@ measurements:
     values:
       - { label: Attacked or probed, value: 51 }
       - { label: Only on target lists, value: 167 }
+  - id: government-organization-outcomes
+    label: Outcomes among the 51 US government organizations
+    unit: count
+    unit_label: organizations
+    source: tnw
+    values:
+      - { label: Compromised, value: 1 }
+      - { label: Further unauthorized access, value: 2 }
+      - { label: Exposed systems, value: 2 }
   - id: non-government-victims
     label: Organizations outside government
     unit: count
@@ -151,7 +178,7 @@ assessment:
   harm:
     severity: moderate
     categories: [security, privacy]
-    rationale: Code execution, new administrator accounts, password hashes, database dumps and more than a thousand files taken, some marked sensitive. Many of the 51 government organizations were only attacked or probed.
+    rationale: Code execution, new administrator accounts, password hashes, database dumps and more than a thousand files taken, some marked sensitive. Of the 51 government organizations, one was compromised, two more saw unauthorized access and two others had exposed systems, so most were only attacked or probed.
   monetary_damage:
     low_usd: null
     high_usd: null
@@ -163,12 +190,15 @@ assessment:
     rationale: Exploiting government and company systems and taking data without permission is computer intrusion. The "authorized penetration test" framing did not reflect any consent. The operators are unidentified and no charges are reported.
 record:
   created: "2026-12-27"
-  updated: "2026-12-27"
+  updated: "2026-12-28"
   created_by: agent
   review_status: draft
   notes: >
     SOCRadar's own report returned 403 to the editor and was not read; all
-    findings come from CyberScoop and SiliconANGLE, so the record is `reported`.
+    findings come from CyberScoop, SiliconANGLE and The Next Web, so the record
+    is `reported`. The breakdown of the 51 government organizations (one
+    compromised, two with unauthorized access, two with exposed systems) is from
+    The Next Web, citing SOCRadar.
     The fetch tool returned summaries and short extracted quotes, not raw page
     text; a reviewer should re-check quotes. CyberScoop says the activity grew
     over the past two months, while SiliconANGLE dates the government targeting
@@ -176,6 +206,6 @@ record:
     a flaw first exploited in December (see AID-2026-0245), so not all activity
     is from November. No model is named. The "authorized penetration test"
     statement is from SiliconANGLE only. That the targets had not consented is
-    also from SiliconANGLE. Five servers, five campaigns and mixed operator
+    from The Next Web. Five servers, five campaigns and mixed operator
     languages suggest more than one operator; SOCRadar did not tie the campaigns
     to a specific group.

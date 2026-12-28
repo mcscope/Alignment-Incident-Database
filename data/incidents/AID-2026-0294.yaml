@@ -1,0 +1,137 @@
+id: AID-2026-0294
+slug: orlando-health-artex-ai-cyberattack
+title: "Orlando Health took systems offline during an attack using the ARTEX AI hacking tool, it says"
+date: "2026-12-20"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: orlando-health
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  Orlando Health took select IT systems offline after a cyberattack in which it
+  says it was defending against ARTEX, an AI-enabled hacking tool. Staff lost
+  access to electronic records, and the hospital group later said it believed
+  the incident was contained.
+writeup: |
+  Orlando Health, which runs 28 hospitals and 15 separate emergency rooms in
+  Florida, Alabama and Puerto Rico, took some of its systems offline on the
+  evening of December 20, 2026 [@tnw]. It later called the event a cyberattack
+  and said, "We are actively defending select systems against Artex, an
+  AI-enabled hacking tool" [@tnw; @fox35]. ARTEX is a free tool that lets AI
+  agents carry out each stage of a hack [@tnw].
+
+  The shutdown affected phone lines and several electronic systems, including
+  the MyChart patient portal [@tnw]. Staff worked with pen and paper, and
+  patients and some employees lost access to medical records [@spectrum].
+  MyChart access was later restored in a limited capacity [@spectrum].
+
+  Orlando Health said that, based on its investigation so far, it believes the
+  incident is contained. It has not published technical evidence for the ARTEX
+  link, said who was behind the attack or how they got in, or said whether any
+  data was taken [@tnw].
+claims:
+  - text: Orlando Health runs 28 hospitals and 15 separate emergency rooms in Florida, Alabama and Puerto Rico.
+    sources: [tnw]
+    quote: "The group runs 28 hospitals and 15 separate emergency rooms in Florida, Alabama, and Puerto Rico."
+  - text: Orlando Health took some systems offline itself on the evening of December 20.
+    sources: [tnw]
+    quote: "Orlando Health took some systems offline itself on the evening of 20 December."
+  - text: Orlando Health described the shutdown as a deliberate, proactive decision.
+    sources: [fox35]
+    quote: "to take offline select information technology systems"
+  - text: Orlando Health said it was defending select systems against Artex, which it described as an AI-enabled hacking tool.
+    sources: [spectrum, fox35, clickorlando]
+    quote: "actively defending select systems against Artex, an AI-enabled hacking tool"
+  - text: ARTEX is a free tool that lets AI agents carry out each stage of a hack.
+    sources: [tnw]
+    quote: "The free tool lets AI agents carry out each stage of a hack."
+  - text: The shutdown affected phone lines and several electronic systems, including the MyChart patient portal.
+    sources: [tnw]
+    quote: "The shutdown affected phone lines and several electronic systems, including the patient portal MyChart."
+  - text: Staff said they had been using pen and paper.
+    sources: [spectrum]
+    quote: "had been using pen and paper"
+  - text: Patients and some employees were without access to medical records during the week of the attack.
+    sources: [spectrum]
+    quote: "had left patients and some employees without access to medical records this week."
+  - text: Patient MyChart access was restored in a limited capacity.
+    sources: [spectrum]
+    quote: "patient MyChart account access has been restored but in a limited capacity."
+  - text: Orlando Health said that, based on its investigation to date, it believes the incident is contained.
+    sources: [tnw]
+    quote: "Based on our investigation to date, we believe the incident is contained"
+  - text: Orlando Health had not published technical evidence for the ARTEX link.
+    sources: [tnw]
+    quote: "The group has not published technical evidence for the ARTEX link."
+  - text: Orlando Health had not said who was behind the attack or how they got in.
+    sources: [tnw]
+    quote: "It has also not said who was behind the attack, or how they got in."
+  - text: Orlando Health had not said whether the attackers took any data.
+    sources: [tnw]
+    quote: "Orlando Health has not said whether the attackers took any data."
+sources:
+  - id: tnw
+    url: https://thenextweb.com/news/orlando-health-cyberattack-artex-ai-hospitals
+    title: US hospital group Orlando Health believes it has contained an AI attack
+    publisher: The Next Web
+    published: "2026-12-26"
+    kind: news
+    accessed: "2026-12-28"
+  - id: spectrum
+    url: https://spectrumlocalnews.com/orlando/news/2026/12/25/orlando-health-confirms-it-defended-against-cyberattack
+    title: Orlando Health confirms it defended against cyberattack
+    publisher: Spectrum News 13
+    published: "2026-12-24"
+    kind: news
+    accessed: "2026-12-28"
+  - id: clickorlando
+    url: https://www.clickorlando.com/news/local/2026/12/26/orlando-health-says-cyberattack-contained/
+    title: Orlando Health says cyberattack contained
+    publisher: WKMG ClickOrlando
+    published: "2026-12-26"
+    kind: news
+    accessed: "2026-12-28"
+  - id: fox35
+    url: https://fox35orlando.com/news/orlando-health-cyberattack-disrupts-care-patient-claims-lawsuits-allege-data-theft
+    title: Orlando Health cyberattack disrupts care, patient claims, as lawsuits allege data theft
+    publisher: FOX 35 Orlando
+    published: "2026-12-24"
+    kind: news
+    accessed: "2026-12-28"
+related: [AID-2026-0286, AID-2026-0068]
+tags: [agentic, cyberattack, healthcare]
+assessment:
+  reach:
+    level: deployed
+    context: open-source
+    rationale: The attack hit the live systems of a hospital group. ARTEX is a freely available tool (see AID-2026-0286).
+  harm:
+    severity: moderate
+    categories: [operational, security]
+    rationale: A large hospital system took systems offline, staff fell back to pen and paper and patients lost access to records. Whether data was taken is unknown.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: The sources give no figures for losses or remediation costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access]
+    rationale: An attack on a hospital group's systems with a hacking tool would be computer intrusion. The attackers are unidentified and no charges are reported.
+record:
+  created: "2026-12-28"
+  updated: "2026-12-28"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI attribution rests on Orlando Health's own brief statement, read only
+    as quoted in news coverage; no technical evidence has been published, and
+    the sources do not show how autonomous any agents were. The Next Web dates
+    the statement naming Artex to Thursday (December 24), while ClickOrlando
+    calls it a Christmas Day update. An extortion group called Vortex claimed on
+    November 19 to have taken files, and lawsuits cite that claim; Orlando Health
+    has not verified it and The Next Web found no public evidence linking Vortex
+    to this attack, so it is left out of the account. The fetch tool returned
+    short extracted quotes, not raw page text; a reviewer should re-check them.
