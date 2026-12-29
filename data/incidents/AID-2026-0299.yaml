@@ -1,0 +1,176 @@
+id: AID-2026-0299
+slug: allstate-ai-driven-cyberattacks-systems-offline
+title: "AI-driven cyberattacks led Allstate to take systems offline, Allstate says"
+date: "2026-11-18"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: allstate
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  US insurer Allstate disclosed suspicious activity that it believes was
+  AI-driven cyberattacks. It took applications offline in response, which
+  temporarily disrupted customer service, agent support and new business sales.
+writeup: |
+  Beginning November 18, 2026, US insurer Allstate identified periods of
+  suspicious activity in its technology environment that it now believes were
+  artificial intelligence-driven cyberattacks [@allstate-8k-2026-12-15]. The
+  company took applications offline and suspended access to certain systems,
+  which temporarily disrupted customer service, agent support and new business
+  sales [@allstate-8k-2026-12-15].
+
+  Customers nationwide could not access their accounts, file claims or pay bills
+  just before Thanksgiving [@techcrunch-2026-11-25]. CEO Tom Wilson later told
+  agency owners the shutdown was "necessary" and done "intentionally", without
+  saying what had prompted it [@techcrunch-2026-12-07]. Most systems were back
+  online by November 30, but agents' systems remained down
+  [@techcrunch-2026-12-07]. On December 10, the public website and many internal
+  systems were down again, which company leaders attributed to system updates
+  [@techcrunch-2026-12-10].
+
+  Allstate offered agencies $500 to $15,000 each in financial assistance
+  [@techcrunch-2026-12-10], $10 million in total [@insurancebusiness-agents]. In
+  a December 15 securities filing, it said customers affected by the
+  interruptions would not lose coverage or incur late fees, and that it had
+  notified law enforcement. Its investigation is ongoing
+  [@allstate-8k-2026-12-15].
+claims:
+  - text: Beginning November 18, 2026, Allstate identified periods of suspicious activity in its technology environment, which it now believes were artificial intelligence-driven cyberattacks.
+    sources: [allstate-8k-2026-12-15]
+    quote: "which the Company now believes were artificial intelligence-driven cyberattacks"
+  - text: Allstate activated its cybersecurity incident response process and engaged external forensic experts and other outside experts.
+    sources: [allstate-8k-2026-12-15]
+    quote: "engaged external forensic experts and other outside experts"
+  - text: Allstate took applications offline and suspended access to certain systems.
+    sources: [allstate-8k-2026-12-15]
+    quote: "the Company took applications offline and suspended access to certain systems"
+  - text: These measures temporarily disrupted customer service, agent support and new business sales.
+    sources: [allstate-8k-2026-12-15]
+    quote: "These measures temporarily disrupted customer service, agent support and new business sales functions."
+  - text: Customers nationwide were unable to access their accounts, file claims or pay bills just before Thanksgiving.
+    sources: [techcrunch-2026-11-25]
+    quote: "leaving customers nationwide unable to access their accounts, review their policy information, file claims, pay their bills, and more"
+  - text: CEO Tom Wilson told agency owners the outage was necessary and done intentionally.
+    sources: [techcrunch-2026-12-07]
+    quote: "It was necessary to do it really quickly, and we did it intentionally."
+  - text: At that internal event, Wilson did not confirm what prompted Allstate to shut down its systems.
+    sources: [techcrunch-2026-12-07]
+    quote: "Wilson never confirmed what prompted Allstate to take such action"
+  - text: Most of Allstate's systems were back online by November 30, while agency systems such as eAgent remained down as of December 7, according to TechCrunch's sources.
+    sources: [techcrunch-2026-12-07]
+    quote: "Most of the company’s systems were back online by November 30"
+  - text: On December 10, agents told TechCrunch that many internal systems and the customer-facing website were down again.
+    sources: [techcrunch-2026-12-10]
+    quote: "many of Allstate’s internal systems are down once again, agents told TechCrunch on Thursday, as is the company’s customer-facing website"
+  - text: Allstate leadership characterized the December 10 outages as the result of continuing updates to its systems.
+    sources: [techcrunch-2026-12-10]
+    quote: "continuing to make updates to our systems"
+  - text: Allstate offered agencies financial assistance of $500 to $15,000 per agency owner, about $2,000 on average.
+    sources: [techcrunch-2026-12-10]
+    quote: "financial assistance ranging from $500 to $15,000 per agency owner, with an average payment of about $2,000"
+  - text: Allstate will pay its agents a total of $10 million for business lost during the outage.
+    sources: [insurancebusiness-agents]
+    quote: "Allstate will pay its agents a total of $10 million for business they lost during a technology outage"
+  - text: Allstate took steps so that customers affected by the interruptions would not lose coverage or incur late fees.
+    sources: [allstate-8k-2026-12-15]
+    quote: "would not lose coverage or incur late fees as a result"
+  - text: Allstate said it will remediate losses of any customers who were further affected.
+    sources: [allstate-8k-2026-12-15]
+    quote: "If any customers were further impacted, Allstate will remediate these losses."
+  - text: The investigation is ongoing, and the full scope, nature and impact of the incident are not yet known.
+    sources: [allstate-8k-2026-12-15]
+    quote: "the full scope, nature and impact of the incident are not yet known"
+  - text: Allstate does not believe the incident has had, or is reasonably likely to have, a material impact on its financial condition or results.
+    sources: [allstate-8k-2026-12-15]
+    quote: "the Company does not believe the incident has had, or is reasonably likely to have, a material impact"
+  - text: Allstate notified law enforcement and is responding to inquiries from regulators.
+    sources: [allstate-8k-2026-12-15]
+    quote: "The Company has notified law enforcement and is responding to inquiries from regulatory authorities."
+sources:
+  - id: allstate-8k-2026-12-15
+    url: https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm
+    title: The Allstate Corporation Form 8-K
+    publisher: The Allstate Corporation (SEC filing)
+    published: "2026-12-15"
+    kind: primary
+    accessed: "2026-12-29"
+  - id: techcrunch-2026-11-25
+    url: https://techcrunch.com/2026/11/25/allstate-suffers-multi-day-tech-outage-ahead-of-thanksgiving/
+    title: Allstate suffers multiday tech outage ahead of Thanksgiving
+    publisher: TechCrunch
+    published: "2026-11-25"
+    kind: news
+    accessed: "2026-12-29"
+  - id: techcrunch-2026-12-07
+    url: https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/
+    title: "Allstate CEO says widespread tech outage was 'necessary' and done 'intentionally'"
+    publisher: TechCrunch
+    published: "2026-12-07"
+    kind: news
+    accessed: "2026-12-29"
+  - id: insurancebusiness-agents
+    url: https://www.insurancebusinessmag.com/us/news/breaking-news/allstate-to-pay-agents-up-to-15000-each-after-weeklong-outage-600191.aspx
+    title: Allstate to pay agents up to $15,000 each after week-long outage
+    publisher: Insurance Business
+    published: "2026-12-07"
+    kind: news
+    accessed: "2026-12-29"
+  - id: techcrunch-2026-12-10
+    url: https://techcrunch.com/2026/12/10/allstates-website-is-down-again-while-agents-complain-of-continued-outages/
+    title: Allstate's website is down again, while agents complain of continued outages
+    publisher: TechCrunch
+    published: "2026-12-10"
+    kind: news
+    accessed: "2026-12-29"
+measurements:
+  - id: agency-assistance-per-owner
+    label: Financial assistance offered per agency owner
+    unit: usd
+    source: techcrunch-2026-12-10
+    values:
+      - { label: Minimum, value: 500 }
+      - { label: Average, value: 2000, qualifier: "~" }
+      - { label: Maximum, value: 15000 }
+  - id: agent-payments-total
+    label: Total payment to agents for business lost in the outage
+    unit: usd
+    source: insurancebusiness-agents
+    values:
+      - { label: Total, value: 10000000 }
+related: [AID-2026-0295, AID-2026-0300]
+tags: [cyberattack]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: The activity was in the live technology environment of a major insurer and led to real disruption for customers and agents.
+  harm:
+    severity: moderate
+    categories: [operational, financial]
+    rationale: Customers could not use online services and agents lost business during a shutdown of more than a week, and Allstate is paying agents for lost business. The disruption came from Allstate's defensive measures against the activity. The sources read do not report that data was taken.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: The only sourced figure is the $10 million Allstate is paying agents for lost business (recorded in measurements). It is one component of the cost and excludes response costs and agents' uncompensated losses, so no total range is given. Allstate does not expect a material financial impact.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access]
+    rationale: Allstate calls the activity cyberattacks and has notified law enforcement. No attacker has been identified and no charges are reported.
+record:
+  created: "2026-12-29"
+  updated: "2026-12-29"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI attribution rests only on Allstate's stated belief in its December 15
+    Form 8-K ("now believes"). No attacker, model or tool is named and no
+    technical evidence is published. `human-misuse` assumes an external party
+    used AI; a reviewer should weigh this, including whether the AI's capability
+    was central and novel. The filing does not say that data was accessed or
+    stolen. The date is when Allstate says the suspicious activity it identified
+    began; news coverage dates the outage from November 23. The $10 million total
+    comes from Insurance Business, which cites Crain's Chicago Business for the
+    per-agent range.

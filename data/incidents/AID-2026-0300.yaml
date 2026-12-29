@@ -1,0 +1,169 @@
+id: AID-2026-0300
+slug: norce-ai-agent-breach-exposes-retailer-customer-data
+title: "AI agents breached Norce and exposed customer data at about 30 online retailers, Norce says"
+date: "2026-12-16"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: norce
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  Attackers that Swedish e-commerce platform Norce is sure were AI agents broke
+  in and accessed customers' names, contact details and order contents at about
+  30 online retailers. Norce blocked the access and reported it to police.
+writeup: |
+  On the evening of December 16, 2026, an intruder got into Norce Commerce, a
+  Swedish platform that companies use to run online shops, with valid login
+  credentials that had leaked outside Norce [@ehandel-2026-12-17; @svt-norce].
+  The intruder combined them with a weakness Norce had not yet closed
+  [@lindros-linkedin]. The access lasted from 18:44 until 10:25 the next morning
+  [@ehandel-2026-12-17].
+
+  Norce CEO Fredrik Lindros wrote that the company is sure the attackers were AI
+  agents. The first attack and reconnaissance took a few hours, work he said
+  normally takes days, and attacks came from 1,500 IP addresses within five
+  minutes [@lindros-linkedin]. Norce deployed AI-based monitoring that
+  automatically blocked suspicious traffic and stopped the attackers
+  [@svt-norce]. It has not published forensic evidence, or named a model, tool or
+  attacker, in the sources cited here [@lindros-linkedin; @svt-norce].
+
+  About 30 of Norce's customers were affected. The data covered shoppers' names,
+  contact details and order contents, and Norce found no card or bank details
+  [@ehandel-2026-12-17]. One retailer, Rum21, warned that the information could
+  be used in fraud attempts that refer to real orders [@rum21-notice]. Norce
+  reported the attack to police, and the affected retailers reported it to the
+  Swedish privacy authority [@svt-norce].
+claims:
+  - text: Norce told customers that an external actor got into Norce Commerce with valid login credentials that had leaked outside the company.
+    sources: [ehandel-2026-12-17]
+    quote: "en extern aktör tog sig in i Norce Commerce med giltiga inloggningsuppgifter som läckt utanför bolaget"
+  - text: The intrusion affected both Norce Commerce and Norce Checkout.
+    sources: [ehandel-2026-12-17]
+    quote: "Intrånget berör både Norce Commerce och Norce Checkout."
+  - text: According to Norce's customer email, the intrusion lasted from 18:44 on Wednesday, December 16, to 10:25 on Thursday, December 17.
+    sources: [ehandel-2026-12-17]
+    quote: "pågick intrånget från klockan 18.44 på onsdagen till 10.25 på torsdagen"
+  - text: Norce provides a platform to 200 companies that use it to run their online shops.
+    sources: [svt-norce]
+    quote: "Bolaget tillhandahåller en plattform till 200 företag som använder den för att driva sina webbutiker."
+  - text: Lindros wrote that the cause was login credentials leaked outside Norce, combined with a weakness at Norce that had not been closed.
+    sources: [lindros-linkedin]
+    quote: "Läckta inloggningsuppgifter utanför oss, kombinerat med en svaghet hos oss som vi inte hade täppt till."
+  - text: Lindros wrote that the first attack and reconnaissance took a few hours, something that normally takes days.
+    sources: [lindros-linkedin]
+    quote: "Första attacken och genomlysningen gick på några timmar, något som normalt tar dagar."
+  - text: Lindros wrote that Norce is sure it was AI agents, and that it used AI to stop them.
+    sources: [lindros-linkedin]
+    quote: "Vi är säkra på att det var AI-agenter, så vi använde AI för att stoppa dem."
+  - text: Lindros wrote that within five minutes Norce faced attacks from 1,500 different IP addresses.
+    sources: [lindros-linkedin]
+    quote: "Under fem minuter hade vi attacker från 1500 olika ip-adresser"
+  - text: Lindros said Norce deployed AI-based monitoring during the attack that automatically blocked suspicious traffic and stopped the attackers from getting in.
+    sources: [svt-norce]
+    quote: "en ganska AI-baserad övervakning som automatiskt blockade ut det som var misstänkt trafik och stoppade de här angriparna från att fortsätta komma in"
+  - text: On the morning of December 17, Norce blocked the actor's IP address and tightened login requirements.
+    sources: [ehandel-2026-12-17]
+    quote: "Under torsdagsmorgonen blockerade Norce aktörens IP-adress och skärpte kraven för inloggning."
+  - text: An unauthorized actor had access to order data at about thirty of Norce's customers.
+    sources: [ehandel-2026-12-17]
+    quote: "hade en obehörig aktör åtkomst till orderuppgifter hos ett trettiotal av våra kunder"
+  - text: The data concerns end customers' names, contact details and order contents, and Norce had not found card or bank details.
+    sources: [ehandel-2026-12-17]
+    quote: "Uppgifterna gäller slutkunders namn, kontaktuppgifter och orderinnehåll. Vi har inte hittat kort- eller bankuppgifter."
+  - text: Affected retailers include Babyshop and Lekmer.
+    sources: [svt-norce]
+    quote: "drabbades av angreppet mot Norce, bland andra Babyshop och Lekmer"
+  - text: Rum21 said the breach concerns customers who ordered from it between September 23, 2025 and December 17, 2026.
+    sources: [rum21-notice]
+    quote: "The breach concerns customers who placed an order with us between 23 September 2025 and 17 December 2026."
+  - text: Rum21 said no passwords, payment card details or bank account numbers were leaked.
+    sources: [rum21-notice]
+    quote: "No passwords, payment card details or bank account numbers were leaked."
+  - text: Rum21 warned that the information could be used in fraud attempts that refer to a real order.
+    sources: [rum21-notice]
+    quote: "The information could be used in fraud attempts, such as fake messages, invoices or payment requests that refer to a real order."
+  - text: Norce reported the attack to police, and the affected e-commerce customers reported it to the Swedish Authority for Privacy Protection (IMY).
+    sources: [svt-norce]
+    quote: "Norce polisanmälde attacken, medan deras berörda e-handelskunder, som är personuppgiftsansvariga, har anmält händelsen till IMY."
+sources:
+  - id: ehandel-2026-12-17
+    url: https://www.ehandel.se/dataintrang-hos-norce-ett-30-tal-e-handlare-berors
+    title: "E-handelsplattform drabbad av dataintrång – vd:n bekräftar"
+    publisher: Ehandel.se
+    published: "2026-12-17"
+    kind: news
+    accessed: "2026-12-29"
+  - id: lindros-linkedin
+    url: https://se.linkedin.com/posts/fredriklindros_okej-det-h%C3%A4r-%C3%A4r-anledningen-till-att-jag-activity-7541427404926287872-Bm0F
+    title: "Okej, det här är anledningen till att jag valde att berätta öppet för Breakit och Emil om intrånget hos Norce förra veckan."
+    publisher: Fredrik Lindros (LinkedIn)
+    kind: social
+    accessed: "2026-12-29"
+  - id: svt-norce
+    url: https://www.svt.se/nyheter/inrikes/foretaget-anvande-ai-for-att-stoppa-ai-baserad-cyberattack
+    title: Företaget använde AI – för att stoppa AI-baserad cyberattack
+    publisher: SVT
+    published: "2026-12-20"
+    kind: news
+    accessed: "2026-12-29"
+  - id: rum21-notice
+    url: https://rum21.dixa.help/no/article/ffc583-information-about-a-data-breach-at-our-e-commerce-platform-provider
+    title: Information about a data breach at our e-commerce platform provider
+    publisher: Rum21
+    kind: primary
+    accessed: "2026-12-29"
+measurements:
+  - id: attacking-ip-addresses
+    label: Distinct IP addresses attacking Norce within five minutes
+    unit: count
+    unit_label: IP addresses
+    source: lindros-linkedin
+    values:
+      - { label: IP addresses, value: 1500 }
+  - id: affected-retailers
+    label: Norce customers whose order data was accessed
+    unit: count
+    unit_label: retailers
+    source: ehandel-2026-12-17
+    values:
+      - { label: Retailers, value: 30, qualifier: "~" }
+related: [AID-2026-0295, AID-2026-0302]
+tags: [agentic, cyberattack, data-breach]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: The intrusion was into a live commerce platform and exposed real shoppers' data.
+  harm:
+    severity: moderate
+    categories: [privacy, security]
+    rationale: Names, contact details and order contents of shoppers at about 30 retailers were accessed. The number of people is not reported, and no card or bank details were found to be taken.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: The sources give no figures for losses or response costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    rationale: An outside actor used leaked credentials to access customer data, and Norce reported it to police. No suspect is identified and no charges are reported.
+record:
+  created: "2026-12-29"
+  updated: "2026-12-29"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI-agent attribution rests solely on Norce CEO Fredrik Lindros (LinkedIn
+    post and SVT interview). No forensic detail, tool, model or actor is
+    published in the sources read, and Ehandel.se's article and Rum21's notice do
+    not mention AI. SVT also reports that the privacy authority IMY considers AI
+    the likely explanation for a general rise in cyberattacks; that is not a
+    finding about this incident. `human-misuse` assumes a person was behind the
+    agents, which no source establishes. Ehandel.se says Norce blocked the
+    actor's IP address (singular), while Lindros describes attacks from 1,500
+    addresses; the sources do not reconcile the two. The LinkedIn page shows only
+    a relative date and Rum21's page only a last-updated date (December 22), so
+    neither has a `published` value. Rum21's notice also lists delivery address,
+    payment method and payment references among the affected data.

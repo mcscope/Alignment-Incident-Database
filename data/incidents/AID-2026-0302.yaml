@@ -1,0 +1,91 @@
+id: AID-2026-0302
+slug: aepd-first-notified-breach-by-ai-agent
+title: "An AI agent broke into an organization's application and reached personal data, Spain's data protection agency says"
+date: "2026-09"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: aepd
+    role: reporter
+behaviors: [unauthorized-access]
+summary: >
+  An attacker's AI agent logged into an organization's system, found
+  vulnerabilities in its application and gained the ability to modify personal
+  data and access invoices. Spain's data protection agency (AEPD) called it the
+  first such breach notified to it.
+writeup: |
+  On September 14, 2026, Spain's data protection agency, the AEPD, disclosed its
+  first notification of a personal data breach apparently carried out by an AI
+  agent using a well-known language model [@aepd-2026-09-14].
+
+  The agent began by searching for vulnerabilities in generic files and then
+  logged in successfully. Once inside, it searched the application for
+  vulnerabilities on its own. What it found allowed it to modify personal data
+  and access invoices [@aepd-2026-09-14].
+
+  The account comes from the affected organization's notification and had yet to
+  be analyzed. The AEPD also cautioned that the use of a particular model does
+  not mean the model or its provider's infrastructure was compromised, or that
+  the tool was designed for malicious activity [@aepd-2026-09-14].
+claims:
+  - text: The AEPD received its first notification of a personal data breach in which the incident was apparently carried out by an AI agent that used a well-known language model.
+    sources: [aepd-2026-09-14]
+    quote: "ha recibido la primera notificación de una brecha de datos personales en la que el incidente habría sido ejecutado mediante un agente de inteligencia artificial que utilizó un conocido modelo de lenguaje."
+  - text: The attacking agent started searching for vulnerabilities in generic files and logged in successfully.
+    sources: [aepd-2026-09-14]
+    quote: "El agente atacante inició una búsqueda de vulnerabilidades en archivos genéricos, y realizó un login correcto."
+  - text: Once in the system, the agent autonomously searched for vulnerabilities in the application, which then allowed it to modify personal data and access invoices.
+    sources: [aepd-2026-09-14]
+    quote: "Una vez accedió al sistema, comenzó a buscar, de forma autónoma, vulnerabilidades en la aplicación, lo que, una vez conseguido, le permitió modificar datos personales y acceder a facturas."
+  - text: The information comes from the affected organization's notification and still has to be analyzed.
+    sources: [aepd-2026-09-14]
+    quote: "la información disponible procede de la notificación presentada por la organización afectada y deberá ser objeto del correspondiente análisis."
+  - text: The use of a particular AI model does not imply that the model or its provider's infrastructure was compromised, or that the tool was designed for malicious activity.
+    sources: [aepd-2026-09-14]
+    quote: "la utilización de un concreto modelo de IA tampoco implica que el modelo o la infraestructura de su proveedor hayan sido comprometidos ni que la herramienta haya sido diseñada para desarrollar actividades maliciosas."
+  - text: According to the AEPD, a third party appears to have used an AI agent as an instrument to chain together different phases of the attack.
+    sources: [aepd-2026-09-14]
+    quote: "un tercero habría utilizado un agente de IA como instrumento para encadenar exitosamente distintas fases del ataque."
+sources:
+  - id: aepd-2026-09-14
+    url: https://www.aepd.es/prensa-y-comunicacion/blog/primera-notiviacion-brecha-datos-personales-causada-por-ataque-ejecutado-mediante-agente-ia
+    title: Primera notificación de una brecha de datos personales causada por un ataque ejecutado mediante un agente de IA
+    publisher: Agencia Española de Protección de Datos (AEPD)
+    published: "2026-09-14"
+    kind: primary
+    accessed: "2026-12-29"
+related: [AID-2026-0295, AID-2026-0300]
+tags: [agentic, cyberattack, data-breach]
+assessment:
+  reach:
+    level: deployed
+    rationale: The breach affected a real organization's application and personal data.
+  harm:
+    severity: minor
+    categories: [privacy, security]
+    rationale: The agent got into the system and was able to modify personal data and access invoices. The AEPD gives no count of people or records affected and no losses, so the rating is kept conservative.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: The AEPD gives no figures for losses or response costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access]
+    jurisdiction: Spain
+    rationale: The AEPD describes a third party using an AI agent to attack an organization, log in and exploit its application. The attacker is unidentified and no charges are reported.
+record:
+  created: "2026-12-29"
+  updated: "2026-12-29"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AEPD does not give the date of the breach. `date` uses the month the
+    AEPD first reported it (blog dated September 14, 2026); the breach happened
+    on or before that day and may be earlier than September. The organization,
+    the model and the operator of the agent are not named. The account rests on
+    the affected organization's notification, which the AEPD had not yet
+    analyzed. The source says the agent was able to modify personal data; it
+    does not say which data, if any, was changed. Claims are translated from
+    Spanish; quotes are in the original.

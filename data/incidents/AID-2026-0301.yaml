@@ -1,0 +1,114 @@
+id: AID-2026-0301
+slug: artex-agentic-frameworks-singapore-data-breaches
+title: "Attackers used ARTEX and other agentic frameworks in data breaches at Singapore organizations, police and CSA say"
+date: "2026-12"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: singapore-police-force
+    role: reporter
+  - id: cyber-security-agency-of-singapore
+    role: reporter
+behaviors: [unauthorized-access]
+summary: >
+  Cybercriminals used agentic offensive frameworks, particularly ARTEX, in a
+  recent spate of data breaches against organizations in Singapore, the
+  Singapore Police Force and Cyber Security Agency of Singapore say. Police have
+  identified individuals who may be linked to some attacks.
+writeup: |
+  On December 27, 2026, the Singapore Police Force (SPF) and the Cyber Security
+  Agency of Singapore (CSA) said a recent spate of data breaches against
+  organizations in Singapore involved AI-enabled tools, including agentic
+  offensive frameworks: software that connects AI models and agents to
+  cybersecurity tools [@spf-csa-2026-12-27]. The tools are believed to have been
+  deployed by attackers based overseas [@spf-csa-2026-12-27].
+
+  The attackers used these frameworks, particularly ARTEX, to find and exploit
+  basic security weaknesses: credentials or secrets exposed in public assets,
+  misconfigured systems, and poorly secured internet-facing applications and
+  APIs [@spf-csa-2026-12-27].
+
+  The police have identified individuals who may be linked to some of the
+  attacks and have asked foreign law enforcement for help. Investigations are
+  ongoing [@spf-csa-2026-12-27]. The agencies urged organizations to harden
+  their systems, find vulnerabilities and patch quickly, and warned the public
+  that scammers use stolen personal information to make scams more convincing
+  [@spf-csa-2026-12-27].
+claims:
+  - text: SPF and CSA established that the recent spate of data breaches against organizations in Singapore involved AI-enabled tools, including agentic offensive frameworks.
+    sources: [spf-csa-2026-12-27]
+    quote: "the recent spate of data breaches against organisations in Singapore involved the use of AI-enabled tools, including Agentic Offensive Frameworks (AOFs)."
+  - text: The tools are believed to have been deployed by threat actors based overseas.
+    sources: [spf-csa-2026-12-27]
+    quote: "These tools are believed to have been deployed by threat actors based overseas."
+  - text: Agentic offensive frameworks are software frameworks that can integrate AI models and agents with cybersecurity tools.
+    sources: [spf-csa-2026-12-27]
+    quote: "AOFs are software frameworks that can integrate Artificial Intelligence (AI) models and agents with cybersecurity tools."
+  - text: The advisory names ARTEX, CyberStrikeAI and Cairn as examples of agentic offensive frameworks.
+    sources: [spf-csa-2026-12-27]
+    quote: "Examples of AOFs include ARTEX, CyberStrikeAI and Cairn."
+  - text: Investigations found that cybercriminals involved in the recent cyber incidents used agentic offensive frameworks, particularly ARTEX.
+    sources: [spf-csa-2026-12-27]
+    quote: "cybercriminals, involved in the recent spate of cyber incidents against organisations in Singapore, used AOFs, particularly ARTEX."
+  - text: The frameworks were used to discover and exploit exposed credentials or secrets, misconfigured systems, and inadequately secured internet-facing applications and APIs.
+    sources: [spf-csa-2026-12-27]
+    quote: "including credentials or secrets exposed in publicly accessible assets, misconfigured systems, and inadequately secured internet-facing applications and APIs."
+  - text: SPF has identified individuals who may be linked to select attacks.
+    sources: [spf-csa-2026-12-27]
+    quote: "The SPF has established the identity of individuals who may be linked to select attacks."
+  - text: SPF has sought assistance from foreign law enforcement counterparts.
+    sources: [spf-csa-2026-12-27]
+    quote: "the SPF has sought assistance from the relevant foreign law enforcement counterparts."
+  - text: Investigations are ongoing and no further details have been disclosed.
+    sources: [spf-csa-2026-12-27]
+    quote: "As investigations are ongoing, no further details can be disclosed at this juncture."
+  - text: SPF and CSA urged organizations to harden systems, discover vulnerabilities before they are exploited and shorten the time taken to fix them.
+    sources: [spf-csa-2026-12-27]
+    quote: "SPF and CSA urge all organisations to take the following actions"
+  - text: The police advised the public that scammers will use stolen personal information to make their scams more convincing.
+    sources: [spf-csa-2026-12-27]
+    quote: "scammers will use stolen personal information, such as names, contact details and records of past transactions or dealings with an organisation, to make their scams more convincing."
+sources:
+  - id: spf-csa-2026-12-27
+    url: https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex
+    title: Joint Advisory by the Singapore Police Force (SPF) and the Cyber Security Agency of Singapore (CSA) on investigations into the cyberattacks in Singapore, including the use of agentic offensive frameworks such as ARTEX
+    publisher: Singapore Police Force
+    published: "2026-12-27"
+    kind: primary
+    accessed: "2026-12-29"
+related: [AID-2026-0245, AID-2026-0254, AID-2026-0256, AID-2026-0286, AID-2026-0294]
+tags: [agentic, cyberattack, data-breach]
+assessment:
+  reach:
+    level: deployed
+    context: open-source
+    rationale: SPF and CSA found that the frameworks were used in actual data breaches against organizations in Singapore. The `open-source` context reflects the public frameworks named.
+  harm:
+    severity: minor
+    categories: [privacy, security]
+    rationale: The advisory reports a spate of data breaches but gives no victims, record counts or losses, so the rating is kept conservative.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: The advisory gives no figures for losses or remediation costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    rationale: Police describe cybercriminals breaching organizations' data by exploiting security weaknesses, and are investigating. No arrests or charges are reported.
+record:
+  created: "2026-12-29"
+  updated: "2026-12-29"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The advisory names no victims and gives no counts or breach dates. `date`
+    uses the month of the advisory (December 2026) because the breach dates are
+    unknown; it calls the breaches recent, and some may be earlier. It names no
+    AI model. It does not say how much of each attack the framework carried out
+    without human direction, or which other frameworks were actually observed
+    besides ARTEX; CyberStrikeAI and Cairn are given only as examples. Some
+    breaches may overlap with incidents recorded separately. CSA's short notice
+    (AD-2026-021) only announces the advisory and is not cited. A reviewer may
+    wish to raise harm severity if victim details emerge.
