@@ -1,0 +1,161 @@
+id: AID-2026-0303
+slug: dgt-spain-traffic-authority-cyberattack-ai-tool
+title: "An attacker used an offensive AI tool in the cyberattack on Spain's traffic authority, Guardia Civil says"
+date: "2026-12"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: dgt
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  A December 2026 cyberattack disrupted online services and vehicle
+  registrations at Spain's traffic authority, the DGT. The Guardia Civil
+  arrested a suspect in Barcelona and says there are indications of an
+  offensive AI tool that could automate several phases of an attack.
+writeup: |
+  In December 2026 a cyberattack hit Spain's Directorate General of Traffic
+  (DGT), which detected it on December 18 and announced it on December 21
+  [@tnw] [@reuters]. It disrupted the agency's online headquarters, the miDGT
+  app and vehicle registrations [@guardia-civil]. Dealers could not deliver
+  thousands of cars they had already sold because they could not register them
+  [@tnw].
+
+  The Guardia Civil found indications that an offensive artificial
+  intelligence tool was used, one able to automate several phases of a
+  cyberattack and run many operations at once [@guardia-civil]. Police have
+  not named the tool [@tnw].
+
+  On December 29 officers arrested a man in Barcelona [@guardia-civil], a
+  21-year-old Chinese citizen. A court ordered him held without bail on charges
+  of illegal access to computer data and disclosure of secrets [@reuters].
+  Officers found data from the DGT's databases during a search [@tnw].
+claims:
+  - text: Spain's traffic authority said a cyberattack had affected some of its services and warned of temporary disruptions.
+    sources: [aljazeera]
+    quote: "a cyberattack affected some of its services"
+  - text: The DGT detected the attack on December 18.
+    sources: [tnw]
+    quote: "The DGT detected the attack on 18 December"
+  - text: The attack was announced on December 21.
+    sources: [reuters]
+    quote: "Announced on December 21, the attack hit the online portal of the traffic authority"
+  - text: The affected services included the DGT's electronic headquarters and the miDGT app.
+    sources: [guardia-civil]
+    quote: "Entre los servicios afectados se encuentran la sede electrónica y la aplicación miDGT"
+  - text: Vehicle registration procedures were also affected.
+    sources: [guardia-civil]
+    quote: "los procedimientos de matriculación de vehículos"
+  - text: Dealers could not deliver thousands of cars they had already sold because they could not register them.
+    sources: [tnw]
+    quote: "Dealers could not deliver thousands of cars that they had already sold, because they could not register them."
+  - text: The Guardia Civil reported indications that an offensive artificial intelligence tool was used.
+    sources: [guardia-civil]
+    quote: "indicios de utilización de una herramienta de inteligencia artificial ofensiva"
+  - text: The Guardia Civil described the tool as able to automate several phases of a cyberattack and run many operations simultaneously.
+    sources: [guardia-civil]
+    quote: "capaz de automatizar distintas fases de un ciberataque y ejecutar numerosas operaciones de forma simultánea"
+  - text: Police did not name the tool.
+    sources: [tnw]
+    quote: "The police did not name the tool."
+  - text: The Guardia Civil arrested a man in Barcelona on December 29.
+    sources: [guardia-civil]
+    quote: "La detención se ha producido hoy día 29 de diciembre"
+  - text: The arrest was part of an operation called GRIDLOCK.
+    sources: [guardia-civil]
+    quote: "en el marco de la operación GRIDLOCK"
+  - text: The suspect is a 21-year-old Chinese citizen.
+    sources: [reuters, publico]
+    quote: "a 21-year-old male with Chinese citizenship"
+  - text: A Barcelona court ordered the suspect held in pretrial detention without bail.
+    sources: [reuters, publico]
+    quote: "ordered his pretrial detention without bail"
+  - text: He was charged with disclosure of secrets and illegal access to computer data.
+    sources: [reuters]
+    quote: "charged with disclosure of secrets"
+  - text: Officers found data from the DGT's databases during a search.
+    sources: [tnw]
+    quote: "Officers found data from the DGT’s databases during the search"
+  - text: Sources close to the investigation, cited by EFE, say more than a hundred compressed files were extracted from the complaints database.
+    sources: [elplural]
+    quote: "permitió extraer más de un centenar de archivos comprimidos"
+sources:
+  - id: guardia-civil
+    url: https://web.guardiacivil.es/es/destacados/noticias/Detenido-en-Barcelona-el-presunto-autor-del-ciberataque-que-ha-afectado-a-los-servicios-de-la-DGT
+    title: Detenido en Barcelona el presunto autor del ciberataque que ha afectado a los servicios de la DGT
+    publisher: Guardia Civil
+    published: "2026-12-29"
+    kind: primary
+    accessed: "2026-12-30"
+  - id: reuters
+    url: https://www.yahoo.com/news/articles/spain-arrests-man-suspected-ai-112211493.html
+    title: Spain arrests man suspected of AI-powered cyberattack on traffic authority
+    publisher: Reuters (via Yahoo News)
+    published: "2026-12-30"
+    kind: news
+    accessed: "2026-12-30"
+  - id: tnw
+    url: https://thenextweb.com/news/dgt-cyberattack-suspect-barcelona-ai-tool-guardia-civil
+    title: Spain holds suspect over traffic authority hack linked to AI tool
+    publisher: The Next Web
+    published: "2026-12-30"
+    kind: news
+    accessed: "2026-12-30"
+  - id: publico
+    url: https://www.publico.es/sociedad/guardia-civil-detiene-barcelona-presunto-autor-ciberataque-dgt.html
+    title: La Guardia Civil detiene en Barcelona al presunto autor del ciberataque a la DGT
+    publisher: Público (EFE, Europa Press)
+    published: "2026-12-30"
+    kind: news
+    accessed: "2026-12-30"
+  - id: elplural
+    url: https://www.elplural.com/politica/espana/detenido-presunto-hacker-ataco-dgt-utilizo-inteligencia-artificial-bloqueo-miles-tramites_808587102
+    title: "Detenido el presunto hacker que atacó la DGT: utilizó inteligencia artificial y bloqueó miles de trámites"
+    publisher: El Plural
+    published: "2026-12-30"
+    kind: news
+    accessed: "2026-12-30"
+  - id: aljazeera
+    url: https://www.aljazeera.com/news/2026/12/21/spains-traffic-authority-hit-by-cyberattack-services-disrupted
+    title: Spain's traffic authority hit by cyberattack, services disrupted
+    publisher: Al Jazeera
+    published: "2026-12-21"
+    kind: news
+    accessed: "2026-12-30"
+tags: [cyberattack]
+assessment:
+  reach:
+    level: deployed
+    rationale: A real attack on a national government agency's live services.
+  harm:
+    severity: moderate
+    categories: [operational, security, privacy]
+    rationale: Online services and vehicle registrations were disrupted, and police found DGT database data during a search. The number of people affected is not sourced.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No sourced figures for losses or remediation costs.
+  criminality:
+    likelihood: charged
+    offenses: [illegal access to computer data, disclosure of secrets]
+    jurisdiction: Spain
+    rationale: Reuters reports charges of illegal access to computer data and disclosure of secrets, and a court ordered pretrial detention. No conviction.
+record:
+  created: "2026-12-30"
+  updated: "2026-12-30"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI role rests on police "indications"; the tool and model are not named
+    and no source read gives technical detail on what the AI did. The Guardia
+    Civil page shows a date stamp of 30/12/27, apparently a typo; its text says
+    the arrest was on 29 December. The EFE account of more than a hundred files
+    was read only through El Plural, which also reports that those sources place
+    the extraction on 6 December through a chats.dgt.es vulnerability; no DGT
+    confirmation was found. Possible links to attacks on Renfe, Aena and the tax
+    agency are unproven and omitted. "Charged" follows Reuters' wording for a
+    case at an early stage. Sources were read through WebFetch, which returned
+    summaries and short excerpts, not full text; a reviewer should re-check
+    quotes and paraphrased facts against the pages.

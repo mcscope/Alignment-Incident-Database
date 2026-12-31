@@ -1,0 +1,143 @@
+id: AID-2026-0310
+slug: ivanti-cloud-itsm-ai-tooling-artex-intrusion
+title: "An attacker used AI tooling including ARTEX to breach Ivanti's cloud helpdesk platform, Ivanti and Microsoft say"
+date: "2026-12-17"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: ivanti
+    role: affected
+  - id: microsoft
+    role: researcher
+behaviors: [unauthorized-access]
+summary: >
+  In December 2026 an automated attack using AI tooling, including ARTEX, hit
+  Ivanti's cloud IT service management platform, where a database of customer
+  credentials was accessed. Ivanti suspended its ITSM cloud environments, and
+  an actor Microsoft tracks as Storm-3429 got into customers' Microsoft tenants.
+writeup: |
+  Ivanti spotted suspicious activity in one of its cloud IT service management
+  (ITSM) environments on December 17, 2026 [@tnw]. A database holding
+  credentials that customers had shared with the platform was accessed
+  [@microsoft]. Ivanti attributed the intrusion to "an automated attack
+  originating from AI tooling, including at least ARTEX" [@helpnetsecurity].
+
+  Microsoft, which tracks the actor as Storm-3429, assesses that it used an
+  agentic offensive framework to automate the activity. The actor signed in to
+  customers' Entra ID tenants as their Ivanti integrations, mapped the tenants
+  through Microsoft Graph and searched mailboxes. In some tenants it obtained
+  Azure storage account keys [@microsoft].
+
+  Ivanti suspended its ITSM cloud environments on December 21 and told
+  customers to treat the credentials they had shared as compromised
+  [@helpnetsecurity].
+claims:
+  - text: Ivanti first spotted suspicious activity in one cloud environment on December 17.
+    sources: [tnw, helpnetsecurity]
+    quote: "Ivanti first spotted suspicious activity in one cloud environment on 17 December."
+  - text: A database storing credentials that customers shared with Ivanti ITSM was accessed.
+    sources: [microsoft]
+    quote: "a database storing credentials that customers shared with Ivanti IT Service Management (ITSM) was accessed"
+  - text: Ivanti attributed the attack to automated AI tooling including at least ARTEX.
+    sources: [helpnetsecurity, tnw]
+    quote: "an automated attack originating from AI tooling, including at least ARTEX"
+  - text: Microsoft tracks the actor as Storm-3429 and assesses that it used an agentic offensive framework to automate the activity.
+    sources: [microsoft]
+    quote: "we assess that the actor used an agentic offensive framework (AOF) to automate it."
+  - text: The first successful service principal sign-in Microsoft observed in an affected tenant was on December 18 at 08:13 UTC, to an Ivanti Entra ID connector application.
+    sources: [microsoft]
+    quote: "at 08:13 UTC"
+  - text: A broader sign-in wave began on December 19 at 22:16 UTC and ran for about seven and a half hours.
+    sources: [microsoft]
+    quote: "A broader sign-in wave began on December 19 at 22:16 UTC and ran for about seven and a half hours."
+  - text: The sign-in wave came from a pool of 23 IP addresses.
+    sources: [microsoft]
+    quote: "It came from a pool of 23 IP addresses"
+  - text: The actor signed in to Microsoft Entra ID as organizations' Ivanti integrations using their client secrets.
+    sources: [microsoft]
+    quote: "by using their client secrets"
+  - text: The actor ran reconnaissance through Microsoft Graph with each application's access.
+    sources: [microsoft]
+    quote: "The actor used each application’s access to run reconnaissance through Microsoft Graph"
+  - text: The actor searched Microsoft 365 mailboxes through the compromised applications.
+    sources: [microsoft]
+    quote: "used the compromised applications to search Microsoft 365 mailboxes through Microsoft Graph"
+  - text: The actor retrieved message contents, including full message bodies.
+    sources: [microsoft]
+    quote: "retrieved the message contents, including the full message body"
+  - text: In some tenants the actor's requests returned Azure storage account access keys.
+    sources: [microsoft]
+    quote: "Its requests returned storage account access keys"
+  - text: Ivanti suspended its ITSM cloud environments on December 21.
+    sources: [helpnetsecurity]
+    quote: "On December 21, the company announced that it had suspended its ITSM cloud environments."
+  - text: Ivanti told customers to treat the credentials they had shared as compromised.
+    sources: [helpnetsecurity]
+    quote: "consider the credentials they had shared compromised"
+  - text: Ivanti had seen ticket data compromised for only one customer.
+    sources: [tnw]
+    quote: "Ivanti has seen ticket data compromised for only one customer."
+sources:
+  - id: microsoft
+    url: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+    title: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access
+    publisher: Microsoft
+    published: "2026-12-22"
+    kind: primary
+    accessed: "2026-12-30"
+  - id: helpnetsecurity
+    url: https://www.helpnetsecurity.com/2026/12/23/ivanti-cloud-itsm-ai-attack-stolen-credentials/
+    title: AI-driven attack forces Ivanti to shut down its cloud ITSM platform
+    publisher: Help Net Security
+    published: "2026-12-23"
+    kind: news
+    accessed: "2026-12-30"
+  - id: tnw
+    url: https://thenextweb.com/news/ivanti-itsm-cloud-offline-ai-attack-response-firms
+    title: Ivanti pulls its helpdesk cloud offline after an AI-driven ARTEX attack
+    publisher: TNW
+    published: "2026-12-22"
+    kind: news
+    accessed: "2026-12-30"
+measurements:
+  - id: storm-3429-sign-in-wave
+    label: Storm-3429 sign-in wave
+    unit: count
+    source: microsoft
+    values:
+      - { label: IP addresses in the sign-in pool, value: 23 }
+related: [AID-2026-0068, AID-2026-0123, AID-2026-0141]
+tags: [threat-intel, cyberattack, agentic]
+assessment:
+  reach:
+    level: deployed
+    rationale: A real intrusion affecting a commercial cloud service and customers' tenants.
+  harm:
+    severity: moderate
+    categories: [security, privacy, operational]
+    rationale: A customer credential database was accessed, the actor entered customer tenants and read mail, and Ivanti suspended its ITSM cloud service.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No sourced figures for losses or remediation costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, credential theft]
+    rationale: Unauthorized access to a vendor database and customer tenants is computer intrusion. No arrests or charges are sourced.
+record:
+  created: "2026-12-30"
+  updated: "2026-12-30"
+  created_by: agent
+  review_status: draft
+  notes: >
+    Ivanti's own advisory did not load in the earlier research pass; its ARTEX
+    statement is cited through Help Net Security and TNW. Microsoft's post
+    mentions ARTEX only in related material and does not itself tie Storm-3429
+    to ARTEX. Microsoft says the actor held valid client secrets before the
+    campaign, but the excerpts retrieved do not state that those secrets came
+    from the accessed Ivanti database. No AI model is named. Sources were read
+    through WebFetch, which returned summaries and short excerpts, not full
+    text; a reviewer should re-check quotes and paraphrased facts against the
+    pages.

@@ -1,0 +1,142 @@
+id: AID-2026-0306
+slug: secflow-ai-workers-intrusions-china-government-education
+title: "An operator's AI workers helped run intrusions on government and education systems, Hunt.io finds"
+date: "2026-05"
+status: reported
+actor: human-misuse
+models: [claude, deepseek-v4-pro, unknown]
+organizations:
+  - id: hunt-io
+    role: reporter
+  - id: anthropic
+    role: developer
+  - id: deepseek
+    role: developer
+  - id: alibaba
+    role: developer
+behaviors: [unauthorized-access]
+summary: >
+  A Chinese-speaking operator used a framework called SecFlow to organize Claude,
+  Qwen and DeepSeek workers for intrusions, Hunt.io found. The deepest one took
+  account records from government systems in Beijing's Fengtai District.
+writeup: |
+  A Chinese-speaking operator used an AI orchestration framework called SecFlow
+  to split reconnaissance, exploitation, collection and reporting among
+  specialist workers, which could switch between Claude, Qwen and DeepSeek
+  profiles. Hunt.io found five exposed directories from the operation, captured
+  between May 15 and August 4, 2026 [@hunt-io].
+
+  The deepest confirmed intrusion was into Fengtai District government systems in
+  Beijing. The operator obtained 822 office-automation account records, divided
+  an LSASS memory dump into 37 blocks, and added a new active account with
+  elevated privileges. The operator also got into the data of a Chinese education
+  AI platform and the database of a university campus-card system [@hunt-io].
+
+  The AI organized the work, while exploitation still depended on conventional
+  scripts and public proof-of-concept code [@hunt-io]. The models did not break
+  into systems on their own [@security-affairs].
+claims:
+  - text: SecFlow, the operator's AI orchestration framework, split reconnaissance, exploitation, collection and reporting among specialist workers.
+    sources: [hunt-io]
+    quote: "SecFlow split reconnaissance, exploitation, collection, and reporting among specialist workers."
+  - text: The workers could switch between Claude, Qwen and DeepSeek profiles.
+    sources: [hunt-io, security-affairs]
+    quote: "The runtime could switch between Claude, Qwen, and DeepSeek profiles without changing the task interface."
+  - text: One of the model profiles was deepseek-v4-pro.
+    sources: [hunt-io]
+    quote: "deepseek-v4-pro"
+  - text: Private Claude- and DeepSeek-compatible endpoints under niestools.com were configured alongside official provider routes.
+    sources: [hunt-io]
+    quote: "Private Claude and DeepSeek-compatible endpoints under niestools.com sat beside official provider routes."
+  - text: Hunt.io describes the operator as Chinese-speaking and found five open directories belonging to one campaign.
+    sources: [hunt-io]
+    quote: "Five open directories, one campaign"
+  - text: The directory captures are dated from May 15 to August 4, 2026.
+    sources: [hunt-io]
+    quote: "2026-05-15"
+  - text: Two retained result sets from the Fengtai District office-automation system contained 822 account records.
+    sources: [hunt-io]
+    quote: "producing a total of 822 OA account records."
+  - text: The office-automation inventory contained 949 attachments totaling about 1.28 GB.
+    sources: [hunt-io]
+    quote: "949 attachments totaling approximately 1.28 GB."
+  - text: The operator divided an LSASS dump into 37 blocks.
+    sources: [hunt-io]
+    quote: "The operator divided the LSASS dump into 37 blocks,"
+  - text: The operator inserted and verified a new active office-automation account with elevated application privileges.
+    sources: [hunt-io]
+    quote: "inserted and verified a new active OA account with elevated application privileges."
+  - text: The operator targeted a Chinese education AI platform's exposed systems, where unauthenticated access to a management backend exposed data.
+    sources: [hunt-io, security-affairs]
+    quote: "targeted a Chinese education AI platform's exposed systems"
+  - text: The operator obtained root database access to a university campus-card system.
+    sources: [hunt-io]
+    quote: "root database plus Grafana admin access to a university campus-card environment"
+  - text: Targets also included Taiwan's Kuomintang Party archives and Indonesia's Ministry of Foreign Affairs; no compromise of either is reported.
+    sources: [security-affairs, hunt-io]
+    quote: "Taiwan's Kuomintang Party archives"
+  - text: The AI organized the work, and exploitation still depended on conventional scripts and public proof-of-concept code.
+    sources: [hunt-io]
+    quote: "The exploitation itself still depended on conventional scripts, public proof-of-concept code,"
+  - text: The AI models did not break into systems on their own.
+    sources: [security-affairs]
+    quote: "The AI models did not break into systems on their own."
+sources:
+  - id: hunt-io
+    url: https://hunt.io/blog/chinese-operator-secflow-claude-qwen-deepseek-asia
+    title: Chinese-Speaking Operator Uses AI Agents to Target Government and Education Systems Across Asia
+    publisher: Hunt.io
+    published: "2026-09-03"
+    kind: primary
+    accessed: "2026-12-30"
+  - id: security-affairs
+    url: https://securityaffairs.com/198417/ai/chinese-hackers-use-ai-agents-in-multi-country-cyber-campaign.html
+    title: Chinese Hackers Use AI Agents in Multi-Country Cyber Campaign
+    publisher: Security Affairs
+    published: "2026-09-04"
+    kind: news
+    accessed: "2026-12-30"
+measurements:
+  - id: fengtai-records
+    label: Items in the Fengtai District office-automation intrusion
+    unit: count
+    source: hunt-io
+    values:
+      - { label: Account records, value: 822 }
+      - { label: Attachments in inventory, value: 949 }
+related: [AID-2026-0069]
+tags: [threat-intel, cyberattack, agentic]
+assessment:
+  reach:
+    level: deployed
+    rationale: Hunt.io reports confirmed compromises of operating government and education systems.
+  harm:
+    severity: moderate
+    categories: [security, privacy]
+    rationale: Accounts, records and databases at real organizations were accessed. No downstream fraud or damage is reported.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No sourced figures for losses or remediation costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    jurisdiction: China
+    rationale: Breaking into government and university systems and collecting their data is criminal. No charges are sourced.
+record:
+  created: "2026-12-30"
+  updated: "2026-12-30"
+  created_by: agent
+  review_status: draft
+  notes: >
+    Single primary investigation (Hunt.io), covered by Security Affairs. Hunt.io
+    does not cleanly separate agent actions from operator actions, so how central
+    the AI was should be checked by a reviewer. The date is the earliest
+    directory capture; actual start and end of activity are not stated. The
+    Hunt.io page shows "Sep 3, 2026" in the body and Dec 30, 2026 in its
+    metadata; 2026-09-03 is used because Security Affairs covered it on
+    2026-09-04. Claude and Qwen versions are not named (Qwen is listed as
+    unknown). The attachment figure is an inventory count, not a confirmed count
+    of files taken. Quotes were obtained through a summarizing fetch tool that
+    would not return full page text, so a reviewer should check them.

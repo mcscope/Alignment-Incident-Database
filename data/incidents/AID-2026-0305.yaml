@@ -1,0 +1,141 @@
+id: AID-2026-0305
+slug: cairn-deepseek-agent-attacks-taiwan-southeast-asia
+title: "An operator's AI agent attacked government and chip-industry systems in Asia, Zscaler finds"
+date: "2026-09"
+status: reported
+actor: human-misuse
+models: [deepseek-flash-cyber]
+organizations:
+  - id: zscaler
+    role: reporter
+  - id: deepseek
+    role: developer
+  - id: microsoft
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  From September to November 2026, a Chinese-speaking operator used the Cairn
+  agent framework with DeepSeek-Flash-Cyber to target more than 50
+  organizations, mainly in Taiwan and Southeast Asia, Zscaler found. The attacks
+  ran code on government and semiconductor systems and stole government data.
+writeup: |
+  Between September and November 2026, an operator used Cairn, an open-source
+  offensive agent framework, to target more than 50 organizations, primarily in
+  Taiwan and Southeast Asia. Cairn ran Claude Code as its harness, with the
+  DeepSeek-Flash-Cyber model accessed through DeepSeek's API. Zscaler ThreatLabz,
+  which found the campaign, attributes it with high confidence to a
+  Chinese-speaking actor [@zscaler].
+
+  The campaign achieved remote code execution on a Southeast Asian Ministry of
+  Home Affairs system and on a semiconductor manufacturer. It also stole data
+  from an East Asian government's personnel management system and from an
+  immigration department's application system [@zscaler].
+
+  The campaign also used a zero-day in Microsoft's Power BI Report Server that
+  leaked the server's ASP.NET machine key. Zscaler credits the discovery to the
+  threat actor in one section and to the framework in its conclusion, and the
+  attacker already held administrative credentials obtained another way
+  [@zscaler; @venturebeat]. Microsoft has not confirmed the flaw [@venturebeat].
+claims:
+  - text: Zscaler ThreatLabz identified the campaign in November 2026; it was active between September and November 2026.
+    sources: [zscaler]
+    quote: "The campaign was active between September and November 2026"
+  - text: The operator targeted more than 50 organizations, primarily in Taiwan and Southeast Asia.
+    sources: [zscaler]
+    quote: "target more than 50 organizations, primarily in Taiwan and Southeast Asia"
+  - text: Cairn, an agentic offensive framework, was configured to use Claude Code as its harness.
+    sources: [zscaler]
+    quote: "Cairn was configured to use Claude Code as a harness."
+  - text: The model was DeepSeek-Flash-Cyber, accessed through the official DeepSeek API.
+    sources: [zscaler, venturebeat]
+    quote: "through the official DeepSeek API"
+  - text: Zscaler says DeepSeek-Flash-Cyber was not publicly available when it wrote.
+    sources: [zscaler]
+    quote: "which is not publicly available at the time of writing"
+  - text: Zscaler attributes the campaign with high confidence to a Chinese-speaking threat actor, with technique overlaps with UNC5174, without attributing it to a known intrusion set.
+    sources: [zscaler]
+    quote: "ThreatLabz attributes this campaign with high confidence to a Chinese-speaking threat actor"
+  - text: The campaign achieved remote code execution on a Ministry of Home Affairs system in Southeast Asia.
+    sources: [zscaler]
+    quote: "RCE on a Ministry of Home Affairs system in Southeast Asia"
+  - text: The campaign achieved remote code execution on a semiconductor manufacturer.
+    sources: [zscaler]
+    quote: "RCE on a semiconductor manufacturer"
+  - text: The attacker stole data from a government personnel management system in East Asia.
+    sources: [zscaler]
+    quote: "Data theft from a government personnel management system in East Asia"
+  - text: The attacker stole data from an immigration department's application management system.
+    sources: [zscaler]
+    quote: "Data theft from an immigration department’s application management system"
+  - text: In its Power BI section, Zscaler says the threat actor discovered a zero-day vulnerability in Power BI Report Server that leaked the ASP.NET machine key.
+    sources: [zscaler]
+    quote: "the threat actor discovered a zero-day vulnerability in the Power BI report server"
+  - text: In its conclusion, Zscaler says the framework itself was able to discover and exploit a zero-day vulnerability.
+    sources: [zscaler]
+    quote: "The framework was even able to discover and exploit a zero-day vulnerability"
+  - text: The attacker was observed using administrative credentials obtained through other means.
+    sources: [zscaler]
+    quote: "using administrative credentials obtained through other means."
+  - text: Microsoft did not confirm the vulnerability or identify affected versions of Power BI Report Server.
+    sources: [venturebeat]
+    quote: "did not confirm the vulnerability or identify affected versions"
+  - text: The operator gave the agent a goal of earning 200,000 USDT.
+    sources: [zscaler]
+    quote: "a goal to the agent of earning 200,000 USDT"
+  - text: DeepSeek did not respond to VentureBeat's request for comment.
+    sources: [venturebeat]
+    quote: "DeepSeek did not respond to VentureBeat's request for comment"
+sources:
+  - id: zscaler
+    url: https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+    title: China-Nexus Threat Actor Weaponizes Cairn in Large-Scale AI-Assisted Attack
+    publisher: Zscaler ThreatLabz
+    published: "2026-12-09"
+    kind: primary
+    accessed: "2026-12-30"
+  - id: venturebeat
+    url: https://venturebeat.com/security/an-ai-agent-exploited-a-power-bi-report-server-zero-day-zscaler-says-and-microsoft-hasnt-confirmed-a-fix
+    title: "An AI agent exploited a Power BI Report Server zero-day, Zscaler says — and Microsoft hasn't confirmed a fix"
+    publisher: VentureBeat
+    published: "2026-12-11"
+    kind: news
+    accessed: "2026-12-30"
+measurements:
+  - id: organizations-targeted
+    label: Organizations targeted
+    unit: count
+    unit_label: organizations
+    source: zscaler
+    values:
+      - { label: Organizations, value: 50, qualifier: ">" }
+tags: [threat-intel, cyberattack, agentic]
+assessment:
+  reach:
+    level: deployed
+    rationale: Zscaler reports intrusions into operating government and company systems.
+  harm:
+    severity: moderate
+    categories: [security, privacy]
+    rationale: Systems were compromised and government data stolen. No source states how much data was taken or any downstream damage, so severity is held at moderate.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No sourced losses. The 200,000 USDT figure is a goal given to the agent, not money taken.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    rationale: Intrusion into government and company systems and theft of data are crimes. No arrests or charges are sourced.
+record:
+  created: "2026-12-30"
+  updated: "2026-12-30"
+  created_by: agent
+  review_status: draft
+  notes: >
+    Single vendor report (Zscaler); VentureBeat relays it. Microsoft has not
+    confirmed the zero-day. The sources do not cleanly separate what the agent
+    did from what the operator did, including whether the agent found the
+    zero-day without direction. Claude Code was only the harness, so no Claude
+    model or Anthropic is listed. The writer's quotes came through a summarizing
+    fetch tool; the editor re-checked each one against the Zscaler and
+    VentureBeat pages on 2026-12-31 (still via WebFetch, not raw text). Other Cairn records involve other operators and are not linked.
