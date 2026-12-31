@@ -1,0 +1,120 @@
+id: AID-2026-0314
+slug: hellofresh-ai-customer-data-access
+title: "Attackers used AI to access HelloFresh customer data across its brands, HelloFresh says"
+date: "2026-12"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: hellofresh
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  Unauthorized actors used artificial intelligence to access some customer
+  information across HelloFresh Group's brands, the company says. Full payment
+  information and passwords were not exposed, and HelloFresh says it is
+  notifying affected customers.
+writeup: |
+  Unauthorized actors used artificial intelligence to access some customer
+  information across HelloFresh Group's brands, according to the company
+  [@cp]. HelloFresh became aware of the incident on December 21, 2026
+  [@cp] [@lds].
+
+  The information may include names, mailing and billing addresses, email
+  addresses, phone numbers and order information. Full payment information and
+  passwords were not exposed, and business operations remain unaffected [@cp].
+
+  HelloFresh took steps to secure its systems, strengthened its security, began
+  an investigation and says it is notifying affected customers [@cp]. It has not
+  said how many customers were affected or how the attackers first got in
+  [@lds].
+claims:
+  - text: HelloFresh Group says unauthorized actors used artificial intelligence to access some customer information across its brands.
+    sources: [cp]
+    quote: "unauthorized actors used artificial intelligence to gain access to some customer information across its brands."
+  - text: HelloFresh's statement of 24 December 2026 said the actors used AI-powered methods.
+    sources: [lds]
+    quote: "The HelloFresh Group said on 24 December 2026 that unauthorized actors used AI powered methods"
+  - text: HelloFresh says it discovered the breach on Monday and immediately took steps to secure its systems.
+    sources: [cp]
+    quote: "It says it discovered the breach on Monday and immediately took steps to secure its systems."
+  - text: According to reports of the customer email, HelloFresh became aware of the incident on 21 December.
+    sources: [lds]
+    quote: "The same reports say the company became aware of the incident on 21 December."
+  - text: The information may include names, mailing and billing addresses, email addresses, phone numbers and order information.
+    sources: [cp]
+    quote: "the information may include names, mailing and billing addresses, email addresses, phone numbers and order information."
+  - text: Full payment information and passwords were not exposed.
+    sources: [cp]
+    quote: "full payment information and passwords were not exposed."
+  - text: HelloFresh's business operations remain unaffected.
+    sources: [cp]
+    quote: "its business operations remain unaffected."
+  - text: HelloFresh launched an investigation.
+    sources: [cp]
+    quote: "launched an investigation that is ongoing."
+  - text: HelloFresh has taken additional security measures.
+    sources: [cp]
+    quote: "has taken additional measures to strengthen its security."
+  - text: HelloFresh says it is notifying affected customers directly.
+    sources: [cp]
+    quote: "HelloFresh says it is notifying affected customers directly."
+  - text: HelloFresh's statement does not say how many customers were affected.
+    sources: [lds]
+    quote: "The company's statement does not say how many customers were affected."
+  - text: HelloFresh has not explained how the attackers first gained access, named a threat actor or said whether data was copied.
+    sources: [lds]
+    quote: "It does not explain how the attackers first gained access, name a threat actor, or say whether data was copied."
+sources:
+  - id: cp
+    url: https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/25/hellofresh-says-hackers-used-ai-to-access-customer-data-across-its-brands/
+    title: HelloFresh says hackers used AI to access customer data across its brands
+    publisher: BNN Bloomberg (The Canadian Press)
+    published: "2026-12-25"
+    kind: news
+    accessed: "2026-12-31"
+  - id: lds
+    url: https://letsdatascience.com/news/hellofresh-confirms-attackers-used-ai-powered-methods-to-acc-9bcc770d
+    title: HelloFresh confirms attackers used AI-powered methods to access customer data
+    publisher: Let's Data Science
+    published: "2026-12-27"
+    kind: news
+    accessed: "2026-12-31"
+related: [AID-2026-0216]
+tags: [cyberattack]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: A real intrusion that reached customer information held by the company.
+  harm:
+    severity: moderate
+    categories: [privacy, security]
+    rationale: Some customer information, which may include contact and order details, was accessed across the company's brands. Full payment information and passwords were not exposed. The number of affected customers is undisclosed, so the severity is uncertain.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No figures in the sources.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access]
+    rationale: Unauthorized access to customer information is a computer crime regardless of the role of AI. The sources report no arrests or charges.
+record:
+  created: "2026-12-31"
+  updated: "2026-12-31"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI role rests entirely on HelloFresh's brief statement; no model, tool
+    or method is described, hence status reported and models unknown.
+    HelloFresh's own statement was not read; it is relayed by The Canadian Press
+    and Let's Data Science. The 21 December awareness date rests on The Canadian
+    Press ("Monday") and on Let's Data Science's secondhand account of the
+    customer email. `date` is the month of discovery; when access occurred is
+    undisclosed. Let's Data Science describes its news as "compiled from
+    multiple public sources with editorial oversight" and may be partly
+    automated; it is used only for the 24 December statement wording, the
+    awareness date and what the statement omits. The editor re-checked every
+    quote against the pages with WebFetch (raw downloads were unavailable in
+    this run).

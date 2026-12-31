@@ -24,12 +24,15 @@ writeup: |
 
   The Guardia Civil found indications that an offensive artificial
   intelligence tool was used, one able to automate several phases of a
-  cyberattack and run many operations at once [@guardia-civil]. Police have
-  not named the tool [@tnw].
+  cyberattack and run many operations at once [@guardia-civil]. Investigators
+  say its automation would have allowed thousands of actions to be sustained
+  against the DGT's systems [@infobae]. Police have not named the tool [@tnw].
 
   On December 29 officers arrested a man in Barcelona [@guardia-civil], a
   21-year-old Chinese citizen. A court ordered him held without bail on charges
-  of illegal access to computer data and disclosure of secrets [@reuters].
+  of illegal access to computer data and disclosure of secrets [@reuters]. The
+  order came from the duty court in Barcelona on December 30; the suspect, a
+  computing student, had no police record [@telecinco] [@infobae-efe].
   Officers found data from the DGT's databases during a search [@tnw].
 claims:
   - text: Spain's traffic authority said a cyberattack had affected some of its services and warned of temporary disruptions.
@@ -80,6 +83,33 @@ claims:
   - text: Sources close to the investigation, cited by EFE, say more than a hundred compressed files were extracted from the complaints database.
     sources: [elplural]
     quote: "permitió extraer más de un centenar de archivos comprimidos"
+  - text: The duty court, plaza 3 of the Barcelona Tribunal de Instancia, ordered the detention.
+    sources: [telecinco]
+    quote: "La plaza 3 del Tribunal de Instancia de Barcelona, en funciones de guardia, ha acordado esta medida"
+  - text: The court ordered provisional, communicated detention without bail.
+    sources: [infobae-efe]
+    quote: "la prisión provisional, comunicada y sin fianza del joven"
+  - text: The court's decision was reported by the High Court of Justice of Catalonia (TSJC).
+    sources: [infobae-efe]
+    quote: "según informa el Tribunal Superior de Justicia de Cataluña (TSJC)."
+  - text: The suspect is accused of disclosure of secrets and illegal access to computer data.
+    sources: [infobae-efe]
+    quote: "acusado de los delitos de revelación de secretos y acceso ilegal a datos informáticos"
+  - text: The suspect was a student in computing-related subjects.
+    sources: [telecinco]
+    quote: "estudiante de estudios relacionados con la informática"
+  - text: The suspect had no police record.
+    sources: [telecinco]
+    quote: "El sospechoso no tenía antecedentes policiales"
+  - text: Investigators identified indications that the AI technology may have been used against the DGT's systems.
+    sources: [telecinco]
+    quote: "Los investigadores han identificado indicios de que esta tecnología pudo emplearse"
+  - text: The National Cryptologic Centre (CCN) collaborated in the investigation.
+    sources: [telecinco]
+    quote: "La investigación ha contado con la colaboración del Centro Criptológico Nacional"
+  - text: According to investigators, the tool's automation would have allowed thousands of actions to be sustained against DGT systems.
+    sources: [infobae]
+    quote: "Según los investigadores, esa automatización habría permitido mantener miles de acciones contra los sistemas de la DGT"
 sources:
   - id: guardia-civil
     url: https://web.guardiacivil.es/es/destacados/noticias/Detenido-en-Barcelona-el-presunto-autor-del-ciberataque-que-ha-afectado-a-los-servicios-de-la-DGT
@@ -123,6 +153,27 @@ sources:
     published: "2026-12-21"
     kind: news
     accessed: "2026-12-30"
+  - id: telecinco
+    url: https://www.telecinco.es/noticias/sucesos/20261230/presunto-hacker-chino-detenido-ciberataque-dgt-ingresa-prision-provisional_18_021077958.html
+    title: El presunto hacker chino de 21 años detenido por el ciberataque a la DGT ingresa en prisión provisional
+    publisher: Telecinco
+    published: "2026-12-30"
+    kind: news
+    accessed: "2026-12-31"
+  - id: infobae-efe
+    url: https://www.infobae.com/espana/agencias/2026/12/30/prision-sin-fianza-para-el-detenido-en-barcelona-por-el-ciberataque-a-la-dgt/
+    title: Prisión sin fianza para el detenido en Barcelona por el ciberataque a la DGT
+    publisher: Infobae (EFE)
+    published: "2026-12-30"
+    kind: news
+    accessed: "2026-12-31"
+  - id: infobae
+    url: https://www.infobae.com/espana/2026/12/30/el-hacker-chino-detenido-en-barcelona-por-colapsar-la-dgt-uso-una-ia-para-lanzar-miles-de-ataques-e-investigan-si-esta-implicado-en-otros-casos-recientes/
+    title: "El hacker chino detenido en Barcelona por colapsar la DGT: usó una IA para lanzar miles de ataques e investigan si está implicado en otros casos recientes"
+    publisher: Infobae
+    published: "2026-12-30"
+    kind: news
+    accessed: "2026-12-31"
 tags: [cyberattack]
 assessment:
   reach:
@@ -144,7 +195,7 @@ assessment:
     rationale: Reuters reports charges of illegal access to computer data and disclosure of secrets, and a court ordered pretrial detention. No conviction.
 record:
   created: "2026-12-30"
-  updated: "2026-12-30"
+  updated: "2026-12-31"
   created_by: agent
   review_status: draft
   notes: >
@@ -158,4 +209,9 @@ record:
     agency are unproven and omitted. "Charged" follows Reuters' wording for a
     case at an early stage. Sources were read through WebFetch, which returned
     summaries and short excerpts, not full text; a reviewer should re-check
-    quotes and paraphrased facts against the pages.
+    quotes and paraphrased facts against the pages. Update of 2026-12-31 added
+    Telecinco and two Infobae reports on the court order and the AI role. The AI
+    use remains hedged ("may have been used", "would have allowed"). Telecinco's
+    statement that there is no conclusive evidence concerns attributing other
+    attacks to the suspect, not the use of AI against the DGT, so it is not
+    presented as a caveat on the AI role.

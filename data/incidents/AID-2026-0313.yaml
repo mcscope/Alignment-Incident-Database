@@ -1,0 +1,147 @@
+id: AID-2026-0313
+slug: wyoming-ai-assisted-attacks-state-of-emergency
+title: "AI-assisted attackers took personal data from Wyoming state systems, Wyoming's CIO says"
+date: "2026-12-20"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: wyoming-state-government
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  Attackers hit Wyoming state web servers and applications on December 20 and
+  25, 2026, and some personal information was taken. Wyoming's chief information
+  officer says the attacks were assisted by AI, and the governor declared a state
+  of emergency.
+writeup: |
+  Attackers exploited web server and application vulnerabilities in Wyoming state
+  systems on December 20 and 25, 2026 [@cowboystate], and attempted to steal
+  machine keys used for encryption [@wpm]. Jeff Clines, chief information officer
+  at the Department of Enterprise Technology Services, said both attacks were
+  assisted by AI, as indicated by their sophistication and speed
+  [@wpm] [@therecord].
+
+  Some personal information was taken, affecting members of the public and state
+  employees. The breach was primarily linked to the December 25 attack, which
+  Governor Mark Gordon said was shut down right away [@wpm]. Officials had not
+  seen ransomware, and the unemployment insurance, payroll and retirement systems
+  kept working or were not affected [@wpm] [@therecord].
+
+  Gordon declared a state of emergency on December 28, and five National Guard
+  members joined the investigation and response [@wpm]. Affected applications are
+  being rebuilt on clean servers with security reviews and credential
+  replacements. The state's technology department describes the activity as part
+  of a sustained nationwide campaign targeting state web applications [@ets].
+claims:
+  - text: Governor Mark Gordon declared a state of emergency on Monday, December 28, 2026, following a series of cyberattacks.
+    sources: [wpm]
+    quote: "Gov. Mark Gordon declared a state of emergency Monday following a series of cyberattacks"
+  - text: The state was hit on December 20 and 25 by attacks exploiting web servers and application vulnerabilities.
+    sources: [cowboystate]
+    quote: "The state was hit again Dec. 20 and 25, both exploiting web servers and application vulnerabilities."
+  - text: The attackers attempted to steal machine keys used for encryption.
+    sources: [wpm]
+    quote: "attempted to steal machine keys used for encryption"
+  - text: Clines is chief information officer at the Wyoming Department of Enterprise Technology Services.
+    sources: [wpm]
+    quote: "chief information officer at the Wyoming Department of Enterprise Technology Services (ETS)"
+  - text: Clines said the December 20 and 25 attacks were assisted by artificial intelligence.
+    sources: [wpm]
+    quote: "Clines said the Dec. 20 and 25 attacks were assisted by artificial intelligence"
+  - text: The assessment of AI assistance rested on the attacks' sophistication and speed.
+    sources: [wpm]
+    quote: "as indicated by their sophistication and speed"
+  - text: Clines said the two most recent attacks were very sophisticated and assisted by AI.
+    sources: [therecord]
+    quote: "The two most recent attacks were “very sophisticated” and assisted by AI, Clines said."
+  - text: Some personal information was taken during the cyberattacks on state web servers.
+    sources: [wpm]
+    quote: "Some personal information was taken during the wave of recent cyberattacks on state web servers"
+  - text: Members of the public and state employees were affected.
+    sources: [wpm]
+    quote: "Members of the public and state employees were affected"
+  - text: The breach was primarily linked to a December 25 attack at 2 a.m., which the governor said was shut down right away.
+    sources: [wpm]
+    quote: "the breach was primarily linked to a Dec. 25 attack at 2 a.m, which the governor said was shut down right away."
+  - text: Officials said they had not seen ransomware deployed as part of the attacks.
+    sources: [wpm]
+    quote: "They said they had not seen ransomware deployed as part of the attacks."
+  - text: Wyoming's unemployment insurance portal was not affected.
+    sources: [therecord]
+    quote: "Wyoming's unemployment insurance portal has not been impacted."
+  - text: Gordon said payroll and retirement systems were working and uninterrupted.
+    sources: [wpm]
+    quote: "critical systems, like payroll and retirement, are working and uninterrupted."
+  - text: Five National Guard members were assisting with the investigation and response.
+    sources: [wpm]
+    quote: "five National Guard members are now assisting with the investigation and response"
+  - text: Affected applications are being rebuilt on clean servers with security reviews and credential replacements.
+    sources: [ets]
+    quote: "they are being rebuilt on clean servers with full security reviews and credential replacements"
+  - text: The Department of Enterprise Technology Services says investigations indicate the activity is part of a sustained nationwide campaign targeting state web applications.
+    sources: [ets]
+    quote: "Investigations indicate this activity is part of a sustained nationwide campaign targeting state web applications."
+sources:
+  - id: wpm
+    url: https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks
+    title: Gordon declares state of emergency over cyberattacks
+    publisher: Wyoming Public Media
+    published: "2026-12-28"
+    kind: news
+    accessed: "2026-12-31"
+  - id: therecord
+    url: https://therecord.media/wyoming-state-government-cyberattacks
+    title: Wyoming state government cyberattacks
+    publisher: The Record
+    published: "2026-12-29"
+    kind: news
+    accessed: "2026-12-31"
+  - id: cowboystate
+    url: https://cowboystatedaily.com/2026/12/28/wyoming-declares-state-of-emergency-over-cyberattacks-puts-national-guard-on-call/
+    title: Wyoming Governor Declares Cyberattack Emergency, Puts National Guard On Call
+    publisher: Cowboy State Daily
+    published: "2026-12-28"
+    kind: news
+    accessed: "2026-12-31"
+  - id: ets
+    url: https://ets.wyo.gov/cybersecurity/2026-cyber-incident-update
+    title: 2026 cyber incident update
+    publisher: Wyoming Department of Enterprise Technology Services
+    kind: primary
+    accessed: "2026-12-31"
+related: [AID-2026-0283]
+tags: [cyberattack]
+assessment:
+  reach:
+    level: deployed
+    rationale: Real intrusions into a state government's production web servers and applications.
+  harm:
+    severity: moderate
+    categories: [privacy, security, operational]
+    rationale: Personal information of members of the public and state employees was taken, and affected applications are being rebuilt. No count of affected people was found in the sources.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No cost or loss figure was found in the sources.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    rationale: Exploiting vulnerabilities in state systems and taking personal information is a computer crime regardless of the AI's role. The record has no identified suspect or arrest.
+record:
+  created: "2026-12-31"
+  updated: "2026-12-31"
+  created_by: agent
+  review_status: draft
+  notes: >
+    AI assistance is an official's assessment based on sophistication and speed;
+    no tool, model or degree of autonomy was found in the sources. The excerpts
+    obtained from the state's own incident page show no mention of AI in its
+    notice. That page is a rolling update with no publication date (latest entry
+    December 31, 2026). Earlier incidents on December 8 (vendor CGI) and December
+    9 (mass exploitation flagged by CrowdStrike) are not described here as
+    AI-assisted and are left out. Wyoming Public Media's line that Wyoming is the
+    fourth state to declare an emergency over AI-agent-assisted attacks is not
+    used. The editor re-checked every quote against the pages with WebFetch (raw
+    downloads were unavailable in this run).

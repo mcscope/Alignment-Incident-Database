@@ -1,0 +1,121 @@
+id: AID-2026-0312
+slug: coupler-io-intrusion-ai-agents
+title: "An attacker used AI agents to reach customer credentials and data at Coupler.io, the company believes"
+date: "2026-12-20"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: coupler-io
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  An attacker broke into the data-integration service Coupler.io starting on
+  December 20, 2026, and accessed stored connection details and some customer
+  data. Coupler.io believes the attack was carried out using autonomous AI
+  agents.
+writeup: |
+  Starting on December 20, 2026, an attacker targeted Coupler.io, a service that
+  customers use to connect data sources and destinations. Coupler.io believes
+  the attack was carried out using autonomous AI agents [@coupler].
+
+  The attacker registered an account like any regular user and, after repeated
+  failed attempts and hours of probing, got through the data transformation
+  pipeline. The intrusion reached stored connection details, including
+  credentials, and some customer data [@coupler].
+
+  Coupler.io detected the incident on December 21 and put a patch blocking the
+  attacker's access into production the same day. It reported the attack to the
+  FBI, the police and the company hosting the attacker's server [@coupler].
+
+  The company estimates that about 15% of registered organizations were
+  affected, most of them through account information such as email addresses.
+  For about 2% of all registered organizations, stored connection credentials or
+  data may have been accessed. Coupler.io told customers to revoke the
+  credentials they had used with the service [@coupler].
+claims:
+  - text: Starting on December 20, 2026, Coupler.io was the target of a deliberate attack.
+    sources: [coupler]
+    quote: "Starting on December 20, 2026, Coupler.io was the target of a deliberate attack"
+  - text: Coupler.io believes the attack was carried out using autonomous AI agents.
+    sources: [coupler]
+    quote: "we believe was carried out using autonomous AI agents."
+  - text: The attacker registered an account like any regular user.
+    sources: [coupler]
+    quote: "The attacker registers an account like any regular user."
+  - text: After repeated failed attempts and hours of probing, the attacker got through the data transformation pipeline.
+    sources: [coupler]
+    quote: "After repeated failed attempts and hours of probing, the attacker gets through the data transformation pipeline,"
+  - text: The attacker broke into Coupler.io and accessed stored connection details and some customer data.
+    sources: [coupler]
+    quote: "an attacker broke into Coupler.io and accessed stored connection details and some customer data."
+  - text: The unauthorized access included credentials that customers use to connect their data sources and destinations.
+    sources: [coupler]
+    quote: "including credentials that customers use to connect their data sources and destinations."
+  - text: Coupler.io detected the incident on December 21 at 17:23 UTC and began responding.
+    sources: [coupler]
+    quote: "The incident is detected. Our team starts responding."
+  - text: A patch blocking the attacker's access through the data transformation pipeline was delivered to production on December 21 at 18:14 UTC.
+    sources: [coupler]
+    quote: "The patch is delivered to production."
+  - text: Coupler.io reported the attack to the FBI, the police and the company hosting the attacker's server.
+    sources: [coupler]
+    quote: "We reported it to the FBI, the police, the company hosting"
+  - text: Coupler.io estimates that the incident affected about 15% of all organizations registered with it.
+    sources: [coupler]
+    quote: "we estimate that the incident affected about 15% of all organizations registered with Coupler.io."
+  - text: For most affected organizations, this means account information such as email addresses.
+    sources: [coupler]
+    quote: "For most of them, this means account information, such as email addresses."
+  - text: For about 2% of all registered organizations, stored connection credentials or data may have been accessed.
+    sources: [coupler]
+    quote: "For about 2% of all registered organizations, stored connection credentials or data may have been accessed."
+  - text: Coupler.io told customers to revoke the credentials used with Coupler.io in each connected system.
+    sources: [coupler]
+    quote: "Revoke the credentials used with Coupler.io in each connected system."
+sources:
+  - id: coupler
+    url: https://blog.coupler.io/security-incident-dec-2026/
+    title: Update on the December 2026 Security Incident
+    publisher: Coupler.io
+    published: "2026-12-24"
+    kind: primary
+    accessed: "2026-12-31"
+measurements:
+  - id: organizations-affected
+    label: Share of registered organizations affected
+    unit: percent
+    source: coupler
+    values:
+      - { label: Affected (mostly account information), value: 15, qualifier: "~" }
+      - { label: Stored credentials or data possibly accessed, value: 2, qualifier: "~" }
+tags: [agentic, cyberattack]
+assessment:
+  reach:
+    level: deployed
+    rationale: A real intrusion into a commercial service in production, affecting its customers.
+  harm:
+    severity: moderate
+    categories: [security, privacy]
+    rationale: Coupler.io says the attacker accessed stored connection details and some customer data, with about 15% of registered organizations affected and credentials or data possibly accessed for about 2%. The record has no confirmed downstream losses.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No cost or loss figure was found in the source.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    rationale: A deliberate break-in that reached customer credentials and data is a computer crime; Coupler.io reported it to the FBI and police. The record has no identified or charged suspect.
+record:
+  created: "2026-12-31"
+  updated: "2026-12-31"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The use of AI agents is Coupler.io's own belief; no agent traces or model
+    name were found in its post, so the AI's role is unverified. The post was
+    first published December 24 and updated December 31, 2026. The editor
+    re-checked every quote and the 17:23/18:14 UTC times against the page with
+    WebFetch (raw downloads were unavailable in this run). A tracker entry gives
+    1.5% for credentials accessed; the company's figure (about 2%) is used.

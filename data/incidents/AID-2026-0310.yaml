@@ -22,6 +22,10 @@ writeup: |
   credentials that customers had shared with the platform was accessed
   [@microsoft]. Ivanti attributed the intrusion to "an automated attack
   originating from AI tooling, including at least ARTEX" [@helpnetsecurity].
+  Harvested credentials were then used against a limited number of customer
+  environments, and Ivanti is aware of only a handful of customers whose data
+  may have been affected [@thn]. It has not disclosed how the attackers reached
+  the database [@beazley].
 
   Microsoft, which tracks the actor as Storm-3429, assesses that it used an
   agentic offensive framework to automate the activity. The actor signed in to
@@ -78,6 +82,27 @@ claims:
   - text: Ivanti had seen ticket data compromised for only one customer.
     sources: [tnw]
     quote: "Ivanti has seen ticket data compromised for only one customer."
+  - text: Attackers accessed a database of credentials that customers shared with the platform.
+    sources: [thn]
+    quote: "after attackers accessed a database of credentials that customers shared with the platform"
+  - text: Credentials harvested in the attack have been used against a limited number of customer environments.
+    sources: [thn]
+    quote: "Credentials harvested in the attack have been used against a limited number of customer environments"
+  - text: Ivanti said it was aware of only a handful of customers whose data may have been affected.
+    sources: [thn]
+    quote: "The company says it is aware of only a handful of customers whose data may have been affected"
+  - text: Ivanti had not disclosed how the attackers reached the database.
+    sources: [beazley]
+    quote: "at the time of writing has not disclosed how the attackers reached that database."
+  - text: Ivanti did not believe a vulnerability was exploited.
+    sources: [beazley]
+    quote: "Ivanti does not currently believe a vulnerability was exploited, and no software patch exists."
+  - text: Ivanti partner Nomios UK detected failed and successful sign-ins with application credentials.
+    sources: [beazley]
+    quote: "Ivanti partner Nomios UK detected failed and successful sign-ins with application credentials"
+  - text: The sign-ins Nomios UK detected dated from about 01:38 UTC on December 20.
+    sources: [beazley]
+    quote: "from about 01:38 UTC on December 20th."
 sources:
   - id: microsoft
     url: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
@@ -100,6 +125,20 @@ sources:
     published: "2026-12-22"
     kind: news
     accessed: "2026-12-30"
+  - id: thn
+    url: https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html
+    title: Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365
+    publisher: The Hacker News
+    published: "2026-12-21"
+    kind: news
+    accessed: "2026-12-31"
+  - id: beazley
+    url: https://labs.beazley.security/advisories/BSL-A1275
+    title: "Emerging Threat: Ivanti Cloud IT Service Management Breach Exposes Customer Integration Credentials"
+    publisher: Beazley Security Labs
+    published: "2026-12-22"
+    kind: analysis
+    accessed: "2026-12-31"
 measurements:
   - id: storm-3429-sign-in-wave
     label: Storm-3429 sign-in wave
@@ -128,7 +167,7 @@ assessment:
     rationale: Unauthorized access to a vendor database and customer tenants is computer intrusion. No arrests or charges are sourced.
 record:
   created: "2026-12-30"
-  updated: "2026-12-30"
+  updated: "2026-12-31"
   created_by: agent
   review_status: draft
   notes: >
@@ -136,8 +175,12 @@ record:
     statement is cited through Help Net Security and TNW. Microsoft's post
     mentions ARTEX only in related material and does not itself tie Storm-3429
     to ARTEX. Microsoft says the actor held valid client secrets before the
-    campaign, but the excerpts retrieved do not state that those secrets came
-    from the accessed Ivanti database. No AI model is named. Sources were read
+    campaign. The Hacker News, citing Ivanti's customer advisory, says
+    credentials harvested in the attack were used against customer
+    environments; Ivanti's advisory itself has still not been read. TNW's "only
+    one customer" with compromised ticket data and The Hacker News's "handful of
+    customers" whose data may have been affected measure different things. No AI
+    model is named. Sources were read
     through WebFetch, which returned summaries and short excerpts, not full
     text; a reviewer should re-check quotes and paraphrased facts against the
     pages.

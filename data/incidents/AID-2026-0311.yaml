@@ -1,0 +1,153 @@
+id: AID-2026-0311
+slug: vaudoise-insurer-ai-agents-data-theft
+title: "Cybercriminals using AI agents stole personal data from Swiss insurer Vaudoise, Vaudoise says"
+date: "2026-12"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: vaudoise-assurances
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  Cybercriminals using AI agents extracted personal data from Swiss insurer
+  Vaudoise through an application connected to its systems, the company says.
+  Vaudoise discovered the incident on December 10, 2026, secured the access and
+  notified authorities.
+writeup: |
+  Cybercriminals using AI agents extracted personal data from Vaudoise
+  Assurances through an application connected to the Swiss insurer's systems.
+  The AI role rests on the company's own statement. Vaudoise discovered the
+  incident on December 10, 2026 [@vaudoise].
+
+  Most of the stolen data is contact information, including names, addresses,
+  email addresses, phone numbers, dates of birth and policyholder numbers. A
+  limited amount of data from claims declarations was also taken. No client-area
+  passwords were among the stolen data [@vaudoise]. Press reports say the
+  insurer's FAQ or customer notice also lists bank information
+  [@lematin] [@hacked].
+
+  Vaudoise secured the affected access, restored its systems and notified the
+  authorities, and it is still investigating [@vaudoise]. It has not said how
+  many people were affected, named the application or the attackers, or
+  explained how it identified the AI agents [@hacked].
+claims:
+  - text: Vaudoise says cybercriminals who used AI agents extracted the data.
+    sources: [vaudoise]
+    quote: "Des cybercriminels ayant utilisé des agents d’intelligence artificielle ont extrait ces données"
+  - text: The data was extracted through an application connected to Vaudoise's systems.
+    sources: [vaudoise]
+    quote: "via une application connectée à ses systèmes"
+  - text: Vaudoise discovered the incident on 10 December 2026 and immediately secured the affected access.
+    sources: [vaudoise]
+    quote: "Dès la découverte de l’incident, le 10 décembre 2026, la Vaudoise a immédiatement sécurisé les accès concernés"
+  - text: Most of the stolen data is contact data.
+    sources: [vaudoise]
+    quote: "La majorité des données volées a trait à des données de contact."
+  - text: The stolen information includes first name, surname, address, email and phone number.
+    sources: [vaudoise]
+    quote: "Elles comprennent notamment les informations suivantes : prénom, nom, adresse, e-mail, numéro de téléphone,"
+  - text: Dates of birth and policyholder numbers are also among the stolen information.
+    sources: [vaudoise]
+    quote: "date de naissance et numéro du preneur d’assurance"
+  - text: A limited amount of data from claims declarations was also stolen.
+    sources: [vaudoise]
+    quote: "Un nombre limité de données issues de déclarations de sinistres ont été également dérobées."
+  - text: No client-area passwords were among the stolen data.
+    sources: [vaudoise]
+    quote: "Aucun mot de passe de l’Espace client ne figure parmi les données dérobées."
+  - text: Le Matin reports that, according to the insurer's FAQ, bank information is also among the data concerned.
+    sources: [lematin]
+    quote: "Des informations bancaires figurent également parmi les données concernées, selon la FAQ publiée par l’assureur."
+  - text: Hacked.com reports that Vaudoise's customer notice lists IBANs and other bank account numbers among the stolen data.
+    sources: [hacked]
+    quote: "Its customer notice lists IBANs and other bank account numbers among the stolen data"
+  - text: The data concerns customers, former customers, insured people and injured parties, among others.
+    sources: [lematin]
+    quote: "Les données dérobées concernent notamment des clients, d’anciens clients, des assurés et des personnes lésées."
+  - text: Vaudoise restored all its systems.
+    sources: [vaudoise]
+    quote: "Tous les systèmes ont été rapidement rétablis."
+  - text: Vaudoise reported the incident to the competent authorities.
+    sources: [vaudoise]
+    quote: "La Vaudoise a immédiatement annoncé l’incident aux autorités compétentes."
+  - text: The investigation is continuing.
+    sources: [vaudoise]
+    quote: "Les investigations se poursuivent pour déterminer précisément les données concernées et les risques associés."
+  - text: Vaudoise has not said how many people were affected.
+    sources: [hacked]
+    quote: "Vaudoise has yet to say how many people were affected or how many had bank details stolen."
+  - text: Vaudoise has not named the application or identified the attackers.
+    sources: [hacked]
+    quote: "Vaudoise has not named the application or identified the attackers."
+  - text: Vaudoise has not explained how it identified the AI agents.
+    sources: [hacked]
+    quote: "The company has not explained how it identified AI agents or whether agents helped the hackers gain access"
+  - text: Blick reports that Vaudoise announced a theft of personal data carried out through AI agents.
+    sources: [blick]
+    quote: "La Vaudoise a annoncé mardi un vol de données personnelles via des agents d’intelligence artificielle."
+sources:
+  - id: vaudoise
+    url: https://www.eqs-news.com/news/category/la-vaudoise-assurances-confrontee-a-un-vol-de-donnees/d0236286-2de2-4258-a425-1cb411b5a6b7_fr
+    title: La Vaudoise Assurances confrontée à un vol de données
+    publisher: Vaudoise Assurances (via EQS News)
+    published: "2026-12-22"
+    kind: primary
+    accessed: "2026-12-31"
+  - id: lematin
+    url: https://www.lematin.ch/story/cyberattaque-la-vaudoise-assurances-victime-d-un-vol-de-donnees-par-ia-103690233
+    title: "Cyberattaque chez la Vaudoise: des données sensibles dérobées par IA"
+    publisher: Le Matin
+    published: "2026-12-22"
+    kind: news
+    accessed: "2026-12-31"
+  - id: hacked
+    url: https://hacked.com/news/vaudoise-ai-agents-data-theft/
+    title: Swiss insurer Vaudoise says hackers used AI agents to steal customer data, including bank details
+    publisher: hacked.com
+    published: "2026-12-23"
+    kind: news
+    accessed: "2026-12-31"
+  - id: blick
+    url: https://www.blick.ch/fr/suisse/finance-des-donnees-clients-de-la-vaudoise-volees-par-des-hackers/z7qkwgs
+    title: Des données clients de la Vaudoise volées par des hackers
+    publisher: Blick
+    published: "2026-12-22"
+    kind: news
+    accessed: "2026-12-31"
+tags: [cyberattack, agentic]
+assessment:
+  reach:
+    level: deployed
+    context: product
+    rationale: A real theft of personal data through an application connected to the insurer's systems.
+  harm:
+    severity: moderate
+    categories: [privacy, security]
+    rationale: Contact data, dates of birth, policyholder numbers and some claims data were stolen, and press reports say bank details are listed too. The number of affected people is undisclosed.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No figures in the sources.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access, data theft]
+    rationale: Cybercriminals extracting personal data from a company's systems is data theft regardless of the role of AI. The sources report no arrests or charges.
+record:
+  created: "2026-12-31"
+  updated: "2026-12-31"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI role rests on Vaudoise's own statement; no model, tool, application
+    or attacker is named and the company has not explained how AI agents were
+    involved, hence status reported and models unknown. `date` is the month of
+    discovery (10 December); when the data was taken may differ. The bank data
+    detail comes from Le Matin's and hacked.com's accounts of the insurer's FAQ
+    or customer notice; the FAQ (https://www.vaudoise.ch/fr/info-data) did not
+    load and was not read, and hacked.com notes that the December 22
+    announcement did not mention it. Swissinfo/Keystone-ATS wording that agents
+    were used to penetrate systems goes further than the company's and was not
+    adopted. The editor re-checked every quote against the pages with WebFetch
+    (raw downloads were unavailable in this run).
