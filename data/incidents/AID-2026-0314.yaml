@@ -15,23 +15,27 @@ summary: >
   information and passwords were not exposed, and HelloFresh says it is
   notifying affected customers.
 writeup: |
-  Unauthorized actors used artificial intelligence to access some customer
-  information across HelloFresh Group's brands, according to the company
-  [@cp]. HelloFresh became aware of the incident on December 21, 2026
-  [@cp] [@lds].
+  Unauthorized actors used AI-powered methods to gain access to some customer
+  information across HelloFresh Group's brands, the company says
+  [@hellofresh-statement]. HelloFresh discovered the incident on December 21,
+  2026 [@globalnews] [@gcmag].
 
   The information may include names, mailing and billing addresses, email
-  addresses, phone numbers and order information. Full payment information and
-  passwords were not exposed, and business operations remain unaffected [@cp].
+  addresses, phone numbers and order information [@cp]. Full payment information
+  and passwords were not exposed [@hellofresh-statement]. There is no
+  indication that customer accounts were accessed [@gcmag].
 
-  HelloFresh took steps to secure its systems, strengthened its security, began
-  an investigation and says it is notifying affected customers [@cp]. It has not
-  said how many customers were affected or how the attackers first got in
-  [@lds].
+  HelloFresh took steps to secure its systems, launched an investigation with
+  cybersecurity experts and is notifying affected customers. Its business
+  operations remain unaffected [@hellofresh-statement]. It has not said how AI
+  was used or how many customers were affected [@gcmag].
 claims:
   - text: HelloFresh Group says unauthorized actors used artificial intelligence to access some customer information across its brands.
     sources: [cp]
     quote: "unauthorized actors used artificial intelligence to gain access to some customer information across its brands."
+  - text: HelloFresh Group's statement of 24 December 2026 says unauthorized actors used AI-powered methods to gain access to some customer information across its brands.
+    sources: [hellofresh-statement]
+    quote: "unauthorized actors used AI powered methods to gain access to some information about our customers across our brands."
   - text: HelloFresh's statement of 24 December 2026 said the actors used AI-powered methods.
     sources: [lds]
     quote: "The HelloFresh Group said on 24 December 2026 that unauthorized actors used AI powered methods"
@@ -41,18 +45,36 @@ claims:
   - text: According to reports of the customer email, HelloFresh became aware of the incident on 21 December.
     sources: [lds]
     quote: "The same reports say the company became aware of the incident on 21 December."
+  - text: HelloFresh said it became aware of the incident on 21 December.
+    sources: [globalnews]
+    quote: "The company said it became aware of the incident on Dec. 21"
+  - text: HelloFresh's email to customers says it discovered on 21 December that unauthorised actors had used AI tools.
+    sources: [gcmag]
+    quote: "On 21st December, we discovered that unauthorised actors used AI tools"
+  - text: HelloFresh emailed Australian customers about the incident on 26 December.
+    sources: [gcmag]
+    quote: "emailed Australian customers today, Saturday 26 December"
   - text: The information may include names, mailing and billing addresses, email addresses, phone numbers and order information.
     sources: [cp]
     quote: "the information may include names, mailing and billing addresses, email addresses, phone numbers and order information."
   - text: Full payment information and passwords were not exposed.
     sources: [cp]
     quote: "full payment information and passwords were not exposed."
+  - text: HelloFresh confirms that full payment information and customers' passwords were not exposed.
+    sources: [hellofresh-statement]
+    quote: "full payment information or customers’ passwords were not exposed."
+  - text: There is no indication that customer accounts were accessed.
+    sources: [gcmag]
+    quote: "there is no indication customer accounts were accessed"
   - text: HelloFresh's business operations remain unaffected.
     sources: [cp]
     quote: "its business operations remain unaffected."
   - text: HelloFresh launched an investigation.
     sources: [cp]
     quote: "launched an investigation that is ongoing."
+  - text: HelloFresh launched an investigation with the support of cybersecurity experts.
+    sources: [hellofresh-statement]
+    quote: "launched an investigation with the support of cybersecurity experts."
   - text: HelloFresh has taken additional security measures.
     sources: [cp]
     quote: "has taken additional measures to strengthen its security."
@@ -62,10 +84,26 @@ claims:
   - text: HelloFresh's statement does not say how many customers were affected.
     sources: [lds]
     quote: "The company's statement does not say how many customers were affected."
+  - text: HelloFresh's customer email does not say how many customers were affected or how the AI tools were used.
+    sources: [gcmag]
+    quote: "The email does not say how many customers are affected, how the AI tools were used"
   - text: HelloFresh has not explained how the attackers first gained access, named a threat actor or said whether data was copied.
     sources: [lds]
     quote: "It does not explain how the attackers first gained access, name a threat actor, or say whether data was copied."
+  - text: Unverified claims of a leak of more than 12 million customer records appeared online between 15 and 17 December, according to Mirage News.
+    sources: [miragenews]
+    quote: "first appeared online between Dec. 15 and Dec. 17."
+  - text: The leaked data has not been independently verified, and Mirage News says it is unclear whether it is linked to the breach HelloFresh confirmed.
+    sources: [miragenews]
+    quote: "it remains unclear whether it is linked to the breach confirmed by HelloFresh."
 sources:
+  - id: hellofresh-statement
+    url: https://assets.ctfassets.net/irplh84t0tdt/5IqvmwH3znoiuCm2Vc7ynj/5ff6ce674dfc5f5de3d575637c4a8c01/Security_Incident_-_Group_Page__3_.pdf
+    title: Update on a recent security incident
+    publisher: HelloFresh Group
+    published: "2026-12-24"
+    kind: primary
+    accessed: "2027-01-01"
   - id: cp
     url: https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/25/hellofresh-says-hackers-used-ai-to-access-customer-data-across-its-brands/
     title: HelloFresh says hackers used AI to access customer data across its brands
@@ -73,6 +111,27 @@ sources:
     published: "2026-12-25"
     kind: news
     accessed: "2026-12-31"
+  - id: globalnews
+    url: https://globalnews.ca/news/12205710/hellofresh-ai-security-incident-customer-info/
+    title: HelloFresh says some customer information accessed in AI cyberattack
+    publisher: Global News
+    published: "2026-12-24"
+    kind: news
+    accessed: "2027-01-01"
+  - id: gcmag
+    url: https://gcmag.com.au/hellofresh-joins-growing-list-of-brands-hit-by-hackers/
+    title: HelloFresh Joins Growing List of Brands Hit by Hackers
+    publisher: Gold Coast Magazine
+    published: "2026-12-26"
+    kind: news
+    accessed: "2027-01-01"
+  - id: miragenews
+    url: https://www.miragenews.com/hellofresh-confirms-hack-days-after-leak-claims-1800321/
+    title: HelloFresh Confirms Hack Days After Leak Claims
+    publisher: Mirage News
+    published: "2026-12-27"
+    kind: news
+    accessed: "2027-01-01"
   - id: lds
     url: https://letsdatascience.com/news/hellofresh-confirms-attackers-used-ai-powered-methods-to-acc-9bcc770d
     title: HelloFresh confirms attackers used AI-powered methods to access customer data
@@ -102,19 +161,19 @@ assessment:
     rationale: Unauthorized access to customer information is a computer crime regardless of the role of AI. The sources report no arrests or charges.
 record:
   created: "2026-12-31"
-  updated: "2026-12-31"
+  updated: "2027-01-01"
   created_by: agent
   review_status: draft
   notes: >
-    The AI role rests entirely on HelloFresh's brief statement; no model, tool
-    or method is described, hence status reported and models unknown.
-    HelloFresh's own statement was not read; it is relayed by The Canadian Press
-    and Let's Data Science. The 21 December awareness date rests on The Canadian
-    Press ("Monday") and on Let's Data Science's secondhand account of the
-    customer email. `date` is the month of discovery; when access occurred is
-    undisclosed. Let's Data Science describes its news as "compiled from
-    multiple public sources with editorial oversight" and may be partly
-    automated; it is used only for the 24 December statement wording, the
-    awareness date and what the statement omits. The editor re-checked every
-    quote against the pages with WebFetch (raw downloads were unavailable in
-    this run).
+    The AI role rests entirely on HelloFresh's own brief statements; no model,
+    tool or method is described, hence status reported and models unknown. The
+    24 December group statement gives no discovery date or customer count; the
+    21 December date comes from Global News, Gold Coast Magazine (quoting the
+    customer email) and Mirage News. `date` is the month of discovery; when
+    access occurred is undisclosed. Mirage News reports online claims of a leak
+    of more than 12 million customer records; they are unverified, their author
+    is not named, and their link to this breach is unclear, so they are left out
+    of the summary and writeup. Let's Data Science describes its news as
+    "compiled from multiple public sources with editorial oversight" and may be
+    partly automated. The quotes added on 2027-01-01 were checked verbatim by the
+    editor against fetched page text.

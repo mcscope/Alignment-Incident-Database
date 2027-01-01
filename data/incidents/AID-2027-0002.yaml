@@ -1,0 +1,173 @@
+id: AID-2027-0002
+slug: czech-technical-university-cyberattack-likely-ai-agents
+title: "An attacker, likely using AI agents, broke into Czech Technical University systems and forced a ten-day outage, its CISO says"
+date: "2026-10-16"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: cvut
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  An unknown attacker broke into systems at the Czech Technical University in
+  Prague (ČVUT) in October 2026, and central IT systems were offline for ten
+  days while they were restored from backups. The university's security chief
+  says AI agents were most likely used.
+writeup: |
+  On 16 and 17 October 2026, an unknown attacker hit the Czech Technical
+  University in Prague (ČVUT). The first weakness exploited was a forgotten
+  development endpoint vulnerable to an older type of PHP bug
+  [@lupa-interview]. The attacker also got into a system that grades student
+  assignments, submitting code with compiler and assembler instructions that
+  read the service's configuration files. In about half an hour and 36 attempts,
+  this yielded access tokens, which the attacker used within seconds
+  [@lupa-interview].
+
+  Attempts to change Active Directory administrator passwords were blocked, and
+  only a few megabytes of data leaked [@lupa-interview]. ČVUT shut down its
+  systems on 21 October. Central IT systems stayed offline for ten days and were
+  restored from backups [@lupa-interview].
+
+  Michael Bátrla, ČVUT's chief information security officer, says the attack was
+  most likely carried out with AI agents. He bases this on indirect evidence,
+  including the speed and systematic nature of the work and the number of
+  attempts. His team has no specific details about the attacker, and no AI model
+  or tool has been named [@lupa-interview].
+
+  ČVUT first linked the incident to a global campaign against PHP sites
+  [@novinky]. It later confirmed that the attack did not use the PHP2Shell
+  vulnerabilities; it had found the intrusion while checking its PHP systems
+  after they were disclosed [@lupa-update].
+claims:
+  - text: The attack on ČVUT took place on 16 and 17 October 2026.
+    sources: [lupa-interview]
+    quote: "Útok na ČVUT ale přišel už ve dnech 16. – 17. října."
+  - text: The first weakness exploited was a forgotten development endpoint vulnerable to an older type of PHP bug.
+    sources: [lupa-interview]
+    quote: "zapomenutý vývojový endpoint zranitelný vůči staršímu typu chyby v PHP"
+  - text: The attacker inserted compiler and assembler instructions into code submitted to a system that grades student assignments.
+    sources: [lupa-interview]
+    quote: "Do odevzdaného kódu vložil instrukce překladače a assembleru"
+  - text: The instructions read the service's configuration files while the code was compiled.
+    sources: [lupa-interview]
+    quote: "které při překladu přečetly konfigurační soubory služby"
+  - text: In about half an hour and 36 attempts, the attacker obtained access tokens in this way.
+    sources: [lupa-interview]
+    quote: "Za zhruba půl hodiny a 36 pokusů takto získal přístupové tokeny"
+  - text: The attacker used the tokens within several seconds.
+    sources: [lupa-interview]
+    quote: "během několika sekund je použil"
+  - text: A control in one university system blocked attempts to change Active Directory administrator passwords.
+    sources: [lupa-interview]
+    quote: "u pokusů změnit hesla administrátorů v Active Directory zasáhla"
+  - text: Only minimal volumes of data, a few megabytes, leaked.
+    sources: [lupa-interview]
+    quote: "Unikly minimální objemy dat, pár megabajtů"
+  - text: ČVUT shut down its systems on 21 October.
+    sources: [lupa-interview]
+    quote: "Své systémy totiž odstavila 21. října"
+  - text: IT systems were offline for ten days and were completely restored from backups.
+    sources: [lupa-interview]
+    quote: "Na deset dní odstavené IT systémy a jejich kompletní obnovování ze záloh."
+  - text: ČVUT's chief information security officer, Michael Bátrla, assessed that the attack was most likely carried out with AI agents.
+    sources: [lupa-interview]
+    quote: "Útok byl nejspíš proveden s pomocí AI agentů."
+  - text: Bátrla's conclusion that the attack was agentic rests on indirect evidence.
+    sources: [lupa-interview]
+    quote: "Že šlo o agentický útok podle něj potvrzuje řada nepřímých důkazů."
+  - text: The speed, systematic work and number of attempts pointed toward an agent.
+    sources: [lupa-interview]
+    quote: "Rychlost a systematická práce, včetně množství pokusů, ukazují spíše na agenta"
+  - text: Bátrla's team has no specific details about the attacker.
+    sources: [lupa-interview]
+    quote: "Konkrétní detaily o útočníkovi jeho tým nemá"
+  - text: ČVUT said at the time that the active attack had been stopped and that work on recovery was under way.
+    sources: [novinky, lupa-update]
+    quote: "Aktivní útok se podařilo zastavit a probíhají práce na řešení a obnově."
+  - text: The attack did not use the PHP2Shell vulnerabilities.
+    sources: [lupa-update]
+    quote: "Útok na ČVUT nebyl proveden s využitím zranitelností PHP2Shell."
+  - text: After PHP2Shell was disclosed, ČVUT checked PHP in its infrastructure and found that a different vulnerability had been exploited in one system.
+    sources: [lupa-update]
+    quote: "v jednom ze systémů byla zneužita jiná zranitelnost"
+  - text: ČVUT's service page lists applications that have been restored to normal operation.
+    sources: [cvut-ist]
+    quote: "které jsou již obnovené do běžného provozu"
+sources:
+  - id: lupa-interview
+    url: https://www.lupa.cz/clanky/slo-nejspis-o-utok-s-vyuzitim-ai-agentu-podivejte-se-do-zakulisi-velkeho-kyberincidentu-na-cvut/
+    title: "Šlo nejspíš o útok s využitím AI agentů. Podívejte se do zákulisí velkého kyberincidentu na ČVUT"
+    publisher: Lupa.cz
+    published: "2026-12-14"
+    kind: news
+    accessed: "2027-01-01"
+  - id: lupa-update
+    url: https://www.lupa.cz/aktuality/cvut-celi-kybernetickemu-utoku-doplatilo-na-kritickou-chybu-v-php/
+    title: "ČVUT čelilo kybernetickému útoku (with 14 December update)"
+    publisher: Lupa.cz
+    published: "2026-10-22"
+    kind: news
+    accessed: "2027-01-01"
+  - id: novinky
+    url: https://novinky.cz/clanek/internet-a-pc-bezpecnost-cvut-celi-kybernetickemu-utoku-40604280
+    title: "ČVUT čelí kybernetickému útoku"
+    publisher: Novinky.cz
+    published: "2026-10-22"
+    kind: news
+    accessed: "2027-01-01"
+  - id: cvut-ist
+    url: https://ist.cvut.cz/aktuality/20261031/obnovovani-sluzeb-po-kybernetickem-incidentu/
+    title: "Obnovování služeb po kybernetickém incidentu"
+    publisher: ČVUT
+    kind: primary
+    accessed: "2027-01-01"
+measurements:
+  - id: outage-duration
+    label: Time IT systems were offline
+    unit: other
+    unit_label: days
+    source: lupa-interview
+    values:
+      - { label: Days offline, value: 10 }
+  - id: token-attempts
+    label: Code submissions attempted before access tokens were obtained
+    unit: count
+    unit_label: attempts
+    source: lupa-interview
+    values:
+      - { label: Attempts, value: 36 }
+tags: [agentic, cyberattack]
+assessment:
+  reach:
+    level: deployed
+    rationale: A real intrusion into a university's live IT systems.
+  harm:
+    severity: moderate
+    categories: [operational, security]
+    rationale: IT systems were offline for ten days and restored from backups, access tokens were taken, and a few megabytes of data leaked. The sources read do not say what the leaked data contained.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No sourced figures for losses or recovery costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized access to computer systems, damage to computer systems]
+    jurisdiction: Czech Republic
+    rationale: Exploiting vulnerabilities, taking access tokens and trying to change administrator passwords without authorization would be computer crimes. The sources read report no suspect or charges.
+record:
+  created: "2027-01-01"
+  updated: "2027-01-01"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI-agent attribution rests on one interview (Lupa.cz, 14 December 2026)
+    with ČVUT's CISO, Michael Bátrla, and on indirect evidence. No AI model or
+    tool is named. The sources read do not describe how the forgotten endpoint
+    and the grading system are connected, so the record does not link them.
+    ČVUT's early statement tying the attack to the PHP vulnerabilities announced
+    that week is superseded by Lupa's 14 December update. The ist.cvut.cz page
+    makes no mention of AI and is used only for restoration; it shows no clear
+    publication date. Czech quotes were checked verbatim by the editor against
+    fetched page text.

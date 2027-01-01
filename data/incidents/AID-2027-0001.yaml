@@ -1,0 +1,181 @@
+id: AID-2027-0001
+slug: uk-dwp-ai-enabled-cyberattack-online-services
+title: "An AI-enabled cyberattack took UK Department for Work and Pensions services offline, the UK government says"
+date: "2026-11-26"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: uk-dwp
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  A deliberate cyberattack that the UK government says was enabled by AI tools
+  led the Department for Work and Pensions to take online services offline in
+  late November 2026. The attacker accessed some back-end digital credentials,
+  and most public services were restored by December 18.
+writeup: |
+  On November 26, 2026, the UK's Department for Work and Pensions (DWP)
+  detected suspicious activity and took some of its online services offline as a
+  precaution [@dwp-gov; @hansard-commons]. DWP, the National Cyber Security
+  Centre (NCSC) and the Government Cyber Coordination Centre identified a
+  deliberate cyberattack enabled by AI tools [@dwp-gov]. Prime Minister Andy
+  Burnham told a parliamentary committee on November 30 that "it was an
+  AI-enabled attack" [@pa-yahoo; @therecord]. The government did not say how AI
+  was used, including whether it helped human hackers or an AI agent carried out
+  the attack [@therecord].
+
+  The joint investigation found no evidence that customer data or passwords were
+  accessed, but the attacker did access some back-end digital credentials
+  [@dwp-gov]. Regular benefit and pension payments were not affected
+  [@dwp-gov]. DWP deployed an additional 1,400 staff to take calls
+  [@hansard-commons].
+
+  Online access to Universal Credit was restored on December 2, the online State
+  Pension and Child Maintenance services on December 4, and the vast majority of
+  public-facing services by December 18 [@dwp-gov]. Burnham ordered an urgent
+  investigation and a cross-government review of departments' cyber defences
+  [@pm-gov]. As of December 14, attribution of the attack was still under
+  investigation [@written-answer].
+claims:
+  - text: DWP took some of its online services offline as a precaution on Thursday, November 26, 2026.
+    sources: [dwp-gov]
+    quote: "On Thursday 26 November 2026 we took the decision to take some of our services offline as a precaution"
+  - text: The suspicious activity was detected on the Thursday by the department.
+    sources: [hansard-commons]
+    quote: "this was detected on Thursday by the Department"
+  - text: DWP, the National Cyber Security Centre and the Government Cyber Coordination Centre identified the incident as a deliberate cyberattack enabled by AI tools.
+    sources: [dwp-gov]
+    quote: "identified this as a deliberate cyber-attack which was enabled by AI tools."
+  - text: Work and Pensions Secretary Pat McFadden told the Commons on November 30 that the government believed it was a deliberate and malicious attack enabled by AI tools.
+    sources: [hansard-commons]
+    quote: "a deliberate and malicious attack enabled by AI tools"
+  - text: Prime Minister Andy Burnham told a parliamentary committee on November 30 that the government was confirming it was an AI-enabled attack.
+    sources: [pa-yahoo, therecord]
+    quote: "We are confirming that it was an AI-enabled attack."
+  - text: The Prime Minister's Office said the speed and nature of the attack suggested it was enabled by AI tools, while investigations were ongoing.
+    sources: [pm-gov]
+    quote: "it was enabled by AI tools."
+  - text: Burnham did not clarify whether AI helped human hackers or an agentic deployment carried out the incident itself.
+    sources: [therecord]
+    quote: "if an agentic deployment carried out the incident itself"
+  - text: As of December 1, the government had not named a suspect or said which agency made the assessment about AI involvement.
+    sources: [therecord]
+    quote: "The government has not named a suspect nor said which agency made the assessment about AI involvement."
+  - text: The joint investigation found no evidence that customer data or passwords were accessed.
+    sources: [dwp-gov]
+    quote: "The joint investigation has found no evidence customer data or passwords were accessed"
+  - text: The attack did access some of the back-end digital credentials of DWP's system.
+    sources: [dwp-gov]
+    quote: "back-end digital credentials."
+  - text: Regular benefit and pension payments were not affected.
+    sources: [dwp-gov]
+    quote: "Regular benefit and pension payments are not affected and will be paid as normal."
+  - text: McFadden said an additional 1,400 staff had been deployed to take calls.
+    sources: [hansard-commons]
+    quote: "an additional 1,400 staff deployed to take calls"
+  - text: The Information Commissioner was notified.
+    sources: [hansard-commons]
+    quote: "The Information Commissioner has been notified, as is required in the case of an attack such as this."
+  - text: Online access to Universal Credit was restored on December 2.
+    sources: [dwp-gov]
+    quote: "online access to Universal Credit has been restored."
+  - text: The online State Pension and Child Maintenance services were restored on December 4.
+    sources: [dwp-gov]
+    quote: "Updated to confirm that the online State Pension and Child Maintenance services have been restored"
+  - text: By December 18, DWP had restored the vast majority of its public-facing services.
+    sources: [dwp-gov]
+    quote: "we have restored the vast majority of our public-facing services"
+  - text: Burnham ordered an urgent investigation into the cause of the incident and asked for a cross-government review of all departments' cyber defences.
+    sources: [pm-gov]
+    quote: "He has ordered an urgent investigation into the cause of the incident,"
+  - text: The NCSC is responsible for identifying the threat actor, their motivations and capabilities.
+    sources: [written-answer]
+    quote: "is responsible for identifying the threat actor, their motivations and capabilities."
+  - text: A written answer on December 14 said attribution was complex and investigations were ongoing.
+    sources: [written-answer]
+    quote: "Attribution is complex and investigations remain ongoing."
+sources:
+  - id: dwp-gov
+    url: https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services
+    title: Temporary disruption to some DWP online services
+    publisher: Department for Work and Pensions
+    published: "2026-11-27"
+    kind: primary
+    accessed: "2027-01-01"
+  - id: hansard-commons
+    url: https://hansard-api.parliament.uk/debates/debate/4D6FC562-14F0-41C9-AB72-C30012F1A274.json
+    title: "Cyber-incident: Department for Work and Pensions (House of Commons, 30 November 2026)"
+    publisher: UK Parliament Hansard
+    published: "2026-11-30"
+    kind: primary
+    accessed: "2027-01-01"
+  - id: pm-gov
+    url: https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai
+    title: "Prime Minister Andy Burnham: we need to draw a line in the sand, humans must remain in control of AI"
+    publisher: Prime Minister's Office
+    published: "2026-11-30"
+    kind: primary
+    accessed: "2027-01-01"
+  - id: written-answer
+    url: https://questions-statements-api.parliament.uk/api/writtenquestions/questions/2026-12-09/51594
+    title: "Department for Work and Pensions: Cybersecurity (written question 51594)"
+    publisher: UK Parliament
+    published: "2026-12-14"
+    kind: primary
+    accessed: "2027-01-01"
+  - id: therecord
+    url: https://therecord.media/cyberattack-on-dwp-was-AI-enabled-says-PM
+    title: Cyberattack on British government was AI-enabled, Prime Minister says
+    publisher: The Record
+    published: "2026-12-01"
+    kind: news
+    accessed: "2027-01-01"
+  - id: pa-yahoo
+    url: https://uk.news.yahoo.com/cyber-attack-dwp-ai-enabled-150251267.html
+    title: Cyber attack on DWP was AI-enabled, Burnham says
+    publisher: PA Media via Yahoo News UK
+    published: "2026-11-30"
+    kind: news
+    accessed: "2027-01-01"
+measurements:
+  - id: extra-call-staff
+    label: Additional DWP staff deployed to take calls
+    unit: count
+    unit_label: staff
+    source: hansard-commons
+    values:
+      - { label: Staff, value: 1400 }
+tags: [cyberattack]
+assessment:
+  reach:
+    level: deployed
+    rationale: A real attack on a national government department's live services.
+  harm:
+    severity: moderate
+    categories: [operational, security]
+    rationale: Online services for benefit claimants were offline for days to weeks and some back-end digital credentials were accessed. Regular payments continued, and no evidence was found that customer data or passwords were accessed.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No sourced figures for losses or remediation costs.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorised computer access]
+    jurisdiction: United Kingdom
+    rationale: The government describes a deliberate and malicious attack that accessed back-end credentials. No suspect has been named or charged in the sources read.
+record:
+  created: "2027-01-01"
+  updated: "2027-01-01"
+  created_by: agent
+  review_status: draft
+  notes: >
+    The AI role is asserted by the government but not described; no model or tool
+    is named officially, and the attacker is unidentified. Press reports that
+    insiders suspect the ARTEX tool are unverified (the Times report was not
+    read) and are not cited; AID-2026-0068 and AID-2026-0123 concern ARTEX
+    elsewhere and are not linked to this attack. The date is the day DWP detected
+    the activity; when the intrusion began is not sourced. Quotes and the
+    restoration dates (from the gov.uk page's update log) were checked verbatim
+    by the editor against fetched page text.
