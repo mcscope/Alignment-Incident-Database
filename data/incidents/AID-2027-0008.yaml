@@ -1,0 +1,146 @@
+id: AID-2027-0008
+slug: west-kelowna-servers-breached-using-ai-tools
+title: "An attacker using AI tools breached West Kelowna's web and internal servers, the city says"
+date: "2026-12-11"
+status: reported
+actor: human-misuse
+models: [unknown]
+organizations:
+  - id: city-of-west-kelowna
+    role: affected
+behaviors: [unauthorized-access]
+summary: >
+  On December 11, 2026, an attacker using AI tools breached the City of West
+  Kelowna's web, internal network and application servers, according to the
+  city. The city shut down the affected servers, and its online services stayed
+  offline until at least January.
+writeup: |
+  On December 11, 2026, an unknown attacker broke into servers belonging to the
+  City of West Kelowna, British Columbia [@capnews]. The city says the breach
+  used AI tools that accessed its web servers, internal network and application
+  servers [@city-breach]. Its communications manager, Ashley Stewart, said an
+  AI agent got into an internal server through a Windows vulnerability announced
+  earlier that week [@capnews]. The city has named no model or tool, and the
+  sources do not say how it determined that AI was involved [@city-breach;
+  @capnews; @infonews].
+
+  Staff discovered the breach the same day and took the servers offline
+  [@capnews]. That cut off the city's interactive mapping tool, its development
+  application system, and online access to property tax and utility billing
+  accounts. Water and utilities, fire response and police services were not
+  affected [@city-breach].
+
+  On December 24, the city said investigations continued to indicate that no
+  data or personal information had been compromised, and that online services
+  would remain offline until January. The automated function at its Bulk Water
+  Station was also offline, with staff operating the valves manually at set
+  times [@city-update].
+claims:
+  - text: The City of West Kelowna says it experienced a cybersecurity breach using AI tools that accessed its web servers, internal network and application servers.
+    sources: [city-breach]
+    quote: "experienced a cybersecurity breach using AI tools that accessed the City’s web servers"
+  - text: The breach happened on Friday, December 11, 2026.
+    sources: [capnews]
+    quote: "the breach happened Friday, Dec. 11."
+  - text: The city's communications manager, Ashley Stewart, said an AI agent had gone in through a recently announced Windows vulnerability and accessed the internal server.
+    sources: [capnews]
+    quote: "an AI agent had gone in through a known Windows vulnerability"
+  - text: Stewart said the vulnerability had been announced earlier in the week of the breach.
+    sources: [capnews]
+    quote: "that had just recently been announced earlier in the week"
+  - text: Stewart also referred to AI agents, plural, accessing the system before staff stopped them.
+    sources: [infonews]
+    quote: "These AI agents accessed the system and then we stopped them there."
+  - text: The city says these AI-led breaches are able to exploit vulnerabilities before a patch has been implemented.
+    sources: [city-breach]
+    quote: "these new and sophisticated AI-led breaches are able to exploit"
+  - text: Staff discovered the breach the same day and took the city's servers offline.
+    sources: [capnews]
+    quote: "Staff discovered the breach the same day and subsequently took the city’s servers offline."
+  - text: The city shut down the affected servers.
+    sources: [city-breach]
+    quote: "the City has shut down the affected servers"
+  - text: Westmap (the interactive mapping tool), CityView (development application tracking) and Online Services (property tax and utility billing accounts) became unavailable.
+    sources: [city-breach]
+  - text: Water and utilities, fire response and police services were not affected.
+    sources: [city-breach]
+  - text: The identity of the attacker was unknown as of December 15.
+    sources: [capnews]
+    quote: "it is currently unknown who the “bad actor” who perpetrated the cyber attack is"
+  - text: On December 24, the city said investigations continued to indicate that no data or personal information had been compromised.
+    sources: [city-update]
+    quote: "Further investigations continue to indicate no data or personal information has been compromised."
+  - text: The city said on December 24 that its online services would remain offline until January.
+    sources: [city-update]
+    quote: "The City of West Kelowna’s online services will remain offline until January"
+  - text: The automated function at the city's Bulk Water Station was offline.
+    sources: [city-update]
+    quote: "The automated function at the Bulk Water Station is currently offline."
+  - text: Staff were to operate the Bulk Water Station valves manually at set times on December 29, 30 and 31.
+    sources: [city-update]
+sources:
+  - id: city-breach
+    url: https://www.westkelownacity.ca/news/posts/west-kelowna-s-online-services-impacted-due-to-cybersecurity-breach/
+    title: West Kelowna's online services impacted due to cybersecurity breach
+    publisher: City of West Kelowna
+    published: "2026-12-14"
+    kind: primary
+    accessed: "2027-01-02"
+  - id: city-update
+    url: https://www.westkelownacity.ca/news/posts/online-services-remain-offline-until-january/
+    title: Online services remain offline until January
+    publisher: City of West Kelowna
+    published: "2026-12-24"
+    kind: primary
+    accessed: "2027-01-02"
+  - id: capnews
+    url: https://kelownacapnews.com/2026/12/15/city-of-west-kelowna-strengthens-security-after-cyberattack/
+    title: City of West Kelowna strengthens security after cyberattack
+    publisher: Kelowna Capital News
+    published: "2026-12-15"
+    kind: news
+    accessed: "2027-01-02"
+  - id: infonews
+    url: https://infonews.ca/news/8011234/there-could-be-no-reason-at-all-for-ai-cyberattack-on-city-of-west-kelowna/
+    title: There could be no reason at all for AI cyberattack on City of West Kelowna
+    publisher: iNFOnews
+    published: "2026-12-15"
+    kind: news
+    accessed: "2027-01-02"
+related: [AID-2026-0254, AID-2027-0007]
+tags: [cyberattack]
+assessment:
+  reach:
+    level: deployed
+    rationale: A real intrusion into a municipal government's servers, reported by the city itself. The AI role rests on the city's assertion.
+  harm:
+    severity: moderate
+    categories: [security, operational]
+    rationale: Web, internal and application servers were accessed and online services stayed offline for weeks. The city says investigations indicate no data or personal information was compromised.
+  monetary_damage:
+    low_usd: null
+    high_usd: null
+    confidence: low
+    rationale: No cost or damage figure appears in the sources.
+  criminality:
+    likelihood: likely
+    offenses: [unauthorized computer access]
+    jurisdiction: Canada
+    rationale: Breaking into a city's servers without permission is a computer offense. The attacker is unknown and the sources report no charges.
+record:
+  created: "2027-01-02"
+  updated: "2027-01-02"
+  created_by: agent
+  review_status: draft
+  notes: >
+    Drafted by a Claude writer subagent because the Gemini writer was
+    unavailable (OpenRouter out of credits). The AI attribution is unexplained:
+    the city has not disclosed how it knows AI was involved, no model, tool or
+    attacker is named, and forensic analysis was ongoing. Sources alternate
+    between one AI agent and several, so no number is stated. Castanet pages
+    returned 403 and are not cited. The iNFOnews headline draws on a UBC
+    expert's general comments, not findings about this attack, and those
+    comments are not used. Pages were read through WebFetch, which returns
+    summaries and short excerpts rather than full text; quotes come from those
+    excerpts, and claims without a quote rest on the summaries. A reviewer
+    should check them against the pages.

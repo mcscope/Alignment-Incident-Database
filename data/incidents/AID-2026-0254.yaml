@@ -12,7 +12,7 @@ behaviors: [unauthorized-access]
 summary: >
   On September 21, 2026, an attacker broke into the Dutch Institute for
   Vulnerability Disclosure (DIVD) through two Zammad zero-days and used the
-  ARTEX agentic framework, taking about 41,000 ticket titles and almost 49,000
+  ARTEX agentic framework, taking about 41,000 ticket titles and 15,409 unique
   email addresses. DIVD shut down and rebuilt its data center systems and filed
   a police report.
 writeup: |
@@ -31,9 +31,8 @@ writeup: |
   [@divd], and it failed to move to any other system [@forensics].
 
   The attacker had a foothold for around 26 hours and took about 41,000 ticket
-  titles [@forensics]. The stolen data included almost 49,000 email addresses,
-  4,121 of them personal, plus 34 phone numbers [@divd] and three home addresses
-  [@forensics].
+  titles [@forensics]. The stolen data included 15,409 unique email addresses,
+  4,121 of them personal, plus 34 personal phone numbers [@data-overview].
 
   DIVD became aware of the activity on September 22 and blocked access to its
   data center systems, which it then shut down and rebuilt. It reported the
@@ -127,20 +126,70 @@ claims:
   - text: DIVD's case page describes the breach as an attack involving AI agents.
     sources: [csirt]
     quote: "DIVD was hacked in an attack involving AI agents."
+  - text: DIVD's data investigation counts 15,409 unique email addresses after removing duplicates.
+    sources: [data-overview]
+    quote: "After the deduplication we have a total of 15,409 unique email addresses."
+  - text: The earlier figure of 48,928 email addresses, reported as almost 49,000, included duplicates.
+    sources: [data-overview]
+    quote: "The original report states that 48,928 email addresses where leaked of which 4,121 are personal email addresses."
+  - text: An administrator logged into Zammad at 18:53:50 UTC on September 21, and 1.3 seconds later the attacker exploited an HTTP header leak and obtained the session cookie.
+    sources: [forensics]
+    quote: "1.3 seconds later, the attacker exploited the HTTP header leak and obtains the session cookie"
+  - text: DIVD's notice to affected people says the attacker took over the administrative session within 1.3 seconds.
+    sources: [email-notice]
+    quote: "the attacker used a zero-day vulnerability to take over the administrative session within 1.3 seconds."
+  - text: The attacker gained access to DIVD's internal network at 21:27 and full control of the server twenty minutes later through a second zero-day.
+    sources: [email-notice]
+    quote: "At 21:27 the attacker gained access to our internal network, and twenty minutes later, by using a second zero-day, they gained full control over the server."
+  - text: DIVD's notice says that after gaining full control, the attacker used ARTEX to attack other systems in the network.
+    sources: [email-notice]
+    quote: "After this the attacker used an Agentic Offensive Framework (ARTEX) to attack other systems in our network."
+  - text: Autumn-27 published the open-source ARTEX framework on GitHub.
+    sources: [forensics]
+    quote: "open-source ARTEX framework published by Autumn-27"
+  - text: The ARTEX repository was removed from GitHub during the investigation because of ARTEX's involvement in compromising South Korean financial institutions.
+    sources: [forensics]
+    quote: "the repository was removed from GitHub due to ARTEX’ involvement in compromising South Korean financial institutions"
+  - text: The forensic investigators left direct attribution of the attacker to law enforcement.
+    sources: [forensics]
+    quote: "Direct attribution of the attacker is left to law enforcement"
+  - text: The director of Merlon, the firm that investigated the breach, said human hackers do not behave this way.
+    sources: [nos]
+    quote: "Menselijke hackers gedragen zich niet zo."
 sources:
   - id: divd
     url: https://www.divd.nl/hacked/
     title: "We got hacked, here’s everything we know"
     publisher: DIVD
     kind: primary
-    accessed: "2026-12-24"
+    accessed: "2027-01-02"
   - id: forensics
     url: https://www.divd.nl/documents/DIVD-2026-00014-forensics-report.pdf
     title: "Project Fazant: Investigating the breach of DIVD's internal network"
     publisher: Merlon / DIVD
     published: "2026-11-24"
     kind: primary
-    accessed: "2026-12-24"
+    accessed: "2027-01-02"
+  - id: data-overview
+    url: https://csirt.divd.nl/cases/DIVD-2026-00014/overview_data_investigation/
+    title: "Overview of data investigation"
+    publisher: DIVD CSIRT
+    kind: primary
+    accessed: "2027-01-02"
+  - id: email-notice
+    url: https://www.divd.nl/documents/DIVD-2026-00014-email-notification.pdf
+    title: "We got hacked, and your email address leaked, unfortunately"
+    publisher: DIVD
+    published: "2026-11-24"
+    kind: primary
+    accessed: "2027-01-02"
+  - id: nos
+    url: https://nos.nl/artikel/2640968-nederlandse-hackersgroep-zelf-gehackt-door-autonome-ai-agents
+    title: "Nederlandse hackersgroep zelf gehackt, 'door autonome AI-agents'"
+    publisher: NOS
+    published: "2026-11-25"
+    kind: news
+    accessed: "2027-01-02"
   - id: csirt
     url: https://csirt.divd.nl/cases/DIVD-2026-00014/
     title: "DIVD-2026-00014 - When, not if…"
@@ -160,13 +209,18 @@ measurements:
     label: Items exfiltrated from DIVD
     unit: count
     unit_label: items
+    source: data-overview
+    values:
+      - { label: Unique email addresses, value: 15409 }
+      - { label: Personal email addresses, value: 4121 }
+      - { label: Personal phone numbers, value: 34 }
+  - id: tickets-exfiltrated
+    label: Zammad ticket titles exfiltrated from DIVD
+    unit: count
+    unit_label: titles
     source: divd
     values:
       - { label: Ticket titles, value: 41000, qualifier: "~" }
-      - { label: Email addresses, value: 49000, qualifier: "~" }
-      - { label: Personal email addresses, value: 4121 }
-      - { label: DIVD-related email addresses, value: 207 }
-      - { label: Phone numbers, value: 34 }
   - id: forensic-activity
     label: Attack files found by the forensic investigation
     unit: count
@@ -191,7 +245,7 @@ assessment:
   harm:
     severity: moderate
     categories: [security, privacy, operational]
-    rationale: Ticket titles, tens of thousands of email addresses and some phone numbers were exfiltrated, and DIVD shut down and rebuilt its data center systems. Network segmentation limited how far the attacker got.
+    rationale: Ticket titles, about 15,000 unique email addresses and some phone numbers were exfiltrated, and DIVD shut down and rebuilt its data center systems. Network segmentation limited how far the attacker got.
   monetary_damage:
     low_usd: null
     high_usd: null
@@ -203,7 +257,7 @@ assessment:
     rationale: Exploiting zero-days to take control of a server and exfiltrate data is a computer crime regardless of the AI's role. DIVD filed a police report; no arrests or charges are reported.
 record:
   created: "2026-12-21"
-  updated: "2026-12-24"
+  updated: "2027-01-02"
   created_by: agent
   review_status: draft
   notes: >
@@ -226,4 +280,13 @@ record:
     note (2026-10-01) predates the forensic report: it says version 7 does not
     fix CVE-2026-102490, while DIVD now says 7.2.2 does. The CSA note also
     describes the agent as acting without human direction; that wording is not
-    used. No model is named.
+    used. No model is named. Extended on 2027-01-02 with DIVD's data
+    investigation overview, its email notice, NOS and further report pages
+    (30-33 and 64-67). The overview deduplicates the 48,928 email addresses to
+    15,409 unique ones, so the earlier claims and quotes giving almost 49,000
+    are superseded. The overview lists 0 personal street addresses (it ties
+    the three to businesses or venues), while the forensic report counts 3
+    home addresses; NOS also repeats 3. The writeup omits them. The email
+    notice says the attacker used ARTEX after gaining full control of the
+    server, which places ARTEX use after root, unlike DIVD update #8. The
+    overview page shows no publication date.
